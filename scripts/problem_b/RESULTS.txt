@@ -1,0 +1,272 @@
+# Raw outputs (2026-12-09). alpha = max admissible cell set over all delta; twists +-d,+-2d.
+## 1-D, cells.c, N=5..127
+N=5 max_delta alpha=0 (delta=-1)  N/5=1.0 N/6=0.83  alpha<N/5  
+N=6 max_delta alpha=1 (delta=2)  N/5=1.2 N/6=1.00  alpha<N/5  
+N=7 max_delta alpha=1 (delta=2)  N/5=1.4 N/6=1.17  alpha<N/5  
+N=8 max_delta alpha=1 (delta=2)  N/5=1.6 N/6=1.33  alpha<N/5  
+N=9 max_delta alpha=1 (delta=2)  N/5=1.8 N/6=1.50  alpha<N/5  
+N=10 max_delta alpha=1 (delta=2)  N/5=2.0 N/6=1.67  alpha<N/5  
+N=11 max_delta alpha=1 (delta=2)  N/5=2.2 N/6=1.83  alpha<N/5  
+N=12 max_delta alpha=2 (delta=2)  N/5=2.4 N/6=2.00  alpha<N/5  
+N=13 max_delta alpha=2 (delta=4)  N/5=2.6 N/6=2.17  alpha<N/5  
+N=14 max_delta alpha=2 (delta=2)  N/5=2.8 N/6=2.33  alpha<N/5  
+N=15 max_delta alpha=2 (delta=4)  N/5=3.0 N/6=2.50  alpha<N/5  
+N=16 max_delta alpha=2 (delta=2)  N/5=3.2 N/6=2.67  alpha<N/5  
+N=17 max_delta alpha=2 (delta=3)  N/5=3.4 N/6=2.83  alpha<N/5  
+N=18 max_delta alpha=3 (delta=2)  N/5=3.6 N/6=3.00  alpha<N/5  
+N=19 max_delta alpha=3 (delta=6)  N/5=3.8 N/6=3.17  alpha<N/5  
+N=20 max_delta alpha=3 (delta=6)  N/5=4.0 N/6=3.33  alpha<N/5  
+N=21 max_delta alpha=3 (delta=2)  N/5=4.2 N/6=3.50  alpha<N/5  
+N=22 max_delta alpha=3 (delta=6)  N/5=4.4 N/6=3.67  alpha<N/5  
+N=23 max_delta alpha=3 (delta=4)  N/5=4.6 N/6=3.83  alpha<N/5  
+N=24 max_delta alpha=4 (delta=2)  N/5=4.8 N/6=4.00  alpha<N/5  
+N=25 max_delta alpha=4 (delta=8)  N/5=5.0 N/6=4.17  alpha<N/5  
+N=26 max_delta alpha=4 (delta=4)  N/5=5.2 N/6=4.33  alpha<N/5  
+N=27 max_delta alpha=4 (delta=8)  N/5=5.4 N/6=4.50  alpha<N/5  
+N=28 max_delta alpha=4 (delta=2)  N/5=5.6 N/6=4.67  alpha<N/5  
+N=29 max_delta alpha=4 (delta=5)  N/5=5.8 N/6=4.83  alpha<N/5  
+N=30 max_delta alpha=5 (delta=2)  N/5=6.0 N/6=5.00  alpha<N/5  
+N=31 max_delta alpha=5 (delta=10)  N/5=6.2 N/6=5.17  alpha<N/5  
+N=32 max_delta alpha=5 (delta=10)  N/5=6.4 N/6=5.33  alpha<N/5  
+N=33 max_delta alpha=5 (delta=10)  N/5=6.6 N/6=5.50  alpha<N/5  
+N=34 max_delta alpha=5 (delta=10)  N/5=6.8 N/6=5.67  alpha<N/5  
+N=35 max_delta alpha=5 (delta=2)  N/5=7.0 N/6=5.83  alpha<N/5  
+N=36 max_delta alpha=6 (delta=2)  N/5=7.2 N/6=6.00  alpha<N/5  
+N=37 max_delta alpha=6 (delta=12)  N/5=7.4 N/6=6.17  alpha<N/5  
+N=38 max_delta alpha=6 (delta=6)  N/5=7.6 N/6=6.33  alpha<N/5  
+N=39 max_delta alpha=6 (delta=4)  N/5=7.8 N/6=6.50  alpha<N/5  
+N=40 max_delta alpha=6 (delta=6)  N/5=8.0 N/6=6.67  alpha<N/5  
+N=41 max_delta alpha=6 (delta=7)  N/5=8.2 N/6=6.83  alpha<N/5  
+N=42 max_delta alpha=7 (delta=2)  N/5=8.4 N/6=7.00  alpha<N/5  
+N=43 max_delta alpha=7 (delta=14)  N/5=8.6 N/6=7.17  alpha<N/5  
+N=44 max_delta alpha=7 (delta=14)  N/5=8.8 N/6=7.33  alpha<N/5  
+N=45 max_delta alpha=7 (delta=14)  N/5=9.0 N/6=7.50  alpha<N/5  
+N=46 max_delta alpha=7 (delta=14)  N/5=9.2 N/6=7.67  alpha<N/5  
+N=47 max_delta alpha=7 (delta=8)  N/5=9.4 N/6=7.83  alpha<N/5  
+N=48 max_delta alpha=8 (delta=2)  N/5=9.6 N/6=8.00  alpha<N/5  
+N=49 max_delta alpha=8 (delta=16)  N/5=9.8 N/6=8.17  alpha<N/5  
+N=50 max_delta alpha=8 (delta=8)  N/5=10.0 N/6=8.33  alpha<N/5  
+N=51 max_delta alpha=8 (delta=16)  N/5=10.2 N/6=8.50  alpha<N/5  
+N=52 max_delta alpha=8 (delta=4)  N/5=10.4 N/6=8.67  alpha<N/5  
+N=53 max_delta alpha=8 (delta=9)  N/5=10.6 N/6=8.83  alpha<N/5  
+N=54 max_delta alpha=9 (delta=2)  N/5=10.8 N/6=9.00  alpha<N/5  
+N=55 max_delta alpha=9 (delta=18)  N/5=11.0 N/6=9.17  alpha<N/5  
+N=56 max_delta alpha=9 (delta=18)  N/5=11.2 N/6=9.33  alpha<N/5  
+N=57 max_delta alpha=9 (delta=6)  N/5=11.4 N/6=9.50  alpha<N/5  
+N=58 max_delta alpha=9 (delta=18)  N/5=11.6 N/6=9.67  alpha<N/5  
+N=59 max_delta alpha=9 (delta=10)  N/5=11.8 N/6=9.83  alpha<N/5  
+N=60 max_delta alpha=10 (delta=2)  N/5=12.0 N/6=10.00  alpha<N/5  
+N=61 max_delta alpha=10 (delta=20)  N/5=12.2 N/6=10.17  alpha<N/5  
+N=62 max_delta alpha=10 (delta=10)  N/5=12.4 N/6=10.33  alpha<N/5  
+N=63 max_delta alpha=10 (delta=20)  N/5=12.6 N/6=10.50  alpha<N/5  
+N=64 max_delta alpha=10 (delta=10)  N/5=12.8 N/6=10.67  alpha<N/5  
+N=65 max_delta alpha=10 (delta=4)  N/5=13.0 N/6=10.83  alpha<N/5  
+N=66 max_delta alpha=11 (delta=2)  N/5=13.2 N/6=11.00  alpha<N/5  
+N=67 max_delta alpha=11 (delta=22)  N/5=13.4 N/6=11.17  alpha<N/5  
+N=68 max_delta alpha=11 (delta=22)  N/5=13.6 N/6=11.33  alpha<N/5  
+N=69 max_delta alpha=11 (delta=22)  N/5=13.8 N/6=11.50  alpha<N/5  
+N=70 max_delta alpha=11 (delta=22)  N/5=14.0 N/6=11.67  alpha<N/5  
+N=71 max_delta alpha=11 (delta=12)  N/5=14.2 N/6=11.83  alpha<N/5  
+N=72 max_delta alpha=12 (delta=2)  N/5=14.4 N/6=12.00  alpha<N/5  
+N=73 max_delta alpha=12 (delta=24)  N/5=14.6 N/6=12.17  alpha<N/5  
+N=74 max_delta alpha=12 (delta=12)  N/5=14.8 N/6=12.33  alpha<N/5  
+N=75 max_delta alpha=12 (delta=8)  N/5=15.0 N/6=12.50  alpha<N/5  
+N=76 max_delta alpha=12 (delta=6)  N/5=15.2 N/6=12.67  alpha<N/5  
+N=77 max_delta alpha=12 (delta=13)  N/5=15.4 N/6=12.83  alpha<N/5  
+N=78 max_delta alpha=13 (delta=2)  N/5=15.6 N/6=13.00  alpha<N/5  
+N=79 max_delta alpha=13 (delta=26)  N/5=15.8 N/6=13.17  alpha<N/5  
+N=80 max_delta alpha=13 (delta=26)  N/5=16.0 N/6=13.33  alpha<N/5  
+N=81 max_delta alpha=13 (delta=26)  N/5=16.2 N/6=13.50  alpha<N/5  
+N=82 max_delta alpha=13 (delta=26)  N/5=16.4 N/6=13.67  alpha<N/5  
+N=83 max_delta alpha=13 (delta=14)  N/5=16.6 N/6=13.83  alpha<N/5  
+N=84 max_delta alpha=14 (delta=2)  N/5=16.8 N/6=14.00  alpha<N/5  
+N=85 max_delta alpha=14 (delta=28)  N/5=17.0 N/6=14.17  alpha<N/5  
+N=86 max_delta alpha=14 (delta=14)  N/5=17.2 N/6=14.33  alpha<N/5  
+N=87 max_delta alpha=14 (delta=28)  N/5=17.4 N/6=14.50  alpha<N/5  
+N=88 max_delta alpha=14 (delta=14)  N/5=17.6 N/6=14.67  alpha<N/5  
+N=89 max_delta alpha=14 (delta=15)  N/5=17.8 N/6=14.83  alpha<N/5  
+N=90 max_delta alpha=15 (delta=2)  N/5=18.0 N/6=15.00  alpha<N/5  
+N=91 max_delta alpha=15 (delta=30)  N/5=18.2 N/6=15.17  alpha<N/5  
+N=92 max_delta alpha=15 (delta=30)  N/5=18.4 N/6=15.33  alpha<N/5  
+N=93 max_delta alpha=15 (delta=10)  N/5=18.6 N/6=15.50  alpha<N/5  
+N=94 max_delta alpha=15 (delta=30)  N/5=18.8 N/6=15.67  alpha<N/5  
+N=95 max_delta alpha=15 (delta=6)  N/5=19.0 N/6=15.83  alpha<N/5  
+N=96 max_delta alpha=16 (delta=2)  N/5=19.2 N/6=16.00  alpha<N/5  
+N=97 max_delta alpha=16 (delta=32)  N/5=19.4 N/6=16.17  alpha<N/5  
+N=98 max_delta alpha=16 (delta=16)  N/5=19.6 N/6=16.33  alpha<N/5  
+N=99 max_delta alpha=16 (delta=32)  N/5=19.8 N/6=16.50  alpha<N/5  
+N=100 max_delta alpha=16 (delta=8)  N/5=20.0 N/6=16.67  alpha<N/5  
+N=101 max_delta alpha=16 (delta=17)  N/5=20.2 N/6=16.83  alpha<N/5  
+N=102 max_delta alpha=17 (delta=2)  N/5=20.4 N/6=17.00  alpha<N/5  
+N=103 max_delta alpha=17 (delta=34)  N/5=20.6 N/6=17.17  alpha<N/5  
+N=104 max_delta alpha=17 (delta=34)  N/5=20.8 N/6=17.33  alpha<N/5  
+N=105 max_delta alpha=17 (delta=34)  N/5=21.0 N/6=17.50  alpha<N/5  
+N=106 max_delta alpha=17 (delta=34)  N/5=21.2 N/6=17.67  alpha<N/5  
+N=107 max_delta alpha=17 (delta=18)  N/5=21.4 N/6=17.83  alpha<N/5  
+N=108 max_delta alpha=18 (delta=2)  N/5=21.6 N/6=18.00  alpha<N/5  
+N=109 max_delta alpha=18 (delta=36)  N/5=21.8 N/6=18.17  alpha<N/5  
+N=110 max_delta alpha=18 (delta=18)  N/5=22.0 N/6=18.33  alpha<N/5  
+N=111 max_delta alpha=18 (delta=12)  N/5=22.2 N/6=18.50  alpha<N/5  
+N=112 max_delta alpha=18 (delta=18)  N/5=22.4 N/6=18.67  alpha<N/5  
+N=113 max_delta alpha=18 (delta=19)  N/5=22.6 N/6=18.83  alpha<N/5  
+N=114 max_delta alpha=19 (delta=2)  N/5=22.8 N/6=19.00  alpha<N/5  
+N=115 max_delta alpha=19 (delta=38)  N/5=23.0 N/6=19.17  alpha<N/5  
+N=116 max_delta alpha=19 (delta=38)  N/5=23.2 N/6=19.33  alpha<N/5  
+N=117 max_delta alpha=19 (delta=38)  N/5=23.4 N/6=19.50  alpha<N/5  
+N=118 max_delta alpha=19 (delta=38)  N/5=23.6 N/6=19.67  alpha<N/5  
+N=119 max_delta alpha=19 (delta=20)  N/5=23.8 N/6=19.83  alpha<N/5  
+N=120 max_delta alpha=20 (delta=2)  N/5=24.0 N/6=20.00  alpha<N/5  
+N=121 max_delta alpha=20 (delta=40)  N/5=24.2 N/6=20.17  alpha<N/5  
+N=122 max_delta alpha=20 (delta=20)  N/5=24.4 N/6=20.33  alpha<N/5  
+N=123 max_delta alpha=20 (delta=40)  N/5=24.6 N/6=20.50  alpha<N/5  
+N=124 max_delta alpha=20 (delta=10)  N/5=24.8 N/6=20.67  alpha<N/5  
+N=125 max_delta alpha=20 (delta=8)  N/5=25.0 N/6=20.83  alpha<N/5  
+N=126 max_delta alpha=21 (delta=2)  N/5=25.2 N/6=21.00  alpha<N/5  
+N=127 max_delta alpha=21 (delta=42)  N/5=25.4 N/6=21.17  alpha<N/5  
+## 1-D, cells2d.c -DW=10 with N1=1, N=128..245 (run stopped at 245 for the time budget)
+N1=1 N2=128 cells=128 alpha=21 at d=(0,42)  cells/5=25.60 cells/6=21.33 alpha<cells/5 t=1.4s
+N1=1 N2=129 cells=129 alpha=21 at d=(0,14)  cells/5=25.80 cells/6=21.50 alpha<cells/5 t=1.5s
+N1=1 N2=130 cells=130 alpha=21 at d=(0,42)  cells/5=26.00 cells/6=21.67 alpha<cells/5 t=1.5s
+N1=1 N2=131 cells=131 alpha=21 at d=(0,22)  cells/5=26.20 cells/6=21.83 alpha<cells/5 t=1.5s
+N1=1 N2=132 cells=132 alpha=22 at d=(0,2)  cells/5=26.40 cells/6=22.00 alpha<cells/5 t=1.6s
+N1=1 N2=133 cells=133 alpha=22 at d=(0,44)  cells/5=26.60 cells/6=22.17 alpha<cells/5 t=1.6s
+N1=1 N2=134 cells=134 alpha=22 at d=(0,22)  cells/5=26.80 cells/6=22.33 alpha<cells/5 t=1.8s
+N1=1 N2=135 cells=135 alpha=22 at d=(0,44)  cells/5=27.00 cells/6=22.50 alpha<cells/5 t=1.7s
+N1=1 N2=136 cells=136 alpha=22 at d=(0,22)  cells/5=27.20 cells/6=22.67 alpha<cells/5 t=1.9s
+N1=1 N2=137 cells=137 alpha=22 at d=(0,23)  cells/5=27.40 cells/6=22.83 alpha<cells/5 t=1.9s
+N1=1 N2=138 cells=138 alpha=23 at d=(0,2)  cells/5=27.60 cells/6=23.00 alpha<cells/5 t=2.0s
+N1=1 N2=139 cells=139 alpha=23 at d=(0,46)  cells/5=27.80 cells/6=23.17 alpha<cells/5 t=2.0s
+N1=1 N2=140 cells=140 alpha=23 at d=(0,46)  cells/5=28.00 cells/6=23.33 alpha<cells/5 t=2.0s
+N1=1 N2=141 cells=141 alpha=23 at d=(0,46)  cells/5=28.20 cells/6=23.50 alpha<cells/5 t=2.1s
+N1=1 N2=142 cells=142 alpha=23 at d=(0,46)  cells/5=28.40 cells/6=23.67 alpha<cells/5 t=2.1s
+N1=1 N2=143 cells=143 alpha=23 at d=(0,24)  cells/5=28.60 cells/6=23.83 alpha<cells/5 t=2.3s
+N1=1 N2=144 cells=144 alpha=24 at d=(0,2)  cells/5=28.80 cells/6=24.00 alpha<cells/5 t=2.2s
+N1=1 N2=145 cells=145 alpha=24 at d=(0,48)  cells/5=29.00 cells/6=24.17 alpha<cells/5 t=2.2s
+N1=1 N2=146 cells=146 alpha=24 at d=(0,24)  cells/5=29.20 cells/6=24.33 alpha<cells/5 t=2.3s
+N1=1 N2=147 cells=147 alpha=24 at d=(0,16)  cells/5=29.40 cells/6=24.50 alpha<cells/5 t=2.5s
+N1=1 N2=148 cells=148 alpha=24 at d=(0,12)  cells/5=29.60 cells/6=24.67 alpha<cells/5 t=2.5s
+N1=1 N2=149 cells=149 alpha=24 at d=(0,25)  cells/5=29.80 cells/6=24.83 alpha<cells/5 t=2.6s
+N1=1 N2=150 cells=150 alpha=25 at d=(0,2)  cells/5=30.00 cells/6=25.00 alpha<cells/5 t=2.6s
+N1=1 N2=151 cells=151 alpha=25 at d=(0,50)  cells/5=30.20 cells/6=25.17 alpha<cells/5 t=2.6s
+N1=1 N2=152 cells=152 alpha=25 at d=(0,50)  cells/5=30.40 cells/6=25.33 alpha<cells/5 t=2.8s
+N1=1 N2=153 cells=153 alpha=25 at d=(0,50)  cells/5=30.60 cells/6=25.50 alpha<cells/5 t=2.8s
+N1=1 N2=154 cells=154 alpha=25 at d=(0,50)  cells/5=30.80 cells/6=25.67 alpha<cells/5 t=3.0s
+N1=1 N2=155 cells=155 alpha=25 at d=(0,10)  cells/5=31.00 cells/6=25.83 alpha<cells/5 t=3.1s
+N1=1 N2=156 cells=156 alpha=26 at d=(0,2)  cells/5=31.20 cells/6=26.00 alpha<cells/5 t=3.2s
+N1=1 N2=157 cells=157 alpha=26 at d=(0,52)  cells/5=31.40 cells/6=26.17 alpha<cells/5 t=3.3s
+N1=1 N2=158 cells=158 alpha=26 at d=(0,26)  cells/5=31.60 cells/6=26.33 alpha<cells/5 t=3.4s
+N1=1 N2=159 cells=159 alpha=26 at d=(0,52)  cells/5=31.80 cells/6=26.50 alpha<cells/5 t=3.3s
+N1=1 N2=160 cells=160 alpha=26 at d=(0,26)  cells/5=32.00 cells/6=26.67 alpha<cells/5 t=3.5s
+N1=1 N2=161 cells=161 alpha=26 at d=(0,27)  cells/5=32.20 cells/6=26.83 alpha<cells/5 t=3.6s
+N1=1 N2=162 cells=162 alpha=27 at d=(0,2)  cells/5=32.40 cells/6=27.00 alpha<cells/5 t=3.6s
+N1=1 N2=163 cells=163 alpha=27 at d=(0,54)  cells/5=32.60 cells/6=27.17 alpha<cells/5 t=3.6s
+N1=1 N2=164 cells=164 alpha=27 at d=(0,54)  cells/5=32.80 cells/6=27.33 alpha<cells/5 t=3.8s
+N1=1 N2=165 cells=165 alpha=27 at d=(0,18)  cells/5=33.00 cells/6=27.50 alpha<cells/5 t=4.0s
+N1=1 N2=166 cells=166 alpha=27 at d=(0,54)  cells/5=33.20 cells/6=27.67 alpha<cells/5 t=4.1s
+N1=1 N2=167 cells=167 alpha=27 at d=(0,28)  cells/5=33.40 cells/6=27.83 alpha<cells/5 t=4.0s
+N1=1 N2=168 cells=168 alpha=28 at d=(0,2)  cells/5=33.60 cells/6=28.00 alpha<cells/5 t=4.2s
+N1=1 N2=169 cells=169 alpha=28 at d=(0,56)  cells/5=33.80 cells/6=28.17 alpha<cells/5 t=4.5s
+N1=1 N2=170 cells=170 alpha=28 at d=(0,28)  cells/5=34.00 cells/6=28.33 alpha<cells/5 t=4.3s
+N1=1 N2=171 cells=171 alpha=28 at d=(0,56)  cells/5=34.20 cells/6=28.50 alpha<cells/5 t=4.5s
+N1=1 N2=172 cells=172 alpha=28 at d=(0,14)  cells/5=34.40 cells/6=28.67 alpha<cells/5 t=5.1s
+N1=1 N2=173 cells=173 alpha=28 at d=(0,29)  cells/5=34.60 cells/6=28.83 alpha<cells/5 t=4.8s
+N1=1 N2=174 cells=174 alpha=29 at d=(0,2)  cells/5=34.80 cells/6=29.00 alpha<cells/5 t=5.1s
+N1=1 N2=175 cells=175 alpha=29 at d=(0,58)  cells/5=35.00 cells/6=29.17 alpha<cells/5 t=5.2s
+N1=1 N2=176 cells=176 alpha=29 at d=(0,58)  cells/5=35.20 cells/6=29.33 alpha<cells/5 t=5.3s
+N1=1 N2=177 cells=177 alpha=29 at d=(0,58)  cells/5=35.40 cells/6=29.50 alpha<cells/5 t=5.7s
+N1=1 N2=178 cells=178 alpha=29 at d=(0,58)  cells/5=35.60 cells/6=29.67 alpha<cells/5 t=5.8s
+N1=1 N2=179 cells=179 alpha=29 at d=(0,30)  cells/5=35.80 cells/6=29.83 alpha<cells/5 t=5.9s
+N1=1 N2=180 cells=180 alpha=30 at d=(0,2)  cells/5=36.00 cells/6=30.00 alpha<cells/5 t=6.1s
+N1=1 N2=181 cells=181 alpha=30 at d=(0,60)  cells/5=36.20 cells/6=30.17 alpha<cells/5 t=6.0s
+N1=1 N2=182 cells=182 alpha=30 at d=(0,30)  cells/5=36.40 cells/6=30.33 alpha<cells/5 t=6.2s
+N1=1 N2=183 cells=183 alpha=30 at d=(0,20)  cells/5=36.60 cells/6=30.50 alpha<cells/5 t=6.5s
+N1=1 N2=184 cells=184 alpha=30 at d=(0,30)  cells/5=36.80 cells/6=30.67 alpha<cells/5 t=6.9s
+N1=1 N2=185 cells=185 alpha=30 at d=(0,12)  cells/5=37.00 cells/6=30.83 alpha<cells/5 t=7.0s
+N1=1 N2=186 cells=186 alpha=31 at d=(0,2)  cells/5=37.20 cells/6=31.00 alpha<cells/5 t=7.2s
+N1=1 N2=187 cells=187 alpha=31 at d=(0,62)  cells/5=37.40 cells/6=31.17 alpha<cells/5 t=7.3s
+N1=1 N2=188 cells=188 alpha=31 at d=(0,62)  cells/5=37.60 cells/6=31.33 alpha<cells/5 t=7.8s
+N1=1 N2=189 cells=189 alpha=31 at d=(0,62)  cells/5=37.80 cells/6=31.50 alpha<cells/5 t=7.8s
+N1=1 N2=190 cells=190 alpha=31 at d=(0,62)  cells/5=38.00 cells/6=31.67 alpha<cells/5 t=8.0s
+N1=1 N2=191 cells=191 alpha=31 at d=(0,32)  cells/5=38.20 cells/6=31.83 alpha<cells/5 t=8.0s
+N1=1 N2=192 cells=192 alpha=32 at d=(0,2)  cells/5=38.40 cells/6=32.00 alpha<cells/5 t=8.8s
+N1=1 N2=193 cells=193 alpha=32 at d=(0,64)  cells/5=38.60 cells/6=32.17 alpha<cells/5 t=8.8s
+N1=1 N2=194 cells=194 alpha=32 at d=(0,32)  cells/5=38.80 cells/6=32.33 alpha<cells/5 t=9.2s
+N1=1 N2=195 cells=195 alpha=32 at d=(0,64)  cells/5=39.00 cells/6=32.50 alpha<cells/5 t=9.5s
+N1=1 N2=196 cells=196 alpha=32 at d=(0,16)  cells/5=39.20 cells/6=32.67 alpha<cells/5 t=9.8s
+N1=1 N2=197 cells=197 alpha=32 at d=(0,33)  cells/5=39.40 cells/6=32.83 alpha<cells/5 t=9.8s
+N1=1 N2=198 cells=198 alpha=33 at d=(0,2)  cells/5=39.60 cells/6=33.00 alpha<cells/5 t=10.8s
+N1=1 N2=199 cells=199 alpha=33 at d=(0,66)  cells/5=39.80 cells/6=33.17 alpha<cells/5 t=10.4s
+N1=1 N2=200 cells=200 alpha=33 at d=(0,66)  cells/5=40.00 cells/6=33.33 alpha<cells/5 t=11.2s
+N1=1 N2=201 cells=201 alpha=33 at d=(0,22)  cells/5=40.20 cells/6=33.50 alpha<cells/5 t=11.5s
+N1=1 N2=202 cells=202 alpha=33 at d=(0,66)  cells/5=40.40 cells/6=33.67 alpha<cells/5 t=12.1s
+N1=1 N2=203 cells=203 alpha=33 at d=(0,34)  cells/5=40.60 cells/6=33.83 alpha<cells/5 t=12.2s
+N1=1 N2=204 cells=204 alpha=34 at d=(0,2)  cells/5=40.80 cells/6=34.00 alpha<cells/5 t=13.4s
+N1=1 N2=205 cells=205 alpha=34 at d=(0,68)  cells/5=41.00 cells/6=34.17 alpha<cells/5 t=13.4s
+N1=1 N2=206 cells=206 alpha=34 at d=(0,34)  cells/5=41.20 cells/6=34.33 alpha<cells/5 t=14.3s
+N1=1 N2=207 cells=207 alpha=34 at d=(0,68)  cells/5=41.40 cells/6=34.50 alpha<cells/5 t=14.7s
+N1=1 N2=208 cells=208 alpha=34 at d=(0,34)  cells/5=41.60 cells/6=34.67 alpha<cells/5 t=14.9s
+N1=1 N2=209 cells=209 alpha=34 at d=(0,35)  cells/5=41.80 cells/6=34.83 alpha<cells/5 t=14.5s
+N1=1 N2=210 cells=210 alpha=35 at d=(0,2)  cells/5=42.00 cells/6=35.00 alpha<cells/5 t=16.5s
+N1=1 N2=211 cells=211 alpha=35 at d=(0,70)  cells/5=42.20 cells/6=35.17 alpha<cells/5 t=16.3s
+N1=1 N2=212 cells=212 alpha=35 at d=(0,70)  cells/5=42.40 cells/6=35.33 alpha<cells/5 t=17.3s
+N1=1 N2=213 cells=213 alpha=35 at d=(0,70)  cells/5=42.60 cells/6=35.50 alpha<cells/5 t=18.0s
+N1=1 N2=214 cells=214 alpha=35 at d=(0,70)  cells/5=42.80 cells/6=35.67 alpha<cells/5 t=18.9s
+N1=1 N2=215 cells=215 alpha=35 at d=(0,14)  cells/5=43.00 cells/6=35.83 alpha<cells/5 t=18.6s
+N1=1 N2=216 cells=216 alpha=36 at d=(0,2)  cells/5=43.20 cells/6=36.00 alpha<cells/5 t=21.0s
+N1=1 N2=217 cells=217 alpha=36 at d=(0,72)  cells/5=43.40 cells/6=36.17 alpha<cells/5 t=20.8s
+N1=1 N2=218 cells=218 alpha=36 at d=(0,36)  cells/5=43.60 cells/6=36.33 alpha<cells/5 t=23.3s
+N1=1 N2=219 cells=219 alpha=36 at d=(0,24)  cells/5=43.80 cells/6=36.50 alpha<cells/5 t=24.5s
+N1=1 N2=220 cells=220 alpha=36 at d=(0,18)  cells/5=44.00 cells/6=36.67 alpha<cells/5 t=25.2s
+N1=1 N2=221 cells=221 alpha=36 at d=(0,37)  cells/5=44.20 cells/6=36.83 alpha<cells/5 t=25.1s
+N1=1 N2=222 cells=222 alpha=37 at d=(0,2)  cells/5=44.40 cells/6=37.00 alpha<cells/5 t=29.9s
+N1=1 N2=223 cells=223 alpha=37 at d=(0,74)  cells/5=44.60 cells/6=37.17 alpha<cells/5 t=28.1s
+N1=1 N2=224 cells=224 alpha=37 at d=(0,74)  cells/5=44.80 cells/6=37.33 alpha<cells/5 t=29.9s
+N1=1 N2=225 cells=225 alpha=37 at d=(0,74)  cells/5=45.00 cells/6=37.50 alpha<cells/5 t=31.6s
+N1=1 N2=226 cells=226 alpha=37 at d=(0,74)  cells/5=45.20 cells/6=37.67 alpha<cells/5 t=33.6s
+N1=1 N2=227 cells=227 alpha=37 at d=(0,38)  cells/5=45.40 cells/6=37.83 alpha<cells/5 t=33.2s
+N1=1 N2=228 cells=228 alpha=38 at d=(0,2)  cells/5=45.60 cells/6=38.00 alpha<cells/5 t=39.3s
+N1=1 N2=229 cells=229 alpha=38 at d=(0,76)  cells/5=45.80 cells/6=38.17 alpha<cells/5 t=37.4s
+N1=1 N2=230 cells=230 alpha=38 at d=(0,38)  cells/5=46.00 cells/6=38.33 alpha<cells/5 t=42.0s
+N1=1 N2=231 cells=231 alpha=38 at d=(0,76)  cells/5=46.20 cells/6=38.50 alpha<cells/5 t=44.5s
+N1=1 N2=232 cells=232 alpha=38 at d=(0,38)  cells/5=46.40 cells/6=38.67 alpha<cells/5 t=47.0s
+N1=1 N2=233 cells=233 alpha=38 at d=(0,39)  cells/5=46.60 cells/6=38.83 alpha<cells/5 t=47.1s
+N1=1 N2=234 cells=234 alpha=39 at d=(0,2)  cells/5=46.80 cells/6=39.00 alpha<cells/5 t=55.8s
+N1=1 N2=235 cells=235 alpha=39 at d=(0,78)  cells/5=47.00 cells/6=39.17 alpha<cells/5 t=52.7s
+N1=1 N2=236 cells=236 alpha=39 at d=(0,78)  cells/5=47.20 cells/6=39.33 alpha<cells/5 t=59.6s
+N1=1 N2=237 cells=237 alpha=39 at d=(0,26)  cells/5=47.40 cells/6=39.50 alpha<cells/5 t=63.9s
+N1=1 N2=238 cells=238 alpha=39 at d=(0,78)  cells/5=47.60 cells/6=39.67 alpha<cells/5 t=66.5s
+N1=1 N2=239 cells=239 alpha=39 at d=(0,40)  cells/5=47.80 cells/6=39.83 alpha<cells/5 t=67.3s
+N1=1 N2=240 cells=240 alpha=40 at d=(0,2)  cells/5=48.00 cells/6=40.00 alpha<cells/5 t=82.6s
+N1=1 N2=241 cells=241 alpha=40 at d=(0,80)  cells/5=48.20 cells/6=40.17 alpha<cells/5 t=77.1s
+N1=1 N2=242 cells=242 alpha=40 at d=(0,40)  cells/5=48.40 cells/6=40.33 alpha<cells/5 t=86.7s
+N1=1 N2=243 cells=243 alpha=40 at d=(0,80)  cells/5=48.60 cells/6=40.50 alpha<cells/5 t=88.2s
+N1=1 N2=244 cells=244 alpha=40 at d=(0,20)  cells/5=48.80 cells/6=40.67 alpha<cells/5 t=89.5s
+N1=1 N2=245 cells=245 alpha=40 at d=(0,16)  cells/5=49.00 cells/6=40.83 alpha<cells/5 t=88.5s
+## 2-D grids, cells2d.c
+N1=12 N2=12 cells=144 alpha=24 at d=(0,2)  cells/5=28.80 cells/6=24.00 alpha<cells/5 t=0.8s
+N1=13 N2=13 cells=169 alpha=26 at d=(0,4)  cells/5=33.80 cells/6=28.17 alpha<cells/5 t=1.5s
+N1=12 N2=18 cells=216 alpha=36 at d=(0,2)  cells/5=43.20 cells/6=36.00 alpha<cells/5 t=3.8s
+N1=14 N2=14 cells=196 alpha=28 at d=(0,2)  cells/5=39.20 cells/6=32.67 alpha<cells/5 t=2.3s
+N1=10 N2=24 cells=240 alpha=40 at d=(0,2)  cells/5=48.00 cells/6=40.00 alpha<cells/5 t=5.4s
+N1=15 N2=15 cells=225 alpha=30 at d=(0,4)  cells/5=45.00 cells/6=37.50 alpha<cells/5 t=5.0s
+N1=16 N2=16 cells=256 alpha=32 at d=(0,2)  cells/5=51.20 cells/6=42.67 alpha<cells/5 t=6.4s
+N1=6 N2=42 cells=252 alpha=42 at d=(0,2)  cells/5=50.40 cells/6=42.00 alpha<cells/5 t=7.9s
+N1=8 N2=32 cells=256 alpha=40 at d=(0,10)  cells/5=51.20 cells/6=42.67 alpha<cells/5 t=7.1s
+N1=10 N2=30 cells=300 alpha=50 at d=(0,2)  cells/5=60.00 cells/6=50.00 alpha<cells/5 t=22.8s
+N1=12 N2=24 cells=288 alpha=48 at d=(0,2)  cells/5=57.60 cells/6=48.00 alpha<cells/5 t=121.8s
+N1=17 N2=17 cells=289 alpha=34 at d=(0,3)  cells/5=57.80 cells/6=48.17 alpha<cells/5 t=23.9s
+N1=9 N2=36 cells=324 alpha=54 at d=(0,2)  cells/5=64.80 cells/6=54.00 alpha<cells/5 t=31.5s
+18 18 TIMEOUT
+## 1-D independent check (check_alpha.py 30 48) and half-twist variant {d,2d} (check_alpha.py 6 60 half): all alpha = floor(N/6)
+## multi-arc LP (arcs_lp.py): n=1,2,3,4 best mu = 1/6
+iter 0 mu=0.166667 d=0.33333 a= ['0.0000', '0.8965', '0.9254'] L= ['0.0631', '0.0289', '0.0746']
+iter 11 mu=0.166667 d=0.33333 a= ['0.0000', '0.9598', '0.8337'] L= ['0.0004', '0.0402', '0.1261']
+iter 13 mu=0.166667 d=0.33333 a= ['0.0000', '0.0361', '0.0388'] L= ['0.0361', '0.0027', '0.1279']
+iter 21 mu=0.166667 d=0.33333 a= ['0.0000', '0.9760', '0.0249'] L= ['0.0249', '0.0240', '0.1177']
+n 3 best mu 0.16666666368203223
+python3 arcs_lp.py 3 30 2  19.03s user 0.06s system 99% cpu 19.287 total
+iter 0 mu=0.111109 d=0.27778 a= ['0.0000', '0.1667', '0.5000', '0.3333'] L= ['0.0278', '0.0278', '0.0278', '0.0278']
+iter 2 mu=0.166666 d=0.33333 a= ['0.0000', '0.4338', '0.9338', '0.9897'] L= ['0.0171', '0.0833', '0.0559', '0.0103']
+iter 11 mu=0.166666 d=0.16667 a= ['0.0000', '0.5000', '0.5700', '0.5483'] L= ['0.0833', '0.0483', '0.0133', '0.0217']
+n 4 best mu 0.16666600887533045
+python3 arcs_lp.py 4 15 3  45.07s user 0.12s system 99% cpu 45.433 total
