@@ -1,0 +1,7 @@
+p=131 max|A|=22 floor((p+3)/6)=22 
+p=137 max|A|=23 floor((p+3)/6)=23 
+p=139 max|A|=23 floor((p+3)/6)=23 
+p=149 max|A|=25 floor((p+3)/6)=25 
+p=151 max|A|=25 floor((p+3)/6)=25 
+p=157 max|A|=26 floor((p+3)/6)=26 
+p=163 timeout

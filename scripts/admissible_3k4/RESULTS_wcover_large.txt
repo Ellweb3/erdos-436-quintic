@@ -1,0 +1,14 @@
+p=79 k=8 sets=48504 min t(A)=13  2k-2=14  min(t-(2k-2))=-1
+p=79 k=9 sets=25254 min t(A)=16  2k-2=16  min(t-(2k-2))=0
+p=79 k=10 sets=10250 min t(A)=18  2k-2=18  min(t-(2k-2))=0
+p=79 k=11 sets=2871 min t(A)=20  2k-2=20  min(t-(2k-2))=0
+p=79 k=12 sets=492 min t(A)=22  2k-2=22  min(t-(2k-2))=0
+p=79 k=13 sets=39 min t(A)=24  2k-2=24  min(t-(2k-2))=0
+p=89 k=9 sets=155646 min t(A)=12  2k-2=16  min(t-(2k-2))=-4
+p=89 k=10 sets=87850 min t(A)=18  2k-2=18  min(t-(2k-2))=0
+p=89 k=11 sets=39633 min t(A)=20  2k-2=20  min(t-(2k-2))=0
+p=89 k=12 sets=13320 min t(A)=22  2k-2=22  min(t-(2k-2))=0
+p=89 k=13 sets=3107 min t(A)=24  2k-2=24  min(t-(2k-2))=0
+p=89 k=14 sets=448 min t(A)=26  2k-2=26  min(t-(2k-2))=0
+p=89 k=15 sets=30 min t(A)=28  2k-2=28  min(t-(2k-2))=0
+( timeout 400 ./wcover 79 8; timeout 400 ./wcover 89 9; )  0.60s user 0.00s system 67% cpu 0.883 total

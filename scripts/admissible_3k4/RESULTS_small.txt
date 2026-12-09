@@ -1,0 +1,102 @@
+p=17 mode=0 max|A|=3  floor((p+3)/6)=3  p/5=3.40
+p=19 mode=0 max|A|=3  floor((p+3)/6)=3  p/5=3.80
+p=23 mode=0 max|A|=4  floor((p+3)/6)=4  p/5=4.60
+p=29 mode=0 max|A|=5  floor((p+3)/6)=5  p/5=5.80
+p=31 mode=0 max|A|=5  floor((p+3)/6)=5  p/5=6.20
+p=37 mode=0 max|A|=6  floor((p+3)/6)=6  p/5=7.40
+p=41 mode=0 max|A|=7  floor((p+3)/6)=7  p/5=8.20
+p=43 mode=0 max|A|=7  floor((p+3)/6)=7  p/5=8.60
+p=47 mode=0 max|A|=8  floor((p+3)/6)=8  p/5=9.40
+p=53 mode=0 max|A|=9  floor((p+3)/6)=9  p/5=10.60
+p=59 mode=0 max|A|=10  floor((p+3)/6)=10  p/5=11.80
+p=61 mode=0 max|A|=10  floor((p+3)/6)=10  p/5=12.20
+p=67 mode=0 max|A|=11  floor((p+3)/6)=11  p/5=13.40
+p=71 mode=0 max|A|=12  floor((p+3)/6)=12  p/5=14.20
+p=73 mode=0 max|A|=12  floor((p+3)/6)=12  p/5=14.60
+p=79 mode=0 max|A|=13  floor((p+3)/6)=13  p/5=15.80
+p=83 mode=0 max|A|=14  floor((p+3)/6)=14  p/5=16.60
+p=89 mode=0 max|A|=15  floor((p+3)/6)=15  p/5=17.80
+p=97 mode=0 max|A|=16  floor((p+3)/6)=16  p/5=19.40
+p=101 mode=0 max|A|=17  floor((p+3)/6)=17  p/5=20.20
+p=103 mode=0 max|A|=17  floor((p+3)/6)=17  p/5=20.60
+p=107 mode=0 max|A|=18  floor((p+3)/6)=18  p/5=21.40
+p=109 mode=0 max|A|=18  floor((p+3)/6)=18  p/5=21.80
+p=113 mode=0 max|A|=19  floor((p+3)/6)=19  p/5=22.60
+p=127 mode=0 max|A|=21  floor((p+3)/6)=21  p/5=25.40
+p=43 mode=0 max|A|=7  floor((p+3)/6)=7  p/5=8.60
+  k=5 sets(x k)=455  min(|2A|-2k)=-1  min(|2.A+T|-4k)=-8  min(|2A|+|2.A+T|-6k)=-9
+  k=6 sets(x k)=138  min(|2A|-2k)=-1  min(|2.A+T|-4k)=-10  min(|2A|+|2.A+T|-6k)=-11
+  k=7 sets(x k)=21  min(|2A|-2k)=-1  min(|2.A+T|-4k)=-12  min(|2A|+|2.A+T|-6k)=-13
+p=61 mode=0 max|A|=10  floor((p+3)/6)=10  p/5=12.20
+  k=8 sets(x k)=1248  min(|2A|-2k)=-1  min(|2.A+T|-4k)=-14  min(|2A|+|2.A+T|-6k)=-15
+  k=9 sets(x k)=288  min(|2A|-2k)=-1  min(|2.A+T|-4k)=-16  min(|2A|+|2.A+T|-6k)=-17
+  k=10 sets(x k)=30  min(|2A|-2k)=-1  min(|2.A+T|-4k)=-18  min(|2A|+|2.A+T|-6k)=-19
+p=71 mode=0 max|A|=12  floor((p+3)/6)=12  p/5=14.20
+  k=10 sets(x k)=1550  min(|2A|-2k)=-1  min(|2.A+T|-4k)=-18  min(|2A|+|2.A+T|-6k)=-19
+  k=11 sets(x k)=286  min(|2A|-2k)=-1  min(|2.A+T|-4k)=-20  min(|2A|+|2.A+T|-6k)=-21
+  k=12 sets(x k)=24  min(|2A|-2k)=-1  min(|2.A+T|-4k)=-22  min(|2A|+|2.A+T|-6k)=-23
+p=61 k=8 |2A|=15 (2k+r, r=-1) minAPcover=8 (k+r+1=8) count=72
+p=61 k=8 |2A|=16 (2k+r, r=0) minAPcover=9 (k+r+1=9) count=96
+p=61 k=8 |2A|=17 (2k+r, r=1) minAPcover=9 (k+r+1=10) count=240
+p=61 k=8 |2A|=17 (2k+r, r=1) minAPcover=10 (k+r+1=10) count=136
+p=61 k=8 |2A|=18 (2k+r, r=2) minAPcover=10 (k+r+1=11) count=240
+p=61 k=8 |2A|=18 (2k+r, r=2) minAPcover=11 (k+r+1=11) count=64
+p=61 k=8 |2A|=19 (2k+r, r=3) minAPcover=10 (k+r+1=12) count=312
+p=61 k=8 |2A|=19 (2k+r, r=3) minAPcover=11 (k+r+1=12) count=48
+p=61 k=8 |2A|=19 (2k+r, r=3) minAPcover=12 (k+r+1=12) count=24
+p=61 k=8 |2A|=20 (2k+r, r=4) minAPcover=12 (k+r+1=13) count=16
+p=61 k=9 |2A|=17 (2k+r, r=-1) minAPcover=9 (k+r+1=9) count=54
+p=61 k=9 |2A|=18 (2k+r, r=0) minAPcover=10 (k+r+1=10) count=54
+p=61 k=9 |2A|=19 (2k+r, r=1) minAPcover=10 (k+r+1=11) count=162
+p=61 k=9 |2A|=19 (2k+r, r=1) minAPcover=11 (k+r+1=11) count=18
+p=61 k=10 |2A|=19 (2k+r, r=-1) minAPcover=10 (k+r+1=10) count=30
+p=67 k=9 |2A|=17 (2k+r, r=-1) minAPcover=9 (k+r+1=9) count=81
+p=67 k=9 |2A|=18 (2k+r, r=0) minAPcover=10 (k+r+1=10) count=108
+p=67 k=9 |2A|=19 (2k+r, r=1) minAPcover=10 (k+r+1=11) count=324
+p=67 k=9 |2A|=19 (2k+r, r=1) minAPcover=11 (k+r+1=11) count=153
+p=67 k=9 |2A|=20 (2k+r, r=2) minAPcover=11 (k+r+1=12) count=324
+p=67 k=9 |2A|=20 (2k+r, r=2) minAPcover=12 (k+r+1=12) count=72
+p=67 k=9 |2A|=21 (2k+r, r=3) minAPcover=11 (k+r+1=13) count=513
+p=67 k=9 |2A|=21 (2k+r, r=3) minAPcover=12 (k+r+1=13) count=72
+p=67 k=9 |2A|=21 (2k+r, r=3) minAPcover=13 (k+r+1=13) count=27
+p=67 k=9 |2A|=22 (2k+r, r=4) minAPcover=13 (k+r+1=14) count=18
+p=67 k=10 |2A|=19 (2k+r, r=-1) minAPcover=10 (k+r+1=10) count=60
+p=67 k=10 |2A|=20 (2k+r, r=0) minAPcover=11 (k+r+1=11) count=60
+p=67 k=10 |2A|=21 (2k+r, r=1) minAPcover=11 (k+r+1=12) count=210
+p=67 k=10 |2A|=21 (2k+r, r=1) minAPcover=12 (k+r+1=12) count=20
+p=67 k=11 |2A|=21 (2k+r, r=-1) minAPcover=11 (k+r+1=11) count=33
+p=71 k=10 |2A|=19 (2k+r, r=-1) minAPcover=10 (k+r+1=10) count=80
+p=71 k=10 |2A|=20 (2k+r, r=0) minAPcover=11 (k+r+1=11) count=100
+p=71 k=10 |2A|=21 (2k+r, r=1) minAPcover=11 (k+r+1=12) count=350
+p=71 k=10 |2A|=21 (2k+r, r=1) minAPcover=12 (k+r+1=12) count=120
+p=71 k=10 |2A|=22 (2k+r, r=2) minAPcover=12 (k+r+1=13) count=280
+p=71 k=10 |2A|=22 (2k+r, r=2) minAPcover=13 (k+r+1=13) count=40
+p=71 k=10 |2A|=23 (2k+r, r=3) minAPcover=12 (k+r+1=14) count=520
+p=71 k=10 |2A|=23 (2k+r, r=3) minAPcover=13 (k+r+1=14) count=50
+p=71 k=10 |2A|=23 (2k+r, r=3) minAPcover=14 (k+r+1=14) count=10
+p=71 k=11 |2A|=21 (2k+r, r=-1) minAPcover=11 (k+r+1=11) count=55
+p=71 k=11 |2A|=22 (2k+r, r=0) minAPcover=12 (k+r+1=12) count=44
+p=71 k=11 |2A|=23 (2k+r, r=1) minAPcover=12 (k+r+1=13) count=176
+p=71 k=11 |2A|=23 (2k+r, r=1) minAPcover=13 (k+r+1=13) count=11
+p=71 k=12 |2A|=23 (2k+r, r=-1) minAPcover=12 (k+r+1=12) count=24
+p=31 k=2 sets=24 min t(A)=2  2k-2=2  min(t-(2k-2))=0
+p=31 k=3 sets=111 min t(A)=2  2k-2=4  min(t-(2k-2))=-2
+p=31 k=4 sets=80 min t(A)=6  2k-2=6  min(t-(2k-2))=0
+p=31 k=5 sets=15 min t(A)=8  2k-2=8  min(t-(2k-2))=0
+p=43 k=2 sets=36 min t(A)=2  2k-2=2  min(t-(2k-2))=0
+p=43 k=3 sets=357 min t(A)=2  2k-2=4  min(t-(2k-2))=-2
+p=43 k=4 sets=860 min t(A)=4  2k-2=6  min(t-(2k-2))=-2
+p=43 k=5 sets=455 min t(A)=8  2k-2=8  min(t-(2k-2))=0
+p=43 k=6 sets=138 min t(A)=10  2k-2=10  min(t-(2k-2))=0
+p=43 k=7 sets=21 min t(A)=12  2k-2=12  min(t-(2k-2))=0
+p=61 k=2 sets=54 min t(A)=2  2k-2=2  min(t-(2k-2))=0
+p=61 k=3 sets=996 min t(A)=2  2k-2=4  min(t-(2k-2))=-2
+p=61 k=4 sets=6248 min t(A)=2  2k-2=6  min(t-(2k-2))=-4
+p=61 k=5 sets=11140 min t(A)=4  2k-2=8  min(t-(2k-2))=-4
+p=61 k=6 sets=7386 min t(A)=6  2k-2=10  min(t-(2k-2))=-4
+p=61 k=7 sets=3416 min t(A)=12  2k-2=12  min(t-(2k-2))=0
+p=61 k=8 sets=1248 min t(A)=14  2k-2=14  min(t-(2k-2))=0
+p=61 k=9 sets=288 min t(A)=16  2k-2=16  min(t-(2k-2))=0
+p=61 k=10 sets=30 min t(A)=18  2k-2=18  min(t-(2k-2))=0
+p=11 max|A|=2 floor((p+3)/6)=2 
+p=13 max|A|=2 floor((p+3)/6)=2 
