@@ -1,0 +1,168 @@
+# Raw outputs (2026-12-09), scripts/conjecture_b_prime
+## lp.py
+K=1 M1=False: sup mu = 1/4 = 0.25000; mu_k = ['1/4', '1/4']
+K=1 M1=True: sup mu = 1/4 = 0.25000; mu_k = ['1/4', '1/4']
+K=2 M1=False: sup mu = 1/4 = 0.25000; mu_k = ['1/4', '1/4', '1/4']
+K=2 M1=True: sup mu = 1/4 = 0.25000; mu_k = ['1/4', '1/4', '1/4']
+K=3 M1=False: sup mu = 1/4 = 0.25000; mu_k = ['1/4', '1/4', '1/4', '1/4']
+K=3 M1=True: sup mu = 1/4 = 0.25000; mu_k = ['1/4', '1/4', '1/4', '1/4']
+K=4 M1=False: sup mu = 1/4 = 0.25000; mu_k = ['1/4', '1/4', '1/4', '1/4', '1/4']
+K=4 M1=True: sup mu = 1/4 = 0.25000; mu_k = ['1/4', '1/4', '1/4', '1/4', '1/4']
+K=6 M1=False: sup mu = 1/4 = 0.25000; mu_k = ['1/4', '1/4', '1/4', '1/4', '1/4', '1/4', '1/4']
+K=6 M1=True: sup mu = 1/4 = 0.25000; mu_k = ['1/4', '1/4', '1/4', '1/4', '1/4', '1/4', '1/4']
+## enum_max 12 100 0  (all maximum admissible sets, |E| = floor(N/6))
+N=12 K=2 sets(with 0, all delta)=4 dilated-arc-pullbacks=4 (u=1: 4) other=0
+N=13 K=2 sets(with 0, all delta)=2 dilated-arc-pullbacks=2 (u=1: 2) other=0
+N=14 K=2 sets(with 0, all delta)=6 dilated-arc-pullbacks=6 (u=1: 6) other=0
+N=15 K=2 sets(with 0, all delta)=6 dilated-arc-pullbacks=6 (u=1: 4) other=0
+N=16 K=2 sets(with 0, all delta)=10 dilated-arc-pullbacks=10 (u=1: 10) other=0
+N=17 K=2 sets(with 0, all delta)=10 dilated-arc-pullbacks=10 (u=1: 6) other=0
+N=18 K=3 sets(with 0, all delta)=6 dilated-arc-pullbacks=6 (u=1: 6) other=0
+N=19 K=3 sets(with 0, all delta)=3 dilated-arc-pullbacks=3 (u=1: 3) other=0
+N=20 K=3 sets(with 0, all delta)=6 dilated-arc-pullbacks=6 (u=1: 6) other=0
+N=21 K=3 sets(with 0, all delta)=12 dilated-arc-pullbacks=12 (u=1: 9) other=0
+N=22 K=3 sets(with 0, all delta)=9 dilated-arc-pullbacks=9 (u=1: 9) other=0
+N=23 K=3 sets(with 0, all delta)=15 dilated-arc-pullbacks=15 (u=1: 9) other=0
+N=24 K=4 sets(with 0, all delta)=12 dilated-arc-pullbacks=12 (u=1: 12) other=0
+N=25 K=4 sets(with 0, all delta)=4 dilated-arc-pullbacks=4 (u=1: 4) other=0
+N=26 K=4 sets(with 0, all delta)=12 dilated-arc-pullbacks=12 (u=1: 12) other=0
+N=27 K=4 sets(with 0, all delta)=12 dilated-arc-pullbacks=12 (u=1: 8) other=0
+N=28 K=4 sets(with 0, all delta)=24 dilated-arc-pullbacks=24 (u=1: 24) other=0
+N=29 K=4 sets(with 0, all delta)=20 dilated-arc-pullbacks=20 (u=1: 12) other=0
+N=30 K=5 sets(with 0, all delta)=10 dilated-arc-pullbacks=10 (u=1: 10) other=0
+N=31 K=5 sets(with 0, all delta)=5 dilated-arc-pullbacks=5 (u=1: 5) other=0
+N=32 K=5 sets(with 0, all delta)=10 dilated-arc-pullbacks=10 (u=1: 10) other=0
+N=33 K=5 sets(with 0, all delta)=15 dilated-arc-pullbacks=15 (u=1: 10) other=0
+N=34 K=5 sets(with 0, all delta)=15 dilated-arc-pullbacks=15 (u=1: 15) other=0
+N=35 K=5 sets(with 0, all delta)=30 dilated-arc-pullbacks=30 (u=1: 20) other=0
+N=36 K=6 sets(with 0, all delta)=24 dilated-arc-pullbacks=24 (u=1: 24) other=0
+N=37 K=6 sets(with 0, all delta)=6 dilated-arc-pullbacks=6 (u=1: 6) other=0
+N=38 K=6 sets(with 0, all delta)=18 dilated-arc-pullbacks=18 (u=1: 18) other=0
+N=39 K=6 sets(with 0, all delta)=24 dilated-arc-pullbacks=24 (u=1: 18) other=0
+N=40 K=6 sets(with 0, all delta)=30 dilated-arc-pullbacks=30 (u=1: 30) other=0
+N=41 K=6 sets(with 0, all delta)=30 dilated-arc-pullbacks=30 (u=1: 18) other=0
+N=42 K=7 sets(with 0, all delta)=14 dilated-arc-pullbacks=14 (u=1: 14) other=0
+N=43 K=7 sets(with 0, all delta)=7 dilated-arc-pullbacks=7 (u=1: 7) other=0
+N=44 K=7 sets(with 0, all delta)=14 dilated-arc-pullbacks=14 (u=1: 14) other=0
+N=45 K=7 sets(with 0, all delta)=21 dilated-arc-pullbacks=21 (u=1: 14) other=0
+N=46 K=7 sets(with 0, all delta)=21 dilated-arc-pullbacks=21 (u=1: 21) other=0
+N=47 K=7 sets(with 0, all delta)=35 dilated-arc-pullbacks=35 (u=1: 21) other=0
+N=48 K=8 sets(with 0, all delta)=32 dilated-arc-pullbacks=32 (u=1: 32) other=0
+N=49 K=8 sets(with 0, all delta)=8 dilated-arc-pullbacks=8 (u=1: 8) other=0
+N=50 K=8 sets(with 0, all delta)=24 dilated-arc-pullbacks=24 (u=1: 24) other=0
+N=51 K=8 sets(with 0, all delta)=24 dilated-arc-pullbacks=24 (u=1: 16) other=0
+N=52 K=8 sets(with 0, all delta)=48 dilated-arc-pullbacks=48 (u=1: 48) other=0
+N=53 K=8 sets(with 0, all delta)=40 dilated-arc-pullbacks=40 (u=1: 24) other=0
+N=54 K=9 sets(with 0, all delta)=27 dilated-arc-pullbacks=27 (u=1: 27) other=0
+N=55 K=9 sets(with 0, all delta)=9 dilated-arc-pullbacks=9 (u=1: 9) other=0
+N=56 K=9 sets(with 0, all delta)=18 dilated-arc-pullbacks=18 (u=1: 18) other=0
+N=57 K=9 sets(with 0, all delta)=36 dilated-arc-pullbacks=36 (u=1: 27) other=0
+N=58 K=9 sets(with 0, all delta)=27 dilated-arc-pullbacks=27 (u=1: 27) other=0
+N=59 K=9 sets(with 0, all delta)=45 dilated-arc-pullbacks=45 (u=1: 27) other=0
+N=60 K=10 sets(with 0, all delta)=40 dilated-arc-pullbacks=40 (u=1: 40) other=0
+N=61 K=10 sets(with 0, all delta)=10 dilated-arc-pullbacks=10 (u=1: 10) other=0
+N=62 K=10 sets(with 0, all delta)=30 dilated-arc-pullbacks=30 (u=1: 30) other=0
+N=63 K=10 sets(with 0, all delta)=30 dilated-arc-pullbacks=30 (u=1: 20) other=0
+N=64 K=10 sets(with 0, all delta)=50 dilated-arc-pullbacks=50 (u=1: 50) other=0
+N=65 K=10 sets(with 0, all delta)=60 dilated-arc-pullbacks=60 (u=1: 40) other=0
+N=66 K=11 sets(with 0, all delta)=22 dilated-arc-pullbacks=22 (u=1: 22) other=0
+N=67 K=11 sets(with 0, all delta)=11 dilated-arc-pullbacks=11 (u=1: 11) other=0
+N=68 K=11 sets(with 0, all delta)=22 dilated-arc-pullbacks=22 (u=1: 22) other=0
+N=69 K=11 sets(with 0, all delta)=33 dilated-arc-pullbacks=33 (u=1: 22) other=0
+N=70 K=11 sets(with 0, all delta)=33 dilated-arc-pullbacks=33 (u=1: 33) other=0
+N=71 K=11 sets(with 0, all delta)=55 dilated-arc-pullbacks=55 (u=1: 33) other=0
+N=72 K=12 sets(with 0, all delta)=72 dilated-arc-pullbacks=72 (u=1: 72) other=0
+N=73 K=12 sets(with 0, all delta)=12 dilated-arc-pullbacks=12 (u=1: 12) other=0
+N=74 K=12 sets(with 0, all delta)=36 dilated-arc-pullbacks=36 (u=1: 36) other=0
+N=75 K=12 sets(with 0, all delta)=48 dilated-arc-pullbacks=48 (u=1: 36) other=0
+N=76 K=12 sets(with 0, all delta)=72 dilated-arc-pullbacks=72 (u=1: 72) other=0
+N=77 K=12 sets(with 0, all delta)=60 dilated-arc-pullbacks=60 (u=1: 36) other=0
+N=78 K=13 sets(with 0, all delta)=26 dilated-arc-pullbacks=26 (u=1: 26) other=0
+N=79 K=13 sets(with 0, all delta)=13 dilated-arc-pullbacks=13 (u=1: 13) other=0
+N=80 K=13 sets(with 0, all delta)=26 dilated-arc-pullbacks=26 (u=1: 26) other=0
+N=81 K=13 sets(with 0, all delta)=39 dilated-arc-pullbacks=39 (u=1: 26) other=0
+N=82 K=13 sets(with 0, all delta)=39 dilated-arc-pullbacks=39 (u=1: 39) other=0
+N=83 K=13 sets(with 0, all delta)=65 dilated-arc-pullbacks=65 (u=1: 39) other=0
+N=84 K=14 sets(with 0, all delta)=56 dilated-arc-pullbacks=56 (u=1: 56) other=0
+N=85 K=14 sets(with 0, all delta)=14 dilated-arc-pullbacks=14 (u=1: 14) other=0
+N=86 K=14 sets(with 0, all delta)=42 dilated-arc-pullbacks=42 (u=1: 42) other=0
+N=87 K=14 sets(with 0, all delta)=42 dilated-arc-pullbacks=42 (u=1: 28) other=0
+N=88 K=14 sets(with 0, all delta)=70 dilated-arc-pullbacks=70 (u=1: 70) other=0
+N=89 K=14 sets(with 0, all delta)=70 dilated-arc-pullbacks=70 (u=1: 42) other=0
+N=90 K=15 sets(with 0, all delta)=60 dilated-arc-pullbacks=60 (u=1: 60) other=0
+N=91 K=15 sets(with 0, all delta)=15 dilated-arc-pullbacks=15 (u=1: 15) other=0
+N=92 K=15 sets(with 0, all delta)=30 dilated-arc-pullbacks=30 (u=1: 30) other=0
+N=93 K=15 sets(with 0, all delta)=60 dilated-arc-pullbacks=60 (u=1: 45) other=0
+N=94 K=15 sets(with 0, all delta)=45 dilated-arc-pullbacks=45 (u=1: 45) other=0
+N=95 K=15 sets(with 0, all delta)=90 dilated-arc-pullbacks=90 (u=1: 60) other=0
+N=96 K=16 sets(with 0, all delta)=80 dilated-arc-pullbacks=80 (u=1: 80) other=0
+N=97 K=16 sets(with 0, all delta)=16 dilated-arc-pullbacks=16 (u=1: 16) other=0
+N=98 K=16 sets(with 0, all delta)=48 dilated-arc-pullbacks=48 (u=1: 48) other=0
+N=99 K=16 sets(with 0, all delta)=48 dilated-arc-pullbacks=48 (u=1: 32) other=0
+N=100 K=16 sets(with 0, all delta)=96 dilated-arc-pullbacks=96 (u=1: 96) other=0
+./enum_max 12 100 0  6.82s user 0.03s system 97% cpu 7.061 total
+## enum_max 12 60 1  (all admissible sets with |E| = floor(N/6)-1)
+N=18 K=2 sets=24 extendable=10 non-extendable-but-dilated-arc=10 neither=4
+N=19 K=2 sets=18 extendable=4 non-extendable-but-dilated-arc=14 neither=0
+N=20 K=2 sets=28 extendable=8 non-extendable-but-dilated-arc=18 neither=2
+N=21 K=2 sets=34 extendable=16 non-extendable-but-dilated-arc=14 neither=4
+N=22 K=2 sets=50 extendable=12 non-extendable-but-dilated-arc=20 neither=18
+N=23 K=2 sets=46 extendable=18 non-extendable-but-dilated-arc=28 neither=0
+N=24 K=3 sets=48 extendable=33 non-extendable-but-dilated-arc=15 neither=0
+N=25 K=3 sets=30 extendable=9 non-extendable-but-dilated-arc=21 neither=0
+N=26 K=3 sets=45 extendable=30 non-extendable-but-dilated-arc=15 neither=0
+N=27 K=3 sets=54 extendable=27 non-extendable-but-dilated-arc=27 neither=0
+N=28 K=3 sets=81 extendable=63 non-extendable-but-dilated-arc=18 neither=0
+N=29 K=3 sets=78 extendable=45 non-extendable-but-dilated-arc=33 neither=0
+N=30 K=4 sets=68 extendable=36 non-extendable-but-dilated-arc=24 neither=8
+N=31 K=4 sets=44 extendable=16 non-extendable-but-dilated-arc=28 neither=0
+N=32 K=4 sets=80 extendable=32 non-extendable-but-dilated-arc=40 neither=8
+N=33 K=4 sets=80 extendable=48 non-extendable-but-dilated-arc=28 neither=4
+N=34 K=4 sets=116 extendable=48 non-extendable-but-dilated-arc=44 neither=24
+N=35 K=4 sets=148 extendable=100 non-extendable-but-dilated-arc=44 neither=4
+N=36 K=5 sets=130 extendable=115 non-extendable-but-dilated-arc=15 neither=0
+N=37 K=5 sets=60 extendable=25 non-extendable-but-dilated-arc=35 neither=0
+N=38 K=5 sets=105 extendable=80 non-extendable-but-dilated-arc=25 neither=0
+N=39 K=5 sets=145 extendable=105 non-extendable-but-dilated-arc=35 neither=5
+N=40 K=5 sets=175 extendable=135 non-extendable-but-dilated-arc=40 neither=0
+N=41 K=5 sets=185 extendable=125 non-extendable-but-dilated-arc=55 neither=5
+N=42 K=6 sets=144 extendable=78 non-extendable-but-dilated-arc=54 neither=12
+N=43 K=6 sets=78 extendable=36 non-extendable-but-dilated-arc=42 neither=0
+N=44 K=6 sets=132 extendable=72 non-extendable-but-dilated-arc=48 neither=12
+N=45 K=6 sets=174 extendable=108 non-extendable-but-dilated-arc=60 neither=6
+N=46 K=6 sets=210 extendable=108 non-extendable-but-dilated-arc=66 neither=36
+N=47 K=6 sets=252 extendable=180 non-extendable-but-dilated-arc=66 neither=6
+N=48 K=7 sets=238 extendable=217 non-extendable-but-dilated-arc=21 neither=0
+N=49 K=7 sets=105 extendable=49 non-extendable-but-dilated-arc=56 neither=0
+N=50 K=7 sets=189 extendable=154 non-extendable-but-dilated-arc=35 neither=0
+N=51 K=7 sets=203 extendable=147 non-extendable-but-dilated-arc=49 neither=7
+N=52 K=7 sets=357 extendable=315 non-extendable-but-dilated-arc=42 neither=0
+N=53 K=7 sets=329 extendable=245 non-extendable-but-dilated-arc=77 neither=7
+N=54 K=8 sets=272 extendable=208 non-extendable-but-dilated-arc=48 neither=16
+N=55 K=8 sets=120 extendable=64 non-extendable-but-dilated-arc=56 neither=0
+N=56 K=8 sets=232 extendable=128 non-extendable-but-dilated-arc=88 neither=16
+N=57 K=8 sets=328 extendable=264 non-extendable-but-dilated-arc=56 neither=8
+N=58 K=8 sets=328 extendable=192 non-extendable-but-dilated-arc=88 neither=48
+N=59 K=8 sets=416 extendable=320 non-extendable-but-dilated-arc=88 neither=8
+N=60 K=9 sets=396 extendable=351 non-extendable-but-dilated-arc=45 neither=0
+./enum_max 12 60 1  0.52s user 0.00s system 74% cpu 0.705 total
+## enum_max 46 46 1 | 54 54 1 | 58 58 1  (sample 'neither' sets)
+  NON-ARC N=46 delta=8 period=46 E=0 1 2 3 24 25 
+  NON-ARC N=46 delta=8 period=46 E=0 1 2 22 23 24 
+  NON-ARC N=46 delta=8 period=46 E=0 1 2 23 24 45 
+  NON-ARC N=46 delta=8 period=46 E=0 1 2 24 25 26 
+  NON-ARC N=54 delta=18 period=54 E=0 1 2 3 4 28 29 30 
+  NON-ARC N=54 delta=18 period=54 E=0 1 2 3 26 27 28 29 
+  NON-ARC N=54 delta=18 period=54 E=0 1 2 3 27 28 29 53 
+  NON-ARC N=54 delta=18 period=54 E=0 1 2 3 28 29 30 31 
+  NON-ARC N=58 delta=10 period=58 E=0 1 2 3 4 30 31 32 
+  NON-ARC N=58 delta=10 period=58 E=0 1 2 3 28 29 30 31 
+  NON-ARC N=58 delta=10 period=58 E=0 1 2 3 29 30 31 57 
+  NON-ARC N=58 delta=10 period=58 E=0 1 2 3 30 31 32 33 
+## probe.py 12 40 20 1 (candidate m(G+S) >= 4m(E))
+new min |G+S|-4|E| = 0 N 12 delta 2 |E| 2 |E+E| 4 |G| 2 |G+S| 8 E [1, 7]
+new min |G+S|-4|E| = -4 N 12 delta 4 |E| 2 |E+E| 4 |G| 2 |G+S| 4 E [2, 8]
+new min |G+S|-4|E| = -8 N 24 delta 4 |E| 4 |E+E| 8 |G| 4 |G+S| 8 E [5, 11, 17, 23]
+new min |G+S|-4|E| = -12 N 36 delta 4 |E| 6 |E+E| 12 |G| 6 |G+S| 12 E [5, 11, 17, 23, 29, 35]
+## check_discrete_A.py 8 48 5 7
+checked 2410 admissible sets: all inequalities hold
