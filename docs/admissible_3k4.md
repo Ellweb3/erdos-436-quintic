@@ -1,5 +1,18 @@
 # Admissible sets without the 3k−4 conjecture: union bounds, run structure, covering
 
+> **Review status (independent referee, 2026-12-09).** Mathematically sound, with one MAJOR scope correction:
+> everything here works with the **four** twists {±1, ±2} (Problem B / LD(3,1)). It does **not** bound the two-twist
+> supremum μ* of `freiman_circle.md` Thm 4.2, and does **not** apply to Problem B₂ of `ld_families.md`
+> (with two twists |2·A + {1,2}| = 2k exactly and Prop 3 fails). Read every "push μ* below 0.2386" below as
+> "bound the four-twist supremum σ₁". Numerically nothing is lost: with T = {1, 2} the referee re-ran `maxadm`
+> and got the same maximum ⌊(p+3)/6⌋ for all primes 11 ≤ p ≤ 61.
+> Further corrections: the "ideas 1–3 cannot pass 1/4" statement is a restricted no-go (it excludes bounds that must
+> hold for all k ≤ (p+3)/6, not density-dependent bounds near k ≈ p/5); run structure gives m ≤ (k+1)/2 at k ≥ p/5;
+> Lemma 5 gets t ≥ ρk − 2 (not ρk − 1); Cor 4 needs C ≥ 0 and is close to a restatement of the target;
+> the identity |2·A+T| = 4|A| − 2|A∩(A+v)| needs p ≥ 11. The "p ≤ 31 at every k" minimum is not in any log.
+> Paper use: only the numerical line "max four-twist admissible set in ℤ/p is ⌊(p+3)/6⌋ for 11 ≤ p ≤ 157".
+
+
 Scope: try to push m(E) ≤ μ* = 0.238572 (Thm 4.2 of `freiman_circle.md`) below 0.2386, ideally below 1/5, **without** the ℤ/p 3k−4 conjecture, using only admissibility. Scripts are in `scripts/admissible_3k4/`.
 
 Labels:

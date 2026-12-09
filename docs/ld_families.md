@@ -1,5 +1,13 @@
 # All LD(p, s) families reduce to the two-twist Problem B
 
+> **Review status (independent referee, 2026-12-09).** Prop 1.1, Theorem 1, Corollary 2 CORRECT; the transfer of
+> `freiman_circle.md` Prop 2.5, Lemma 3.1, Lemma 4.1, Thm 4.2/4.4 to two twists {d, 2d} checked proof by proof
+> (lifts work twist by twist, {2^k d, 2^{k+1} d} is again of the form {d′, 2d′}). `alpha.c` re-checked against an
+> independent brute force (40 asymmetric cases, 0 mismatches); rounding lemma carries over. Note: run-freeness forces
+> {d_u, 2d_u} ⊂ B_c for **every** unit u simultaneously, a stronger condition not used here. Wording: "every δ" → "max over δ".
+> The heuristic "LD(3,1) is the most permissive family" is numerical only.
+
+
 Scope: the families LD(p, s) of `dp_axiom.md` Theorem 4, for every prime p, every depth s, every map C : (ℤ/p^s)^× → K into any torus K = 𝕋^D, and every balanced colouring c of K. The question is whether one of them is run-free for k = 5 colours. That would answer the paper's Question (§6 of `paper/erdos436.tex`) **negatively**.
 
 Labels:

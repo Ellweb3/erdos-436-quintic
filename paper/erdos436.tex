@@ -18,7 +18,7 @@
 \title[Three consecutive quintic residues]{Three consecutive quintic residues:\\ a lower bound, the pretentious case,\\ and a spectral reduction for Erd\H{o}s Problem 436}
 \author{Eldar Sufiyanov}
 \address{Independent researcher, Maldonado, Uruguay}
-\date{December 2026 (v1.3)}
+\date{December 2026 (v1.4)}
 \subjclass[2020]{11A15, 11N25, 11N60, 37A44, 11Y99}
 \keywords{power residues, consecutive residues, completely multiplicative functions, Furstenberg systems, Erd\H{o}s problems, Lean}
 
@@ -173,7 +173,7 @@ The proposition concerns a single triple of consecutive positions; it is not che
 
 \emph{Heuristic remarks.} (a) If locally $g(n+h)=c(\theta_n+h\alpha_n)$ for a rotation $\alpha_n$ on a torus (a ``local Bohr set'', the obstruction discussed in \cite[\S1]{TT3}), multiplicativity suggests that the distribution of $\alpha$ over logarithmic scales is invariant under $\alpha\mapsto n\alpha$ for all $n$; its support then contains $0$ by Dirichlet's approximation theorem, and nearly constant rotations produce runs. (b) In a model on $\Z_p\times\mu_5^\Z$ obeying prime-by-prime dilation axioms (see the question below), a deterministic $p$-adic component $P$ satisfies $P(qz)=P(z)+c_q$ on units for all primes $q\ne p$; density of these primes in $\Z_p^\times$ and automatic continuity of measurable eigenfunctions force $P$ to be a character, which has runs by Theorem~\ref{thm:pret}. Neither remark is a theorem about Furstenberg systems of $g$.
 
-\begin{question}
+\begin{question}\label{q:model}
 Let $p$ be a prime. Consider processes $(a,X)$ on $\Z_p\times(\Z/5)^\Z$ whose law is invariant under $(a,X)\mapsto(a+1,(X_{h+1})_h)$, with Haar marginal on $a$, such that:
 (D$_q$) for each prime $q\ne p$, $(a/q,(X_{qh})_h)$ is equal in law to $(a,X)$;
 (D$_p$) conditionally on $a\in p\Z_p$, $(a/p,(X_{ph})_h)$ is equal in law to $(a,X)$;
@@ -199,6 +199,8 @@ The rational spectrum of each ergodic component of this process is all of $\Z[1/
 
 \begin{remark}
 For a single class $E$ with $d,2d$ excluded, the three sets $E$, $E+d$, $E+2d$ and the sets $E+E$, $2E+d$, $2E+2d$ are pairwise disjoint up to null sets; with Kneser's theorem for compact connected abelian groups \cite{Kne,Mac} this gives $2m(E)+2m(E+K[2])\le1$, where $K[2]$ is the $2$-torsion subgroup. Hence $m(E)\le1/4$. On $K=\R/\Z$, discretising at prime resolution and applying the theorem of Candela, Gonz\'alez-S\'anchez and Grynkiewicz \cite[Thm.~1.4]{CGG} (a $3k-4$ type result in $\Z/p\Z$ with the conclusion that $A$ and $2A$ are controlled by progressions with a common difference), together with the observation that such progression structure is incompatible with admissibility once $6|A|>p+3$, improves this to $m(E)\le0.2386$; and any solution of the five-colour problem must satisfy $c(z)=c(z+\tfrac12)$ on a set of measure at least $0.594$. An exact computer search over colourings of $\R/\Z$ by $N$ equal cells shows that an admissible class has at most $\lfloor N/6\rfloor$ cells for $5\le N\le245$ (shift on the grid) and $N\le122$ (any real shift), so no class of a balanced $5$-colouring by cells exists in this range. Moreover, the $3k-4$ conjecture in $\Z/p\Z$ \cite[Conj.~1.2]{CGG} for $|A|/p\in[0.2,0.239]$ would imply $m(E)<1/5$, so the family of Proposition~\ref{prop:barrier} cannot be a counterexample for five colours on $\R/\Z$. Details are in the repository (\texttt{docs/problem\_b.md}, \texttt{docs/freiman\_circle.md}).
+
+None of this is special to the ternary digit. For the general family of the same shape, $X_n=c(\theta+n\alpha+C(u\,\ell(a+n)))$ with $\ell$ the unit part modulo $p^s$ ($p$ odd, $s\ge1$, $u$ a uniform unit, $C\colon(\Z/p^s\Z)^\times\to K$ arbitrary), all axioms of Question~\ref{q:model} hold, and the triples of consecutive unit parts $(1,1,2)$ and $(2,1,2)$ occur with positive probability (take $a+n=p^v y$ with $v\ge s$ and $y\equiv1,2$). Their second differences are $d$ and $2d$ with $d=C(2u)-C(u)$. Since all the arguments above use only the two twists $d,2d$, every such family satisfies $m(E)\le1/4$ on any torus, $m(E)\le0.2386$ on $\R/\Z$, and, under the $\Z/p\Z$ $3k-4$ conjecture, cannot be a five-colour counterexample on $\R/\Z$; for $p=2$ runs always occur. An exact search with the two twists $\{d,2d\}$ alone again gives at most $\lfloor N/6\rfloor$ cells for $5\le N\le160$ (\texttt{docs/ld\_families.md}).
 \end{remark}
 
 \begin{conjecture}\label{conj:sixth}
