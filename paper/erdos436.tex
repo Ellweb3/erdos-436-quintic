@@ -210,6 +210,8 @@ Let $E\subset\R/\Z$ be measurable and $d\in\R/\Z$ such that for each $\Delta\in\
 \end{conjecture}
 The bound is attained by $E=[0,1/6)$, $d=1/3$. Conjecture~\ref{conj:sixth} is equivalent to the statement that the cell search above returns $\lfloor N/6\rfloor$ for every $N$, and any bound $m(E)<1/5$ would already rule out the family of Proposition~\ref{prop:barrier} on $\R/\Z$ as a counterexample for five colours.
 
+For the families of the same shape on all tori one needs the strict bound $\sigma_1:=\sup_t\sigma(\R/\Z,t)<1/5$, where only the two twists $t,2t$ are excluded. Two partial results point at a single obstruction. First, $\sigma_1$ is attained: a maximising sequence has a limit, via an ultrapower of the frequencies, which is an admissible set $S$ of measure $\sigma_1$ on a compact connected metrizable abelian group $G$ (possibly larger than $\R/\Z$), and admissible sets on $(G,d)$ transfer back to the circle with arbitrarily small loss. Second, under the $\Z/p\Z$ $3k-4$ conjecture, $\sigma_1=1/5$ would force an exact configuration of doubling $3$: on a nontrivial quotient $G'$ of $G$ on which doubling is an automorphism, the sets $S'+S'$, $2S'+d'$ and $2S'+2d'$ partition $G'$ up to null sets, with measures $3/5,1/5,1/5$. Equivalently, in $\Z/p\Z$ one has to exclude admissible near-tilings $\Z/p\Z=(A+A)\sqcup(2\cdot A+\delta)\sqcup(2\cdot A+2\delta)\sqcup X$ with $|X|=o(p)$ and $|A|\approx p/5$. This is the regime of doubling exactly $3$, where no inverse theorem in $\Z/p\Z$ is available at this density; Jing and Meng \cite{JM} prove a continuous $3k-4$ theorem for sets of small measure in compact connected abelian groups and expect it to hold below measure $1/4$, but even that would only give $\sigma_1\le1/5$. Details: \texttt{docs/cov\_limit.md}, \texttt{docs/cov\_zp.md}, \texttt{docs/covering.md}.
+
 \begin{remark}
 Two further model-level facts. (i) If $X$ depends on $a$ only through $a\bmod p^s$, iterating (D$_p$) shows that $X$ is independent of $a$; then (D$_p$) holds unconditionally, (R) makes $\Pr(X_0=X_r=X_{2r})$ independent of $r$, and multiple recurrence gives runs. A counterexample must therefore see the full $p$-adic clock. (ii) Dropping (D$_2$) admits run-free processes: $X_n=\lfloor5\{\theta+n\alpha-\tfrac14[(n+a)\text{ odd}]\}\rfloor$, with $a$ uniform modulo $2$, satisfies stationarity, (D$_q$) for odd $q$, (R) and (U), and has no runs, but its rational spectrum $\{0,\tfrac12\}$ is not divisible.
 \end{remark}
@@ -262,6 +264,8 @@ Computations, proof drafting, formalisation and two internal referee passes were
 \bibitem{Hal} G.~Hal\'asz, \"Uber die Mittelwerte multiplikativer zahlentheoretischer Funktionen, \emph{Acta Math. Acad. Sci. Hungar.} 19 (1968), 365--403.
 \bibitem{Hil86} A.~Hildebrand, On consecutive $k$-th power residues, \emph{Monatsh. Math.} 102 (1986), 103--114.
 \bibitem{Hil} A.~Hildebrand, On consecutive $k$th power residues.~II, \emph{Michigan Math. J.} 38 (1991), 241--253.
+\bibitem{JM} Y. Jing and Y. Meng, \emph{Geometric lifting and Freiman's $3k-4$ theorem in compact connected abelian groups}, arXiv:2609.27322 (2026).
+
 \bibitem{Kne} M.~Kneser, Summenmengen in lokalkompakten abelschen Gruppen, \emph{Math. Z.} 66 (1956), 88--110.
 \bibitem{KMT} O.~Klurman, A.\,P.~Mangerel, J.~Ter\"av\"ainen, On Elliott's conjecture and applications, arXiv:2304.05344.
 \bibitem{EPAD} Erd\H{o}s problem-a-day, report on Problem 436, \url{https://erdosproblemaday.com/report/436} (accessed December 2026).
