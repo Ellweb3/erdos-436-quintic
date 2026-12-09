@@ -1,5 +1,15 @@
 # The per-prime dilation axiom (D_p) and Bohr models with a p-adic clock
 
+> **Review status (independent referee pass, 2026-12-09): accept with reservations.**
+> - Theorem 4 and the k ≥ 6 corollary are **correct**, with every axiom checked literally (c_q = c_p = 0). The rational spectrum is all of ℤ[1/3]/ℤ (divisible, so FLR is respected); still to be written out: measurability of a mod 3^m globally across components. Note the barrier holds for **k ≥ 6**, not only k ≥ 7.
+> - The family uses the **lowest** non-zero base-p digit, not the leading one; rename it accordingly.
+> - "The main question is reduced to Problem B" is **withdrawn**. A negative answer to Problem B rules out only LD(3,1); LD(p,s), other twisted-Bohr models and non-Bohr processes remain open. LD(3,1) at k = 5 is equivalent to the condition {±d, ±2d} ⊂ B_c with all four signs; "d, 2d ∈ B_S" is only necessary.
+> - Problem B search: in balanced mode only N ∈ {5, 10, …, 35} are meaningful (cap = N//5); d is restricted to (1/N)ℤ, and the search is 1-dimensional. This is evidence, not a theorem.
+> - The bound m(S) ≤ 1/4 needs essential sumsets / a Lebesgue density argument (disjointness holds up to null sets).
+> - **New:** under colour-rotation invariance (R) the constants c_q are redundant, so the axioms never see the values g(q). This is why a barrier exists so cheaply.
+> - "Must use 1/5 > 1/6 quantitatively" overstates; what is proved is only that the axioms fail to force runs for every k ≥ 6.
+
+
 Scope: the Question at the end of paper §6 (axioms (S), (D_q), (D_p), (R), (P) on ℤ_p × (ℤ/5)^ℤ), Example E of `kneser.md` §2, and the open "G-equation" of `kneser.md` §3.
 
 Labels:

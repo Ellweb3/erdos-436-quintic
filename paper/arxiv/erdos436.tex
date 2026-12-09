@@ -10,21 +10,21 @@
 \newtheorem{question}[theorem]{Question}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
-\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
 \newcommand{\E}{\mathbb{E}}\newcommand{\Elog}{\mathbb{E}^{\log}}
 \DeclareMathOperator{\Spec}{Spec}
 
 \title[Three consecutive quintic residues]{Three consecutive quintic residues:\\ a lower bound, the pretentious case,\\ and a spectral reduction for Erd\H{o}s Problem 436}
 \author{Eldar Sufiyanov}
 \address{Independent researcher, Maldonado, Uruguay}
-\date{December 2026}
+\date{December 2026 (v1.1)}
 \subjclass[2020]{11A15, 11N25, 11N60, 37A44, 11Y99}
 \keywords{power residues, consecutive residues, completely multiplicative functions, Furstenberg systems, Erd\H{o}s problems, Lean}
 
 \begin{document}
 
 \begin{abstract}
-For an odd integer $k\ge 5$ it is open whether every sufficiently large prime $p\equiv 1 \pmod k$ has three consecutive $k$-th power residues below an absolute constant; this is the case $m=3$ of Erd\H{o}s Problem~436. Equivalently, one asks whether every completely additive $f\colon\N\to\Z/k\Z$ vanishes at three consecutive integers. For $k=5$ we give an explicit labelling whose first such run starts at $2\,770\,035\,192$, so $\Lambda(5,3)\ge 2\,770\,035\,192$, verified by three separately written programs. We then prove that every labelling which agrees with a Dirichlet character of order dividing $k$ outside a set of primes $B$ with $\sum_{p\in B}1/p<\infty$ has runs of positive lower density; the existence of a run in this setting is formalised in Lean~4. Combining a theorem of Frantzikinakis, Lema\'nczyk and de la Rue with Furstenberg's multiple recurrence theorem, we observe that a counterexample must have non-trivial rational spectrum in every logarithmic Furstenberg system. Finally, conditionally on standard non-pretentiousness hypotheses, we describe constraints a counterexample must satisfy, and give a local triple law showing that, at a single difference, two-point information together with the vanishing of unbalanced three-point correlations cannot exclude it.
+For an odd integer $k\ge 5$ it is open whether every sufficiently large prime $p\equiv 1 \pmod k$ has three consecutive $k$-th power residues below an absolute constant; this is the case $m=3$ of Erd\H{o}s Problem~436. Equivalently, one asks whether every completely additive $f\colon\N\to\Z/k\Z$ vanishes at three consecutive integers. For $k=5$ we give an explicit labelling whose first such run starts at $2\,770\,035\,192$, so $\Lambda(5,3)\ge 2\,770\,035\,192$, verified by three separately written programs. We then prove that every labelling which agrees with a Dirichlet character of order dividing $k$ outside a set of primes $B$ with $\sum_{p\in B}1/p<\infty$ has runs of positive lower density; the existence of a run in this setting is formalised in Lean~4. Combining a theorem of Frantzikinakis, Lema\'nczyk and de la Rue with Furstenberg's multiple recurrence theorem, we observe that a counterexample must have non-trivial rational spectrum in every logarithmic Furstenberg system. Finally, conditionally on standard non-pretentiousness hypotheses, we describe constraints a counterexample must satisfy, and give a local triple law showing that, at a single difference, two-point information together with the vanishing of unbalanced three-point correlations cannot exclude it. We formulate the remaining problem as a question about stationary processes with a $p$-adic clock and prime-by-prime dilation symmetries, and show that its analogue for $k\ge6$ colours has a negative answer.
 \end{abstract}
 
 \maketitle
@@ -173,8 +173,32 @@ The proposition concerns a single triple of consecutive positions; it is not che
 \emph{Heuristic remarks.} (a) If locally $g(n+h)=c(\theta_n+h\alpha_n)$ for a rotation $\alpha_n$ on a torus (a ``local Bohr set'', the obstruction discussed in \cite[\S1]{TT3}), multiplicativity suggests that the distribution of $\alpha$ over logarithmic scales is invariant under $\alpha\mapsto n\alpha$ for all $n$; its support then contains $0$ by Dirichlet's approximation theorem, and nearly constant rotations produce runs. (b) In a model on $\Z_p\times\mu_5^\Z$ obeying prime-by-prime dilation axioms (see the question below), a deterministic $p$-adic component $P$ satisfies $P(qz)=P(z)+c_q$ on units for all primes $q\ne p$; density of these primes in $\Z_p^\times$ and automatic continuity of measurable eigenfunctions force $P$ to be a character, which has runs by Theorem~\ref{thm:pret}. Neither remark is a theorem about Furstenberg systems of $g$.
 
 \begin{question}
-Consider processes $(a,X)$ on $\Z_p\times(\Z/5)^\Z$ whose law is invariant under $(a,X)\mapsto(a+1,(X_{h+1})_h)$, with Haar marginal on $a$, such that: (D$_q$) for each prime $q\ne p$ there is $c_q\in\Z/5$ with $(a/q,(X_{qh})_h)$ equal in law to $(a,X+c_q)$; (D$_p$) for some $c_p$, conditionally on $a\in p\Z_p$, $(a/p,(X_{ph})_h)$ has the law of $(a,X+c_p)$; the law is invariant under $X\mapsto X+1$; and each pair $(X_0,X_r)$ is uniform given $a$. Does every such process satisfy $\Pr(X_0=X_1=X_2)>0$? Note that the dilation identity of \cite[Thm.~3.1]{FH} holds only on average over primes, whereas (D$_q$) is required prime by prime, so the axioms are a genuinely stronger assumption; we do not know whether Furstenberg systems of non-pretentious $g$ with purely $p$-adic rational spectrum satisfy them. A process satisfying the axioms with $\Pr(X_0=X_1=X_2)=0$ would be an analogue for this problem of Sawin's models \cite{Saw}.
+Let $p$ be a prime. Consider processes $(a,X)$ on $\Z_p\times(\Z/5)^\Z$ whose law is invariant under $(a,X)\mapsto(a+1,(X_{h+1})_h)$, with Haar marginal on $a$, such that:
+(D$_q$) for each prime $q\ne p$, $(a/q,(X_{qh})_h)$ is equal in law to $(a,X)$;
+(D$_p$) conditionally on $a\in p\Z_p$, $(a/p,(X_{ph})_h)$ is equal in law to $(a,X)$;
+(R) the law is invariant under $X\mapsto X+1$;
+(U) each pair $(X_0,X_r)$, $r\ne0$, is uniform on $(\Z/5)^2$ given $a$.
+Does every such process satisfy $\Pr(X_0=X_1=X_2)>0$?
 \end{question}
+
+Under (R), allowing colour shifts $X+c_q$ in (D$_q$) and (D$_p$) changes nothing, so the axioms do not see the values $g(q)$. The dilation identity of \cite[Thm.~3.1]{FH} holds only on average over primes, whereas (D$_q$) is required prime by prime; we do not know whether Furstenberg systems of non-pretentious $g$ with purely $p$-adic rational spectrum satisfy these axioms. A process satisfying them with $\Pr(X_0=X_1=X_2)=0$ would be an analogue for this problem of Sawin's models \cite{Saw}. The following proposition shows that the answer depends on the number of colours.
+
+\begin{proposition}[a barrier for $k\ge6$ colours]\label{prop:barrier}
+For every $k\ge6$, the analogue of the Question with $\Z/5$ replaced by $\Z/k$ has a negative answer.
+\end{proposition}
+\begin{proof}
+Take $p=3$. For $x\in\Z_3\setminus\{0\}$ let $\ell(x)\in\{\pm1\}$ be the lowest non-zero ternary digit of $x$, written as $\pm1$; then $\ell(xy)=\ell(x)\ell(y)$ and $\ell(3x)=\ell(x)$. Let $\theta,\alpha$ be uniform on $\R/\Z$, $a$ Haar on $\Z_3$, $u$ uniform on $\{\pm1\}$ and $U$ uniform on $\Z/k$, all independent, and put
+\[
+X_n=\bigl\lfloor k\{\theta+n\alpha+\tfrac{u}{3}\ell(a+n)\}\bigr\rfloor+U .
+\]
+Stationarity holds via $(\theta,\alpha,a,u,U)\mapsto(\theta+\alpha,\alpha,a+1,u,U)$. For $q\ne3$, $a+qh=q(a/q+h)$ gives $X_{qh}=\lfloor k\{\theta+h(q\alpha)+\tfrac{u\ell(q)}{3}\ell(a/q+h)\}\rfloor+U$, and $(a,\theta,\alpha,u,U)\mapsto(a/q,\theta,q\alpha,u\ell(q),U)$ preserves the joint law; (D$_3$) follows in the same way from $\ell(3y)=\ell(y)$, and (R) from $U\mapsto U+1$. Given $(a,u)$, the points $\theta$ and $\theta+r\alpha$ are independent and uniform for $r\ne0$, which gives (U). Finally, among three consecutive integers one checks from the three residues of $a+n$ modulo $3$ that the second difference $\frac u3(\ell(a+n)-2\ell(a+n+1)+\ell(a+n+2))$ is always $\pm\frac13\pmod1$. Three points of $\R/\Z$ in one arc $[j/k,(j+1)/k)$ have second difference in $(-2/k,2/k)$, and $1/3\ge2/k$ for $k\ge6$, so $X_n=X_{n+1}=X_{n+2}$ never occurs.
+\end{proof}
+
+The rational spectrum of each ergodic component of this process is all of $\Z[1/3]/\Z$, so it is divisible, as \cite[Cor.~2.3]{FLR} requires of Furstenberg systems. For $k=5$ the same process has $\Pr(X_0=X_1=X_2)=1/180$. Thus a positive answer to the Question must use a property of five colours that fails for six; for this family with $p=3$ and arbitrary balanced colourings of a torus in place of arcs, a negative answer for $k=5$ is equivalent to finding a balanced $5$-colouring of a torus and a shift $d$ such that $\pm d,\pm2d$ are all excluded second differences.
+
+\begin{remark}
+Two further model-level facts. (i) If $X$ depends on $a$ only through $a\bmod p^s$, iterating (D$_p$) shows that $X$ is independent of $a$; then (D$_p$) holds unconditionally, (R) makes $\Pr(X_0=X_r=X_{2r})$ independent of $r$, and multiple recurrence gives runs. A counterexample must therefore see the full $p$-adic clock. (ii) Dropping (D$_2$) admits run-free processes: $X_n=\lfloor5\{\theta+n\alpha-\tfrac14[(n+a)\text{ odd}]\}\rfloor$, with $a$ uniform modulo $2$, satisfies stationarity, (D$_q$) for odd $q$, (R) and (U), and has no runs, but its rational spectrum $\{0,\tfrac12\}$ is not divisible.
+\end{remark}
 
 \section{Numerical observations}\label{sec:num}
 

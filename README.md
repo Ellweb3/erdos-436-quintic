@@ -14,6 +14,7 @@ This repository holds a new lower bound for Λ(5,3), proofs (on paper and in Lea
 | 4 | The same holds with exceptions on any set where Σ 1/p < ∞ (existence; positive density) | Lean 4 ✔ for existence, paper for positive density |
 | 5 | A Furstenberg system with trivial rational spectrum gives runs of positive density | paper, refereed internally |
 | 6 | Constraints a counterexample must satisfy, with a local law that has no runs | conditional / heuristic, labelled as such |
+| 7 | Barrier: for k ≥ 6 colours a process satisfying all the model axioms has no runs (`docs/dp_axiom.md`) | paper, Prop. 12, refereed internally |
 | — | Is Λ(5,3) finite? | **open**, even for Ω(n) mod 5 |
 
 ## The problem in one paragraph
@@ -82,7 +83,9 @@ The summable case avoids the prime number theorem: it uses the convergent tail o
 - `pretentious.md`: the sieve proof;
 - `conditional.md`: trivial rational spectrum implies runs;
 - `reduction.md` and `padic.md`: what a counterexample must look like;
-- `bohr_obstruction.md`: why rotation-type obstructions fail.
+- `bohr_obstruction.md`: why rotation-type obstructions fail;
+- `kneser.md`: Kneser-type statements and their limits;
+- `dp_axiom.md`: the per-prime dilation axiom, twisted-Bohr models, and the k ≥ 6 barrier.
 
 A counterexample g would have to:
 - pretend to no character;
