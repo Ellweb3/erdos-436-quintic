@@ -1,0 +1,16 @@
+[package]
+name = "cov_zp"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+erdos436-search = { path = "../../search" }
+
+[[bin]]
+name = "profile"
+path = "src/profile.rs"
+
+[profile.release]
+opt-level = 3
+
+[workspace]

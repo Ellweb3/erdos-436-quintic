@@ -1,0 +1,39 @@
+p=23 violations=0
+p=23 k=3 sets=51 minM/k=0.8486 bound mu/(1-mu)=0.1500 min(|S|+R-4k)=-2 slack s in [11,12]
+p=23 k=4 sets=20 minM/k=0.8153 bound mu/(1-mu)=0.2105 min(|S|+R-4k)=-2 slack s in [6,8]
+p=41 violations=0
+p=41 k=5 sets=1430 minM/k=0.6504 bound mu/(1-mu)=0.1389 min(|S|+R-4k)=-2 slack s in [16,22]
+p=41 k=6 sets=324 minM/k=0.6024 bound mu/(1-mu)=0.1714 min(|S|+R-4k)=-2 slack s in [10,18]
+p=41 k=7 sets=21 minM/k=0.9427 bound mu/(1-mu)=0.2059 min(|S|+R-4k)=-2 slack s in [13,14]
+p=53 violations=0
+p=53 k=7 sets=2443 minM/k=0.5605 bound mu/(1-mu)=0.1522 min(|S|+R-4k)=-2 slack s in [14,26]
+p=53 k=8 sets=288 minM/k=0.8878 bound mu/(1-mu)=0.1778 min(|S|+R-4k)=-2 slack s in [16,22]
+p=53 k=9 sets=27 minM/k=0.9472 bound mu/(1-mu)=0.2045 min(|S|+R-4k)=-2 slack s in [17,18]
+p=67 violations=0
+p=67 k=8 sets=28632 minM/k=0.5409 bound mu/(1-mu)=0.1356 min(|S|+R-4k)=-2 slack s in [19,36]
+p=67 k=9 sets=4950 minM/k=0.6005 bound mu/(1-mu)=0.1552 min(|S|+R-4k)=-2 slack s in [15,32]
+p=67 k=10 sets=760 minM/k=0.8764 bound mu/(1-mu)=0.1754 min(|S|+R-4k)=-2 slack s in [17,28]
+p=67 k=11 sets=66 minM/k=0.9443 bound mu/(1-mu)=0.1964 min(|S|+R-4k)=-2 slack s in [22,24]
+p=79 violations=0
+p=79 k=10 sets=31290 minM/k=0.5807 bound mu/(1-mu)=0.1449 min(|S|+R-4k)=-2 slack s in [17,40]
+p=79 k=11 sets=6567 minM/k=0.7458 bound mu/(1-mu)=0.1618 min(|S|+R-4k)=-2 slack s in [18,36]
+p=79 k=12 sets=1032 minM/k=0.9097 bound mu/(1-mu)=0.1791 min(|S|+R-4k)=-2 slack s in [22,32]
+p=79 k=13 sets=78 minM/k=0.9474 bound mu/(1-mu)=0.1970 min(|S|+R-4k)=-2 slack s in [26,28]
+p=89 violations=0
+p=89 k=11 sets=104731 minM/k=0.5177 bound mu/(1-mu)=0.1410 min(|S|+R-4k)=-2 slack s in [17,46]
+p=89 k=12 sets=26892 minM/k=0.7143 bound mu/(1-mu)=0.1558 min(|S|+R-4k)=-2 slack s in [18,42]
+p=89 k=13 sets=5525 minM/k=0.9086 bound mu/(1-mu)=0.1711 min(|S|+R-4k)=-2 slack s in [26,38]
+p=89 k=14 sets=728 minM/k=0.9373 bound mu/(1-mu)=0.1867 min(|S|+R-4k)=-2 slack s in [30,34]
+p=89 k=15 sets=45 minM/k=0.9518 bound mu/(1-mu)=0.2027 min(|S|+R-4k)=-2 slack s in [29,30]
+p=97 violations=0
+p=97 k=12 sets=208512 minM/k=0.6048 bound mu/(1-mu)=0.1412 min(|S|+R-4k)=-2 slack s in [18,50]
+p=97 k=13 sets=56524 minM/k=0.7550 bound mu/(1-mu)=0.1548 min(|S|+R-4k)=-2 slack s in [21,46]
+p=97 k=14 sets=11704 minM/k=0.9069 bound mu/(1-mu)=0.1687 min(|S|+R-4k)=-2 slack s in [29,42]
+p=97 k=15 sets=1545 minM/k=0.9331 bound mu/(1-mu)=0.1829 min(|S|+R-4k)=-2 slack s in [33,38]
+p=97 k=16 sets=96 minM/k=0.9501 bound mu/(1-mu)=0.1975 min(|S|+R-4k)=-2 slack s in [32,34]
+p=101 violations=0
+p=101 k=13 sets=168948 minM/k=0.6166 bound mu/(1-mu)=0.1477 min(|S|+R-4k)=-2 slack s in [22,50]
+p=101 k=14 sets=42938 minM/k=0.7848 bound mu/(1-mu)=0.1609 min(|S|+R-4k)=-2 slack s in [23,46]
+p=101 k=15 sets=7950 minM/k=0.9186 bound mu/(1-mu)=0.1744 min(|S|+R-4k)=-2 slack s in [29,42]
+p=101 k=16 sets=928 minM/k=0.9415 bound mu/(1-mu)=0.1882 min(|S|+R-4k)=-2 slack s in [34,38]
+p=101 k=17 sets=51 minM/k=0.9524 bound mu/(1-mu)=0.2024 min(|S|+R-4k)=-2 slack s in [33,34]
