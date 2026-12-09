@@ -1,0 +1,10 @@
+Title: Three consecutive quintic residues: a lower bound, the pretentious case, and a spectral reduction for Erdős Problem 436
+Authors: Eldar Sufiyanov
+Primary category: math.NT
+Cross-list: math.DS
+MSC-class: 11A15 (Primary) 11N25, 11N60, 37A44, 11Y99 (Secondary)
+Comments: 7 pages. Certificate, verifiers and Lean 4 code: https://github.com/Ellweb3/erdos-436-quintic, doi:10.5281/zenodo.25016750
+License: CC BY 4.0
+
+Abstract:
+For an odd integer $k\ge 5$ it is open whether every sufficiently large prime $p\equiv 1 \pmod k$ has three consecutive $k$-th power residues below an absolute constant; this is the case $m=3$ of Erdős Problem 436. Equivalently, one asks whether every completely additive $f\colon\mathbb{N}\to\mathbb{Z}/k\mathbb{Z}$ vanishes at three consecutive integers. For $k=5$ we give an explicit labelling whose first such run starts at 2,770,035,192, so $\Lambda(5,3)\ge 2770035192$, verified by three separately written programs. We then prove that every labelling which agrees with a Dirichlet character of order dividing $k$ outside a set of primes $B$ with $\sum_{p\in B}1/p<\infty$ has runs of positive lower density; the existence of a run in this setting is formalised in Lean 4. Combining a theorem of Frantzikinakis, Lemańczyk and de la Rue with Furstenberg's multiple recurrence theorem, we observe that a counterexample must have non-trivial rational spectrum in every logarithmic Furstenberg system. Finally, conditionally on standard non-pretentiousness hypotheses, we describe constraints a counterexample must satisfy, and give a local triple law showing that, at a single difference, two-point information together with the vanishing of unbalanced three-point correlations cannot exclude it.
