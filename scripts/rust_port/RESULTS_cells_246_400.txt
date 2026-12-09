@@ -1,7 +1,0 @@
-N=246 max_delta alpha=41 (delta=2)  N/5=49.2 N/6=41.00  alpha<N/5  nodes=4977255408 t=36.3s
-N=247 max_delta alpha=41 (delta=82)  N/5=49.4 N/6=41.17  alpha<N/5  nodes=4338175579 t=22.8s
-N=248 max_delta alpha=41 (delta=82)  N/5=49.6 N/6=41.33  alpha<N/5  nodes=5163009948 t=28.9s
-N=249 max_delta alpha=41 (delta=82)  N/5=49.8 N/6=41.50  alpha<N/5  nodes=5663077641 t=46.7s
-N=250 max_delta alpha=41 (delta=82)  N/5=50.0 N/6=41.67  alpha<N/5  nodes=5981994377 t=31.1s
-N=251 max_delta alpha=41 (delta=42)  N/5=50.2 N/6=41.83  alpha<N/5  nodes=5971379147 t=26.9s
-N=252 max_delta alpha=42 (delta=2)  N/5=50.4 N/6=42.00  alpha<N/5  nodes=7354272356 t=47.3s
