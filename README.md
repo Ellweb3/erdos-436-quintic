@@ -57,7 +57,7 @@ label 0: 2 5 7 11 13 17 23 59 223 239 503 563 761 823 983 1193 1201 2689 8677 86
 label 2: 3109 4349 5987 19889 21019 124909 393739
 ```
 
-It was found in two stages:
+It was found in three stages:
 1. Exhaustive search over the labels of primes ≤ 23 (`labsearch`). The best labelling puts zeros on {2,5,7,11,13,17,23} and has its first run at 1 093 540 437.
 2. Greedy local search (`scripts/greedy.py`), which relabels prime factors of the current first run, up to 2 743 420 220.
 3. A depth-2 search (`scripts/lookahead.py`), which changes two labels at once: 461: 0→1 and 5987: 0→2.
@@ -87,18 +87,18 @@ The summable case avoids the prime number theorem: it uses the convergent tail o
 A counterexample g would have to:
 - pretend to no character;
 - have a hidden **p-adic** rotation in every logarithmic Furstenberg system;
-- under standard hypotheses, have uniform pairs at every distance and monochromatic 3-term progressions only at steps divisible by p, never at step 1.
+- under standard hypotheses, have uniform pairs at every distance and a density of monochromatic 3-term progressions c(r) that vanishes at r = 1 but not identically.
 
-Settling whether this can happen is the core of the problem. It is closely related to open cases of the Chowla–Elliott conjectures. Even the "synchronised" class f(n) = Ω(n) mod 5, which our record labellings belong to, is open.
+Settling whether this can happen is the core of the problem. It is closely related to open cases of the Chowla–Elliott conjectures. Even the "synchronised" labelling f(n) = Ω(n) mod 5 is open; our record labellings are this labelling corrected at finitely many primes.
 
 ## Repository layout
 
 ```
 paper/        preprint (LaTeX)
-verify/       independent C verifier + certificates
+verify/       two independent C verifiers + certificates
 src/          Rust tools: csp (LLMS method as constraint search), firsttrip (segmented sieve),
               labsearch (exhaustive small-prime labels), smooth, push
-scripts/      greedy / lookahead record search, class-labelling experiment
+scripts/      greedy / lookahead record search, class-labelling and interval experiments
 lean/         Lean 4 proofs
 docs/         research notes
 explainer/    interactive explainer and puzzle game (open the .html files in a browser)
@@ -107,6 +107,6 @@ runs/         logs of the searches
 
 ## Credits
 
-The computations, proof drafts and formalisation were done with the help of Claude (Anthropic). All Lean statements are machine-checked. The paper proofs were reviewed by independent adversarial passes, but have not yet been externally refereed.
+The computations, proof drafts and formalisation were done with the help of Claude (Anthropic). All Lean statements are machine-checked. The paper proofs were checked by separate AI review passes, but have not yet been refereed by an external human referee.
 
 Code: MIT licence.

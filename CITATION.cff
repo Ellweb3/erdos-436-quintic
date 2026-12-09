@@ -5,7 +5,7 @@ authors:
   - family-names: "Sufiyanov"
     given-names: "Eldar"
     affiliation: "Independent researcher, Maldonado, Uruguay"
-version: 1.0.0
+version: 1.0.1
 date-released: 2026-12-09
 license: MIT
 doi: "10.5281/zenodo.25016750"

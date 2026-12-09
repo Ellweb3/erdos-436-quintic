@@ -17,12 +17,14 @@
 \title[Three consecutive quintic residues]{Three consecutive quintic residues:\\ a lower bound, the pretentious case,\\ and a spectral reduction for Erd\H{o}s Problem 436}
 \author{Eldar Sufiyanov}
 \address{Independent researcher, Maldonado, Uruguay}
-\date{December 2026. Draft.}
+\date{December 2026}
+\subjclass[2020]{11A15, 11N25, 11N60, 37A44, 11Y99}
+\keywords{power residues, consecutive residues, completely multiplicative functions, Furstenberg systems, Erd\H{o}s problems, Lean}
 
 \begin{document}
 
 \begin{abstract}
-For an odd integer $k\ge 5$ it is open whether every sufficiently large prime $p\equiv 1 \pmod k$ has three consecutive $k$-th power residues below an absolute constant; this is the case $m=3$ of Erd\H{o}s Problem~436. Equivalently, one asks whether every completely additive $f\colon\N\to\Z/k\Z$ vanishes at three consecutive integers. For $k=5$ we give an explicit labelling whose first such run starts at $2\,770\,035\,192$, so $\Lambda(5,3)\ge 2\,770\,035\,192$, verified by three independently written programs. We then prove that every labelling which agrees with a Dirichlet character of order dividing $k$ outside a set of primes $B$ with $\sum_{p\in B}1/p<\infty$ has runs of positive lower density; the existence of a run in this setting is formalised in Lean~4. Combining a theorem of Frantzikinakis, Lema\'nczyk and de la Rue with Furstenberg's multiple recurrence theorem, we observe that a counterexample must have non-trivial rational spectrum in every logarithmic Furstenberg system. Finally, conditionally on standard non-pretentiousness hypotheses, we describe constraints a counterexample must satisfy, and give a local triple law showing that two-point information together with the vanishing of unbalanced three-point correlations cannot exclude it.
+For an odd integer $k\ge 5$ it is open whether every sufficiently large prime $p\equiv 1 \pmod k$ has three consecutive $k$-th power residues below an absolute constant; this is the case $m=3$ of Erd\H{o}s Problem~436. Equivalently, one asks whether every completely additive $f\colon\N\to\Z/k\Z$ vanishes at three consecutive integers. For $k=5$ we give an explicit labelling whose first such run starts at $2\,770\,035\,192$, so $\Lambda(5,3)\ge 2\,770\,035\,192$, verified by three separately written programs. We then prove that every labelling which agrees with a Dirichlet character of order dividing $k$ outside a set of primes $B$ with $\sum_{p\in B}1/p<\infty$ has runs of positive lower density; the existence of a run in this setting is formalised in Lean~4. Combining a theorem of Frantzikinakis, Lema\'nczyk and de la Rue with Furstenberg's multiple recurrence theorem, we observe that a counterexample must have non-trivial rational spectrum in every logarithmic Furstenberg system. Finally, conditionally on standard non-pretentiousness hypotheses, we describe constraints a counterexample must satisfy, and give a local triple law showing that, at a single difference, two-point information together with the vanishing of unbalanced three-point correlations cannot exclude it.
 \end{abstract}
 
 \maketitle
@@ -35,7 +37,7 @@ For a prime $p$ and integers $k,m\ge 2$ let $r(k,m,p)$ be the least $r\ge1$ such
 \]
 Erd\H{o}s Problem~436 \cite{EP436} asks which $\Lambda(k,m)$ are finite. The known landscape is:
 \begin{itemize}
-\item $\Lambda(k,2)<\infty$ for every $k$ (Hildebrand \cite{Hil86} for prime $k$, \cite{Hil} in general; see also \cite{Die}); small values such as $\Lambda(4,2)=1224$ and $\Lambda(5,2)=7888$ were computed in the 1960s (see \cite{EP436} and the references there).
+\item $\Lambda(k,2)<\infty$ for every $k$ (Hildebrand \cite{Hil86} for prime $k$, \cite{Hil} in general; see also \cite{Die}); small values such as $\Lambda(4,2)=1224$ \cite{BM} and $\Lambda(5,2)=7888$ \cite{LLM} were computed in the 1960s.
 \item $\Lambda(3,3)=23532$, by a celebrated early computer proof of D.\,H.~Lehmer, E.~Lehmer, Mills and Selfridge \cite{LLMS}.
 \item $\Lambda(k,m)=\infty$ for $m\ge 4$ (Graham \cite{Gra}) and $\Lambda(k,3)=\infty$ for even $k$ (Lehmer and Lehmer \cite{LL}; see \cite{EP436}).
 \end{itemize}
@@ -62,11 +64,11 @@ Our third result is a short observation combining \cite[Thm.~2.4]{FLR} with mult
 Let $k\ge2$ and $g\colon\N\to\mu_k$ completely multiplicative. If some logarithmic Furstenberg system of $g$ has trivial rational spectrum, then $\{n: g(n)=g(n+1)=g(n+2)=1\}$ has positive upper logarithmic density. If in addition $g$ does not pretend to be $1$, the same holds for $\{n:g(n)=\dots=g(n+m-1)=1\}$ for every $m\ge1$.
 \end{theorem}
 
-Thus a counterexample to the finiteness of $\Lambda(5,3)$ would be a $g$ that pretends to no Dirichlet character and whose Furstenberg systems all have non-trivial rational spectrum, which by \cite[Cor.~2.3]{FLR} contains a full $p$-adic odometer for at least one prime $p$. In Section~\ref{sec:structure} we record further constraints, conditional on non-pretentiousness hypotheses and partly heuristic, and exhibit a local triple law with uniform pair marginals, invariant under colour rotation, and with no monochromatic triple. Section~\ref{sec:num} records numerical evidence that delaying runs requires ``synchronising'' the labels of large primes.
+Thus a counterexample to the finiteness of $\Lambda(5,3)$ would be a $g$ that pretends to no Dirichlet character and whose Furstenberg systems all have non-trivial rational spectrum, hence (Section~\ref{sec:structure}) contains a full $p$-adic odometer for at least one prime $p$ \cite[Cor.~2.3]{FLR}. In Section~\ref{sec:structure} we record further constraints, conditional on non-pretentiousness hypotheses and partly heuristic, and exhibit a local triple law with uniform pair marginals, invariant under colour rotation, and with no monochromatic triple. Section~\ref{sec:num} records numerical evidence that delaying runs requires ``synchronising'' the labels of large primes.
 
 \section{Reduction to labellings}\label{sec:red}
 
-Throughout this section $k\ge3$ is odd. Let $p\equiv1\pmod k$ and let $\chi$ be a character of order $k$ modulo $p$. Writing $\chi(n)=\zeta_k^{f_\chi(n)}$ for $p\nmid n$ defines a completely additive $f_\chi\colon\{n:p\nmid n\}\to\Z/k\Z$, and $f_\chi(n)=0$ exactly when $n$ is a $k$-th power residue; the zero set does not depend on the choice of $\chi$. For $p\not\equiv1\pmod k$ every residue is a $k$-th power when $\gcd(k,p-1)=1$; in general the $k$-th powers are the $\gcd(k,p-1)$-th powers, and the same discussion applies with $k$ replaced by a proper divisor, for which a run occurs at least as early. We therefore consider $p\equiv 1\pmod k$.
+Throughout this section $k\ge3$ is odd. Let $p\equiv1\pmod k$ and let $\chi$ be a character of order $k$ modulo $p$. Writing $\chi(n)=\zeta_k^{f_\chi(n)}$ for $p\nmid n$ defines a completely additive $f_\chi\colon\{n:p\nmid n\}\to\Z/k\Z$, and $f_\chi(n)=0$ exactly when $n$ is a $k$-th power residue; the zero set does not depend on the choice of $\chi$. For $p\not\equiv1\pmod k$ every residue is a $k$-th power when $\gcd(k,p-1)=1$; in general the $k$-th powers are the $\gcd(k,p-1)$-th powers, and if $f_d$ is the corresponding $\Z/d\Z$-labelling for $d=\gcd(k,p-1)$, then $(k/d)f_d$ is a $\Z/k\Z$-labelling with the same zero set, so every bound for $\Z/k\Z$-labellings applies to $p$ as well. We therefore consider $p\equiv 1\pmod k$.
 
 \begin{lemma}[Mills \cite{Mil}]\label{lem:mills}
 Let $k$ be odd, $S$ a finite set of primes, and $a\colon S\to\Z/k\Z$. There are infinitely many primes $p\equiv1\pmod k$, $p\notin S$, admitting a character $\chi$ of order $k$ modulo $p$ with $f_\chi(q)=a(q)$ for all $q\in S$.
@@ -106,9 +108,9 @@ label $1$: all other primes\\
 
 \emph{Search.} We first searched exhaustively over labels of primes $\le 23$ with all larger primes labelled $1$; the best labelling (zeros on $\{2,5,7,11,13,17,23\}$) has its first run at $1\,093\,540\,437$. We then applied first-improvement local search, changing the label of one prime factor of a member of the current first run whenever this moves the run further, until no single change helps, which reached $2\,743\,420\,220$. A search over pairs of changes then found the improvement $461\colon 0\to1$, $5987\colon 0\to2$, giving Table~\ref{tab:cert}.
 
-\emph{Verification.} The position of the first run was computed by a multithreaded segmented sieve written in Rust, by a single-threaded segmented sieve written separately in C, and by a third segmented sieve in C written independently during refereeing; the three programs share no code, only the definition of a labelling. Each takes about a minute on a laptop. Certificate, programs and Lean files are archived at \href{https://doi.org/10.5281/zenodo.25016750}{doi:10.5281/zenodo.25016750} and \url{https://github.com/Ellweb3/erdos-436-quintic}.
+\emph{Verification.} The position of the first run was computed by a multithreaded segmented sieve written in Rust, by a single-threaded segmented sieve written separately in C, and by a third segmented sieve in C written separately by an AI review agent (\texttt{verify/verify\_independent.c}); the three programs share no code, only the definition of a labelling. Each takes about a minute on a laptop. Certificate, programs and Lean files are archived at \href{https://doi.org/10.5281/zenodo.25016750}{doi:10.5281/zenodo.25016750} and \url{https://github.com/Ellweb3/erdos-436-quintic}.
 
-\emph{Constraint search.} Independently of Theorem~\ref{thm:lower}, we reimplemented the method of \cite{LLMS} as a constraint search: one fixes the primes up to $P$, considers all windows of three consecutive $P$-smooth integers up to $N$, and asks whether some labelling of the primes $\le P$ avoids all-zero windows. If none does, $\Lambda\le N$. This reproduces $\Lambda(3,3)=23532$ and the values $\Lambda(4,2)=1224$, $\Lambda(5,2)=7888$. For $(k,m)=(5,3)$ the search remains satisfiable for $P\le 3000$, $N\le 10^7$, consistent with Theorem~\ref{thm:lower}.
+\emph{Constraint search.} As a check of our implementation, we reimplemented the method of \cite{LLMS} as a constraint search: one fixes the primes up to $P$, considers all windows of three consecutive $P$-smooth integers up to $N$, and asks whether some labelling of the primes $\le P$ avoids all-zero windows. If none does, $\Lambda\le N$. This reproduces $\Lambda(3,3)=23532$ and the values $\Lambda(4,2)=1224$, $\Lambda(5,2)=7888$. For $(k,m)=(5,3)$ the search remains satisfiable for $P\le 3000$, $N\le 10^7$, as it must by Theorem~\ref{thm:lower}. (Mills' solvability also covers $k=2,4$ \cite{Mil}, which is needed for $\Lambda(4,2)$.)
 
 \begin{remark}
 The previously best value we found is $37\,329\,226$, in an unrefereed online report \cite{EPAD}. Lehmer's guess $C<10^6$ \cite{Leh66} is false by a factor of more than $2700$.
@@ -125,10 +127,6 @@ Since $k$ is odd and $2\psi(-1)=\psi(1)=0$, we have $\psi(-1)=0$.
 \end{proof}
 
 \begin{remark}
-Lemma~\ref{lem:mills} holds for every odd $k$ \cite{Mil}; see also \cite{Mil65,LL}.
-\end{remark}
-
-\begin{remark}
 If $g=e(f/k)$ and $\chi$ is a Dirichlet character, then $\sum_p(1-\Re g(p)\bar\chi(p))/p<\infty$ forces $\chi^k$ to be principal and is equivalent to $\sum_{g(p)\ne\chi(p)}1/p<\infty$. Theorem~\ref{thm:pret} therefore covers every labelling whose $g$ pretends to be a Dirichlet character in the sense of Granville--Soundararajan \cite{GS}; twists $n^{it}$ with $t\neq0$ cannot occur for $\mu_k$-valued $g$, since $g^k=1$ would then pretend to be $n^{ikt}$. For trivial $\psi$ ($Q=1$) oddness of $k$ is not needed.
 \end{remark}
 
@@ -141,7 +139,7 @@ A logarithmic Furstenberg system of a multiplicative $f\colon\N\to\mathbb U$ has
 \end{theorem}
 
 \begin{proof}[Proof of Theorem~\ref{thm:spec}]
-If $g$ pretends to be $1$, i.e.\ $\sum_{g(p)\ne1}1/p<\infty$, Theorem~\ref{thm:pret} with $Q=1$ (valid for all $k$) gives runs of length $3$ of positive lower density. (For $m\ge4$ this case genuinely differs: if $g(2)\ne1$ and $g(p)=1$ for $p\ne2$, among any four consecutive integers one is $\equiv2\pmod4$, so there are no runs of length $4$; such $g$ has $2$-adic rational spectrum.) Otherwise, let $H=\{a\in\Z/k: g^a\text{ pretends to be }1\}$, a subgroup by the pretentious triangle inequality, so $H=d\Z/k$ with $d>1$. Bounded multiplicative functions not pretending to $1$ have logarithmic mean $0$ (Hal\'asz \cite{Hal}). Since $\sum_p|1-G(p)|/p<\infty$, the logarithmic density of $\{n:G(n)=1\}$ exists (Delange). With $A=\{x:x(0)=1\}$ and $1_A=k^{-1}\sum_aF_0^a$ on $\mu_k^\Z$,
+If $g$ pretends to be $1$, i.e.\ $\sum_{g(p)\ne1}1/p<\infty$, Theorem~\ref{thm:pret} with $Q=1$ (valid for all $k$) gives runs of length $3$ of positive lower density. (For $m\ge4$ this case genuinely differs: if $g(2)\ne1$ and $g(p)=1$ for $p\ne2$, among any four consecutive integers one is $\equiv2\pmod4$, so there are no runs of length $4$; such $g$ has $2$-adic rational spectrum.) Otherwise, let $H=\{a\in\Z/k: g^a\text{ pretends to be }1\}$, a subgroup by the pretentious triangle inequality, so $H=d\Z/k$ with $d>1$. Bounded multiplicative functions not pretending to $1$ have logarithmic mean $0$ (Hal\'asz \cite{Hal}; the twist $n^{it}$, $t\neq0$, is excluded as in the remark after Theorem~\ref{thm:pret}). Since $\sum_p|1-G(p)|/p<\infty$, the logarithmic density of $\{n:G(n)=1\}$ exists \cite{Del}. With $A=\{x:x(0)=1\}$ and $1_A=k^{-1}\sum_aF_0^a$ on $\mu_k^\Z$,
 \[
 \mu(A)=d^{-1}\,\mathrm{dens}_{\log}\{n:G(n)=1\}\ge d^{-1}\prod_{p:\,G(p)\ne1}(1-1/p)>0,\qquad G=g^d.
 \]
@@ -154,13 +152,13 @@ For even $k$ and for $m\ge4$ there are counterexamples; they are character-like 
 
 \section{Constraints on a putative counterexample}\label{sec:structure}
 
-Let $g\colon\N\to\mu_5$ be completely multiplicative without runs. By Theorems~\ref{thm:pret} and~\ref{thm:spec}, $g$ pretends to no Dirichlet character and every logarithmic Furstenberg system of $g$ has non-trivial rational spectrum; by \cite[Cor.~2.3]{FLR}, this spectrum contains $\{q/p^s\}$ for at least one prime $p$.
+Let $g\colon\N\to\mu_5$ be completely multiplicative with no $n$ such that $g(n)=g(n+1)=g(n+2)=1$. By Theorems~\ref{thm:pret} and~\ref{thm:spec}, $g$ pretends to no Dirichlet character and every logarithmic Furstenberg system of $g$ has non-trivial rational spectrum. Since the spectrum is a group, a non-trivial rational eigenvalue $a/b$ gives $1/b$ and hence $1/p$ for every prime $p\mid b$; as $g$ takes values in $\mu_5$ (so $g(p)\neq0$), \cite[Cor.~2.3]{FLR} then shows that the spectrum contains $\{q/p^s\}$ for such $p$.
 
-We say that $h$ \emph{weakly pretends} to $\chi$ if $\sum_{p\le x}(1-\Re h(p)\bar\chi(p))/p=o(\log\log x)$ along a sequence of $x$. Pretending implies weakly pretending; the converse fails, and $\mu_5$-valued $g$ that weakly pretend to a character without pretending to it are covered neither by Theorem~\ref{thm:pret} nor by the statements below. Assume now that no $g^j$, $j\not\equiv0\pmod5$, weakly pretends to any Dirichlet character, and that the hypotheses of Tao's two-point theorem \cite{Tao} hold for the relevant affine forms. Then:
+We say that $h$ \emph{weakly pretends} to $\chi$ if $\sum_{p\le x}(1-\Re h(p)\bar\chi(p))/p=o(\log\log x)$ along a sequence of $x$ (this is weaker than the notion with $x\to\infty$ in \cite{TT1}, so assuming its failure is the stronger hypothesis). Pretending implies weakly pretending; the converse fails, and $\mu_5$-valued $g$ that weakly pretend to a character without pretending to it are covered neither by Theorem~\ref{thm:pret} nor by the statements below. Assume now that no $g^j$, $j\not\equiv0\pmod5$, weakly pretends to any Dirichlet character, and that the hypotheses of Tao's two-point theorem \cite{Tao} hold for the relevant affine forms. Then:
 \begin{enumerate}
 \item for every $r$, the pair $(g(n),g(n+r))$ is equidistributed on $\mu_5^2$ in logarithmic density, also along residue classes $n\equiv b\pmod q$ \cite{Tao};
 \item every correlation $\Elog g^a(n)g^b(n+r)g^c(n+2r)$ with $a+b+c\not\equiv0\pmod5$ vanishes \cite[Thm.~1.2]{TT1}; consequently the logarithmic density $c(r)$ of $n$ with $g(n)=g(n+r)=g(n+2r)$ equal to a given colour is the same for each colour;
-\item $c(r)$ is a uniform limit of periodic functions \cite[Thm.~1.2]{TT1}; combined with the prime dilation identity \cite[Thm.~3.1]{FH}, for every $\varepsilon>0$ there is $Q_\varepsilon$ such that $|c(r)-c(r')|\le\varepsilon$ whenever $\gcd(r,Q_\varepsilon)=\gcd(r',Q_\varepsilon)$. A counterexample has $c(1)=0$, while $c(r)>0$ for some $r$ by multiple recurrence.
+\item by \cite[Thm.~1.2(iii)]{TT1}, $c(r)$ is a uniform limit of periodic functions which, the correlations being balanced (product $g^0=1$), are isotypic for the trivial character and hence invariant under multiplication by units modulo the period; so for every $\varepsilon>0$ there is $Q_\varepsilon$ such that $|c(r)-c(r')|\le\varepsilon$ whenever $\gcd(r,Q_\varepsilon)=\gcd(r',Q_\varepsilon)$. A counterexample has $c(1)=0$, while $c(r)>0$ for some $r$ by multiple recurrence.
 \end{enumerate}
 
 \begin{proposition}[local consistency]
@@ -170,17 +168,17 @@ Let $X$ be uniform on $\Z/5$, $D_1$ uniform and independent of $X$, $D_2=2D_1+1$
 $(X,D_1)$ is uniform on $(\Z/5)^2$, so $(X,Y)$ is uniform; $Y=X+D_1$ is uniform and independent of $D_1$, hence of $D_2$, so $(Y,Z)$ is uniform; $Z-X=3D_1+1$ is uniform and independent of $X$, so $(X,Z)$ is uniform. Invariance is clear, and $X=Y=Z$ would require $D_1=D_2=0$, which is impossible.
 \end{proof}
 
-The proposition concerns a single triple of consecutive positions; it is not checked against the joint law at several differences, within residue classes, or against dilation relations. It shows only that items 1--2 at difference $1$ do not force runs. For the Liouville function, Matom\"aki, Radziwi\l\l\ and Tao \cite{MRT} obtain all sign patterns of length $3$ by a forcing argument that uses the known values $\lambda(2)=\lambda(3)=\lambda(5)=-1$ and the two-valuedness of $\lambda$; neither is available here, since the adversary chooses $g(2),g(3),g(5)$, and a non-identity value leaves four alternatives.
+The proposition concerns a single triple of consecutive positions; it is not checked against the joint law at several differences, within residue classes, or against dilation relations. It shows only that item~2 and the unconditional (non-residue-class) part of item~1, at difference $1$, do not force runs. For the Liouville function, Matom\"aki, Radziwi\l\l\ and Tao \cite{MRT} obtain all sign patterns of length $3$ by a forcing argument that uses the known values $\lambda(2)=\lambda(3)=\lambda(5)=-1$ and the two-valuedness of $\lambda$; neither is available here, since the adversary chooses $g(2),g(3),g(5)$, and a non-identity value leaves four alternatives.
 
 \emph{Heuristic remarks.} (a) If locally $g(n+h)=c(\theta_n+h\alpha_n)$ for a rotation $\alpha_n$ on a torus (a ``local Bohr set'', the obstruction discussed in \cite[\S1]{TT3}), multiplicativity suggests that the distribution of $\alpha$ over logarithmic scales is invariant under $\alpha\mapsto n\alpha$ for all $n$; its support then contains $0$ by Dirichlet's approximation theorem, and nearly constant rotations produce runs. (b) In a model on $\Z_p\times\mu_5^\Z$ obeying prime-by-prime dilation axioms (see the question below), a deterministic $p$-adic component $P$ satisfies $P(qz)=P(z)+c_q$ on units for all primes $q\ne p$; density of these primes in $\Z_p^\times$ and automatic continuity of measurable eigenfunctions force $P$ to be a character, which has runs by Theorem~\ref{thm:pret}. Neither remark is a theorem about Furstenberg systems of $g$.
 
 \begin{question}
-Consider stationary processes $(a,X)$ on $\Z_p\times(\Z/5)^\Z$ with Haar marginal on $a$, such that: (D$_q$) for each prime $q\ne p$, $(a/q,(X_{qh})_h)$ has the law of $(a,X+c_q)$; (D$_p$) conditionally on $a\in p\Z_p$, $(a/p,(X_{ph})_h)$ has the law of $(a,X+c_p)$; the law is invariant under $X\mapsto X+1$; and each pair $(X_0,X_r)$ is uniform given $a$. Does every such process satisfy $\Pr(X_0=X_1=X_2)>0$? We expect such axioms to hold for Furstenberg systems of non-pretentious $g$ whose rational spectrum is purely $p$-adic, but we have not proved this. A process satisfying the axioms with $\Pr(X_0=X_1=X_2)=0$ would be an analogue for this problem of Sawin's models \cite{Saw}.
+Consider processes $(a,X)$ on $\Z_p\times(\Z/5)^\Z$ whose law is invariant under $(a,X)\mapsto(a+1,(X_{h+1})_h)$, with Haar marginal on $a$, such that: (D$_q$) for each prime $q\ne p$ there is $c_q\in\Z/5$ with $(a/q,(X_{qh})_h)$ equal in law to $(a,X+c_q)$; (D$_p$) for some $c_p$, conditionally on $a\in p\Z_p$, $(a/p,(X_{ph})_h)$ has the law of $(a,X+c_p)$; the law is invariant under $X\mapsto X+1$; and each pair $(X_0,X_r)$ is uniform given $a$. Does every such process satisfy $\Pr(X_0=X_1=X_2)>0$? Note that the dilation identity of \cite[Thm.~3.1]{FH} holds only on average over primes, whereas (D$_q$) is required prime by prime, so the axioms are a genuinely stronger assumption; we do not know whether Furstenberg systems of non-pretentious $g$ with purely $p$-adic rational spectrum satisfy them. A process satisfying the axioms with $\Pr(X_0=X_1=X_2)=0$ would be an analogue for this problem of Sawin's models \cite{Saw}.
 \end{question}
 
 \section{Numerical observations}\label{sec:num}
 
-Starting from the labelling with zeros on $\{2,5,7,11,13,17,23\}$, we assigned to every other prime $p$ a label depending only on $p\bmod M$, ranging over all labels of the reduced classes modulo $M$ with the label of the class of $1$ normalised to $\{0,1\}$ by scaling. For $M\in\{3,4,5,8,12\}$ this gives $10+10+250+250+250=770$ class labellings. In every case the synchronised choice (one label $1$ for all classes) is best, and the best non-synchronised choice has its first run at $2429$, $1664$, $158\,013$, $158\,013$ and $80\,444$ respectively, against $1\,093\,540\,437$. Changing the labels of all primes in an interval also moves the first run earlier:
+Starting from the labelling with zeros on $\{2,5,7,11,13,17,23\}$, we assigned to every other prime $p$ a label depending only on $p\bmod M$, ranging over all labels of the reduced classes modulo $M$ with the label of the class of $1$ restricted to $\{0,1\}$; primes dividing $M$ other than those already labelled $0$ (that is, the prime $3$ for $M\in\{3,12\}$) keep label $1$, so for these $M$ the restriction is a genuine restriction of the search rather than a normalisation (script \texttt{scripts/dimsearch.py}). For $M\in\{3,4,5,8,12\}$ this gives $10+10+250+250+250=770$ class labellings. In every case the synchronised choice (one label $1$ for all classes) is best, and the best non-synchronised choice has its first run at $2429$, $1664$, $158\,013$, $158\,013$ and $80\,444$ respectively, against $1\,093\,540\,437$. Changing the labels of all primes in an interval of the same base labelling also moves the first run earlier (script \texttt{scripts/intervals.py}):
 
 \begin{center}\small
 \begin{tabular}{lrrr}
@@ -210,10 +208,12 @@ The following are proved in Lean~4 (toolchain \texttt{v4.35.0-rc2}) with Mathlib
 \end{itemize}
 
 \section*{Acknowledgements}
-Computations, proof drafting and formalisation were carried out with the assistance of an AI system (Claude, Anthropic); all statements were checked by machine where indicated and by independent review otherwise.
+Computations, proof drafting, formalisation and two internal referee passes were carried out with the assistance of an AI system (Claude, Anthropic). The Lean statements are machine-checked; the remaining proofs were checked by the author and by separate AI review passes, not yet by an external human referee. The author takes full responsibility for all content.
 
 \begin{thebibliography}{99}
 \bibitem{EP436} T.\,F.~Bloom, Erd\H{o}s Problem \#436, \url{https://www.erdosproblems.com/436}.
+\bibitem{BM} R.\,G.~Bierstedt, W.\,H.~Mills, On the bound for a pair of consecutive quartic residues of a prime, \emph{Proc. Amer. Math. Soc.} 14 (1963), 628--632.
+\bibitem{Del} H.~Delange, Sur les fonctions arithm\'etiques multiplicatives, \emph{Ann. Sci. \'Ecole Norm. Sup.} 78 (1961), 273--304.
 \bibitem{Die} C.~Dietzel, On a theorem of Hildebrand, \emph{Moscow J. Combin. Number Theory} 8 (2019), 189--191.
 \bibitem{FH} N.~Frantzikinakis, B.~Host, Furstenberg systems of bounded multiplicative functions and applications, \emph{Int. Math. Res. Not. IMRN} 2021, no.~8, 6077--6107.
 \bibitem{FLR} N.~Frantzikinakis, M.~Lema\'nczyk, T.~de la Rue, Furstenberg systems of pretentious and MRT multiplicative functions, \emph{Ergodic Theory Dynam. Systems} 45 (2025), no.~9, 2765--2844.
@@ -228,13 +228,13 @@ Computations, proof drafting and formalisation were carried out with the assista
 \bibitem{LL} D.\,H.~Lehmer, E.~Lehmer, On runs of residues, \emph{Proc. Amer. Math. Soc.} 13 (1962), 102--106.
 \bibitem{LLMS} D.\,H.~Lehmer, E.~Lehmer, W.\,H.~Mills, J.\,L.~Selfridge, Machine proof of a theorem on cubic residues, \emph{Math. Comp.} 16 (1962), 407--415.
 \bibitem{Leh66} D.\,H.~Lehmer, Mechanized mathematics, \emph{Bull. Amer. Math. Soc.} 72 (1966), 739--751.
+\bibitem{LLM} D.\,H.~Lehmer, E.~Lehmer, W.\,H.~Mills, Pairs of consecutive power residues, \emph{Canad. J. Math.} 15 (1963), 172--177.
 \bibitem{Mil} W.\,H.~Mills, Characters with preassigned values, \emph{Canad. J. Math.} 15 (1963), 169--171.
 \bibitem{Mil65} W.\,H.~Mills, Bounded consecutive residues and related problems, \emph{Proc. Sympos. Pure Math.} 8 (1965), 170--174.
 \bibitem{MRT} K.~Matom\"aki, M.~Radziwi\l\l, T.~Tao, Sign patterns of the Liouville and M\"obius functions, \emph{Forum Math. Sigma} 4 (2016), e14.
 \bibitem{Saw} W.~Sawin, Dynamical models for Liouville and obstructions to further progress on sign patterns, \emph{J. Number Theory} 213 (2020), 1--15.
 \bibitem{Tao} T.~Tao, The logarithmically averaged Chowla and Elliott conjectures for two-point correlations, \emph{Forum Math. Pi} 4 (2016), e8.
 \bibitem{TT1} T.~Tao, J.~Ter\"av\"ainen, The structure of logarithmically averaged correlations of multiplicative functions, with applications to the Chowla and Elliott conjectures, \emph{Duke Math. J.} 168 (2019), 1977--2027.
-\bibitem{TT2} T.~Tao, J.~Ter\"av\"ainen, Odd order cases of the logarithmically averaged Chowla conjecture, \emph{J. Th\'eor. Nombres Bordeaux} 30 (2018), 997--1015.
 \bibitem{TT3} T.~Tao, J.~Ter\"av\"ainen, Value patterns of multiplicative functions and related sequences, \emph{Forum Math. Sigma} 7 (2019), e33.
 \end{thebibliography}
 \end{document}
