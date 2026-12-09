@@ -1,5 +1,17 @@
 # Covering route to σ₁ < 1/5 (two twists)
 
+> **Review status (independent referee, 2026-12-09): ACCEPT WITH RESERVATIONS.** Lemma 1 (both forms), Prop 2 logic,
+> §3 ℤ/p facts, obstructions and numerics CORRECT. **One claim is WRONG:** "(Z) ⇒ (Cov) with ρ = 2" and "the Jing–Meng
+> μ < 1/4 conjecture gives σ₁ < 1/5" — (Z) applies only when |2A| ≤ 3k−4, which admissibility forces only for
+> k ≥ (p+4)/5; so both give only **σ₁ ≤ 1/5**, never strictly less (exactly the fixed point of §5.2). Read rows 3, 9 and §6
+> accordingly. Other corrections: (Cov_p) needs its O(1) uniform in p and all large p; delete the remark "one-sided
+> covering [0,L) gives 2L ≤ 1" (with a = 0 the lemma is vacuous); §5.1 sign: H is disjoint from E−t, E−2t; numerics are
+> logged for primes 41–127 (not 23–37); k₁/p ranges 0.124–0.146, largest failing ratio 0.119 (p=67, k=8); p=67, k=9
+> symmetric-radius failure has no witness printed. Jing–Meng arXiv:2609.27322 verified from the PDF: Thm 1.1 for
+> μ(B) ≤ μ(A) ≤ η_τ (non-explicit, from Bilu), weak conclusion A ⊂ χ⁻¹(I); the μ < 1/4 statement is an expectation.
+> Paper use: Lemma 1, Prop 2 as a conditional reduction, |2A| ≤ p−2|A|, the dilation counterexample, one numerical line.
+
+
 Scope: σ₁ = sup_t σ(𝕋, t), where σ(𝕋, t) is the largest measure of a measurable E ⊂ 𝕋 admissible at the two twists {t, 2t}. Downstream (`torus_d2.md`, Cor. D3) needs the **strict supremum** σ₁ < 1/5.
 
 Scripts are in `scripts/covering/`. This note has **not been refereed**.
