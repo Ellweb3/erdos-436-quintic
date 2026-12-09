@@ -1,5 +1,18 @@
 # Problem B₂ on 𝕋^D (D ≥ 2): dimension reduction to the circle
 
+> **Review status (independent referee, 2026-12-09): ACCEPT WITH RESERVATIONS.** All proofs re-derived; no error changes a result.
+> Lemma 1.1 (pull-back), Lemma 2.1 (slicing; works for every z, L may be disconnected/finite, Weil's formula, no direct-factor
+> assumption), Theorem D′ (the integrand of T_{K₀}(d′) is identically 0 for torsion d′ near d — no continuity of T used, same
+> mechanism as Theorem B of problem_b.md) and the bound 0.23857 on every torus 𝕋^D: CORRECT.
+> Corrections: (i) Theorem D: t = g/n depends on the representative (e.g. (1/5,2/5) = (6,2)/5); consistent because
+> σ(𝕋,t) ≥ σ(𝕋,kt), so σ(𝕋,t) depends only on the order of t — state this. (ii) §7.1 "reach 1/5 only if D=1 can" holds for
+> torsion d only; for non-torsion d it gives only σ₁ ≥ 1/5. (iii) Conditional exclusion under (Z) holds when some d_u is torsion;
+> general d needs sup < 1/5. (iv) Finite-K remark: fix v and use the event {v_p(a)=v}. (v) §6.4: a class is a coset of
+> 5ℤ/N₁ × ℤ/N₂ in general; cleaner: the measurable version pulls back an arc of length 1/5, which is never admissible.
+> (vi) Write σ, not α_D (clash with grid α_D(N)). (vii) The slice check is a code sanity check, tautological given Lemma 2.1.
+> Scope: tori 𝕋^D only (not 𝕋^D × G, solenoids).
+
+
 Scope: the two-twist Problem B₂ of `ld_families.md` §2 on K = 𝕋^D, D ≥ 2. Can a higher-dimensional torus give a run-free LD process for k = 5, i.e. a negative answer to Question `q:model` of `paper/erdos436.tex`?
 
 Labels:
@@ -7,7 +20,7 @@ Labels:
 - **NUMERICAL**: exact SAT computation. Scripts are in `scripts/torus_d2/`, raw output in `RESULTS_*.txt` there.
 - **HEURISTIC / FALSE**: as stated.
 
-This note has not been refereed.
+(Refereed — see Review status above.).
 
 **Notation.**
 - E ⊂ K is measurable, and E° is the set of its Lebesgue density points that lie in E.
