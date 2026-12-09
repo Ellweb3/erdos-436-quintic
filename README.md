@@ -1,5 +1,7 @@
 # Three consecutive quintic residues: Erdős Problem #436
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25016750.svg)](https://doi.org/10.5281/zenodo.25016750) [![ci](https://github.com/Ellweb3/erdos-436-quintic/actions/workflows/ci.yml/badge.svg)](https://github.com/Ellweb3/erdos-436-quintic/actions)
+
 > Is there a constant C such that every large prime p has three consecutive 5th-power residues below C?
 
 This repository holds a new lower bound for Λ(5,3), proofs (on paper and in Lean 4) that every labelling which pretends to be a character has the required runs, and a reduction showing where the problem is still open. The preprint is in [`paper/`](paper/erdos436.tex).

@@ -8,6 +8,7 @@ authors:
 version: 1.0.0
 date-released: 2026-12-09
 license: MIT
+doi: "10.5281/zenodo.25016750"
 repository-code: "https://github.com/Ellweb3/erdos-436-quintic"
 keywords: [Erdős problems, power residues, multiplicative functions, Lean 4, computational number theory]
 abstract: "Λ(5,3) ≥ 2 770 035 192 with an explicit certificate; pretentious case and spectral reduction; Lean 4 formalisation."
