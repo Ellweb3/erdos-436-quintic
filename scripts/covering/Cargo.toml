@@ -1,0 +1,16 @@
+[package]
+name = "covering"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+erdos436-search = { path = "../../search" }
+
+[[bin]]
+name = "wcover2"
+path = "src/wcover2.rs"
+
+[profile.release]
+opt-level = 3
+
+[workspace]
