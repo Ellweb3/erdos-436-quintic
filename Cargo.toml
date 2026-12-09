@@ -8,3 +8,8 @@ opt-level = 3
 lto = true
 codegen-units = 1
 panic = "abort"
+
+# Rust ports of the exact combinatorial searches (scripts/*/*.c); see search/ and scripts/rust_port/.
+# The root package stays the default member, so a plain `cargo build --release` is unchanged.
+[workspace]
+members = ["search"]

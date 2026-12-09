@@ -1,0 +1,283 @@
+# Rust port (search/) vs C reference programs -- bit-for-bit validation, 2026-12-09
+# Machine: macOS, 10 cores. C: cc -O3 (cells2d -DW=10, alpha -DW=4), single thread.
+# Rust: cargo build --release -p erdos436-search, rayon over all cores.
+# Command: scripts/rust_port/validate.sh full   (quick subset: make rust-search)
+# Each line compares full stdout after deleting the " t=...s" timing field
+# (C prints CPU time, Rust prints wall time). Every other character must match,
+# including the per-run B&B node counts printed by cells/cells2d.
+# Times below are wall-clock times for the whole command.
+#
+# Where the speedup comes from (do not read it as a pure thread count):
+#  - cells, cells2d: mask setup finds solutions of 2s=b mod N from a table, where the C code
+#    scans all s; plus parallelism over delta. The B&B itself is the same (identical node counts).
+#  - alpha: solve(c,b,n) uses a precomputed table, not the O(n) scan per call (the C version
+#    spends most of its time there); plus parallelism over d.
+#  - maxadm / maxadm_big / wcover / enum_near: one shared bitset B&B (maxadm.c's incremental
+#    candidate filter), parallel over the first two levels. maxadm_big.c recomputes candidates
+#    by a direct O(k^2) test; the Rust maxadm_big reuses the bitset filter, and its maximum
+#    matches C for every p tested. In max mode the bound uses a shared best, so node order
+#    differs, but the printed maximum is exact. Enumeration modes (kmin>0, wcover, enum_near)
+#    visit exactly the same sets as C (all admissible A with 0 in A and |A|>=kmin).
+#  - zp_check: same per-set work; parallel over the two smallest free elements.
+#
+# Not covered: cells col with a SOLUTION line. Every N tested (20..40) is infeasible, since
+# alpha < N/5, so the code that prints classes was never compared against C.
+#
+# prog       args                               lines  C wall     Rust wall  verdict
+cells      alpha 5 127                         123 lines  C    62.82s  Rust    1.30s  identical
+cells      col 20 5                             10 lines  C     0.04s  Rust    0.07s  identical
+cells      col 25 5                             12 lines  C     0.04s  Rust    0.04s  identical
+cells      col 30 5                             15 lines  C     0.04s  Rust    0.04s  identical
+cells      col 35 5                             17 lines  C     0.06s  Rust    0.04s  identical
+cells      col 40 5                             20 lines  C     0.06s  Rust    0.05s  identical
+cells2d    1 128                                 1 lines  C     2.85s  Rust    0.06s  identical
+cells2d    1 135                                 1 lines  C     2.27s  Rust    0.06s  identical
+cells2d    1 150                                 1 lines  C     4.21s  Rust    0.14s  identical
+cells2d    5 5                                   1 lines  C     0.04s  Rust    0.04s  identical
+cells2d    6 6                                   1 lines  C     0.06s  Rust    0.04s  identical
+cells2d    8 8                                   1 lines  C     0.10s  Rust    0.06s  identical
+cells2d    5 10                                  1 lines  C     0.10s  Rust    0.07s  identical
+cells2d    10 10                                 1 lines  C     0.55s  Rust    0.07s  identical
+cells2d    11 11                                 1 lines  C     0.79s  Rust    0.08s  identical
+cells2d    12 12                                 1 lines  C     1.77s  Rust    0.14s  identical
+cells2d    13 13                                 1 lines  C     4.24s  Rust    0.15s  identical
+cells2d    12 18                                 1 lines  C    10.37s  Rust    0.49s  identical
+cells2d    14 14                                 1 lines  C     7.13s  Rust    0.20s  identical
+cells2d    10 15                                 1 lines  C     2.91s  Rust    0.13s  identical
+cells2d    10 24                                 1 lines  C    15.04s  Rust    0.76s  identical
+cells2d    15 15                                 1 lines  C    15.45s  Rust    1.03s  identical
+cells2d    16 16                                 1 lines  C    24.47s  Rust    0.96s  identical
+cells2d    6 42                                  1 lines  C    29.76s  Rust    0.83s  identical
+cells2d    8 32                                  1 lines  C    29.09s  Rust    0.74s  identical
+cells2d    17 17                                 1 lines  C    32.29s  Rust    2.20s  identical
+alpha      1 5 half                              1 lines  C     2.93s  Rust    0.05s  identical
+alpha      1 6 half                              1 lines  C     0.03s  Rust    0.05s  identical
+alpha      1 7 half                              1 lines  C     0.04s  Rust    0.04s  identical
+alpha      1 8 half                              1 lines  C     0.03s  Rust    0.03s  identical
+alpha      1 9 half                              1 lines  C     0.04s  Rust    0.04s  identical
+alpha      1 10 half                             1 lines  C     0.04s  Rust    0.04s  identical
+alpha      1 11 half                             1 lines  C     0.04s  Rust    0.04s  identical
+alpha      1 12 half                             1 lines  C     0.04s  Rust    0.03s  identical
+alpha      1 13 half                             1 lines  C     0.04s  Rust    0.03s  identical
+alpha      1 14 half                             1 lines  C     0.05s  Rust    0.04s  identical
+alpha      1 15 half                             1 lines  C     0.05s  Rust    0.04s  identical
+alpha      1 16 half                             1 lines  C     0.07s  Rust    0.07s  identical
+alpha      1 17 half                             1 lines  C     0.04s  Rust    0.05s  identical
+alpha      1 18 half                             1 lines  C     0.06s  Rust    0.04s  identical
+alpha      1 19 half                             1 lines  C     0.06s  Rust    0.04s  identical
+alpha      1 20 half                             1 lines  C     0.05s  Rust    0.04s  identical
+alpha      1 21 half                             1 lines  C     0.06s  Rust    0.05s  identical
+alpha      1 22 half                             1 lines  C     0.06s  Rust    0.03s  identical
+alpha      1 23 half                             1 lines  C     0.08s  Rust    0.04s  identical
+alpha      1 24 half                             1 lines  C     0.07s  Rust    0.04s  identical
+alpha      1 25 half                             1 lines  C     0.08s  Rust    0.04s  identical
+alpha      1 26 half                             1 lines  C     0.08s  Rust    0.06s  identical
+alpha      1 27 half                             1 lines  C     0.10s  Rust    0.04s  identical
+alpha      1 28 half                             1 lines  C     0.10s  Rust    0.04s  identical
+alpha      1 29 half                             1 lines  C     0.12s  Rust    0.05s  identical
+alpha      1 30 half                             1 lines  C     0.13s  Rust    0.05s  identical
+alpha      1 31 half                             1 lines  C     0.13s  Rust    0.05s  identical
+alpha      1 32 half                             1 lines  C     0.14s  Rust    0.04s  identical
+alpha      1 33 half                             1 lines  C     0.31s  Rust    0.06s  identical
+alpha      1 34 half                             1 lines  C     0.17s  Rust    0.11s  identical
+alpha      1 35 half                             1 lines  C     0.31s  Rust    0.05s  identical
+alpha      1 36 half                             1 lines  C     0.33s  Rust    0.04s  identical
+alpha      1 37 half                             1 lines  C     0.31s  Rust    0.04s  identical
+alpha      1 38 half                             1 lines  C     0.28s  Rust    0.04s  identical
+alpha      1 39 half                             1 lines  C     0.31s  Rust    0.04s  identical
+alpha      1 40 half                             1 lines  C     0.34s  Rust    0.12s  identical
+alpha      1 41 half                             1 lines  C     0.40s  Rust    0.05s  identical
+alpha      1 42 half                             1 lines  C     0.41s  Rust    0.05s  identical
+alpha      1 43 half                             1 lines  C     0.44s  Rust    0.05s  identical
+alpha      1 44 half                             1 lines  C     0.50s  Rust    0.03s  identical
+alpha      1 45 half                             1 lines  C     0.50s  Rust    0.09s  identical
+alpha      1 46 half                             1 lines  C     0.58s  Rust    0.06s  identical
+alpha      1 47 half                             1 lines  C     0.85s  Rust    0.07s  identical
+alpha      1 48 half                             1 lines  C     0.74s  Rust    0.04s  identical
+alpha      1 49 half                             1 lines  C     0.79s  Rust    0.08s  identical
+alpha      1 50 half                             1 lines  C     1.07s  Rust    0.07s  identical
+alpha      1 51 half                             1 lines  C     0.78s  Rust    0.05s  identical
+alpha      1 52 half                             1 lines  C     0.91s  Rust    0.04s  identical
+alpha      1 53 half                             1 lines  C     0.89s  Rust    0.08s  identical
+alpha      1 54 half                             1 lines  C     0.98s  Rust    0.05s  identical
+alpha      1 55 half                             1 lines  C     1.01s  Rust    0.05s  identical
+alpha      1 56 half                             1 lines  C     1.19s  Rust    0.06s  identical
+alpha      1 57 half                             1 lines  C     4.06s  Rust    0.06s  identical
+alpha      1 58 half                             1 lines  C     1.94s  Rust    0.07s  identical
+alpha      1 59 half                             1 lines  C     1.59s  Rust    0.05s  identical
+alpha      1 60 half                             1 lines  C     1.75s  Rust    0.06s  identical
+alpha      1 61 half                             1 lines  C     1.89s  Rust    0.08s  identical
+alpha      1 62 half                             1 lines  C     1.72s  Rust    0.08s  identical
+alpha      1 63 half                             1 lines  C     1.92s  Rust    0.05s  identical
+alpha      1 64 half                             1 lines  C     2.36s  Rust    0.11s  identical
+alpha      1 65 half                             1 lines  C     2.21s  Rust    0.06s  identical
+alpha      1 66 half                             1 lines  C     2.46s  Rust    0.06s  identical
+alpha      1 67 half                             1 lines  C     2.02s  Rust    0.06s  identical
+alpha      1 68 half                             1 lines  C     2.33s  Rust    0.06s  identical
+alpha      1 69 half                             1 lines  C     3.27s  Rust    0.09s  identical
+alpha      1 70 half                             1 lines  C     4.80s  Rust    0.08s  identical
+alpha      1 71 half                             1 lines  C     4.50s  Rust    0.06s  identical
+alpha      1 72 half                             1 lines  C     6.38s  Rust    0.08s  identical
+alpha      1 73 half                             1 lines  C     3.73s  Rust    0.06s  identical
+alpha      1 74 half                             1 lines  C     6.60s  Rust    0.07s  identical
+alpha      1 75 half                             1 lines  C     7.55s  Rust    0.08s  identical
+alpha      1 76 half                             1 lines  C     7.08s  Rust    0.06s  identical
+alpha      1 77 half                             1 lines  C     7.96s  Rust    0.07s  identical
+alpha      1 78 half                             1 lines  C     8.91s  Rust    0.06s  identical
+alpha      1 79 half                             1 lines  C     9.85s  Rust    0.07s  identical
+alpha      1 80 half                             1 lines  C     9.37s  Rust    0.07s  identical
+alpha      1 81 half                             1 lines  C     9.81s  Rust    0.08s  identical
+alpha      1 82 half                             1 lines  C    10.83s  Rust    0.07s  identical
+alpha      1 83 half                             1 lines  C    11.05s  Rust    0.07s  identical
+alpha      1 84 half                             1 lines  C    11.22s  Rust    0.10s  identical
+alpha      1 85 half                             1 lines  C    12.18s  Rust    0.13s  identical
+alpha      1 86 half                             1 lines  C    11.76s  Rust    0.09s  identical
+alpha      1 87 half                             1 lines  C    12.31s  Rust    0.09s  identical
+alpha      1 88 half                             1 lines  C    12.81s  Rust    0.08s  identical
+alpha      1 89 half                             1 lines  C    21.76s  Rust    0.10s  identical
+alpha      1 90 half                             1 lines  C    26.95s  Rust    0.10s  identical
+alpha      1 91 half                             1 lines  C    25.00s  Rust    0.10s  identical
+alpha      1 92 half                             1 lines  C    27.82s  Rust    0.09s  identical
+alpha      1 93 half                             1 lines  C    30.71s  Rust    0.09s  identical
+alpha      1 94 half                             1 lines  C    28.87s  Rust    0.11s  identical
+alpha      1 95 half                             1 lines  C    31.01s  Rust    0.09s  identical
+alpha      1 96 half                             1 lines  C    30.42s  Rust    0.14s  identical
+alpha      1 97 half                             1 lines  C    33.29s  Rust    0.15s  identical
+alpha      1 98 half                             1 lines  C    28.08s  Rust    0.10s  identical
+alpha      1 99 half                             1 lines  C    27.98s  Rust    0.12s  identical
+alpha      1 100 half                            1 lines  C    37.30s  Rust    0.13s  identical
+alpha      1 60 halfall                         60 lines  C     5.51s  Rust    0.10s  identical
+alpha      1 130 half                            1 lines  C   102.56s  Rust    0.34s  identical
+alpha      5 5 half                              1 lines  C     0.07s  Rust    0.04s  identical
+alpha      6 6 half                              1 lines  C     0.29s  Rust    0.08s  identical
+alpha      8 8 half                              1 lines  C     5.10s  Rust    0.11s  identical
+alpha      5 10 half                             1 lines  C     1.60s  Rust    0.06s  identical
+alpha      10 10 half                            1 lines  C    23.50s  Rust    0.27s  identical
+alpha      11 11 half                            1 lines  C    34.66s  Rust    0.31s  identical
+alpha      6 18 half                             1 lines  C    30.99s  Rust    0.25s  identical
+alpha      7 7 list 1 2 2 4 3 0                  1 lines  C     0.06s  Rust    0.05s  identical
+alpha      1 97 list 0 5 0 10 0 17               1 lines  C     0.19s  Rust    0.05s  identical
+maxadm     11 0                                  1 lines  C     0.38s  Rust    0.04s  identical
+maxadm     13 0                                  1 lines  C     0.04s  Rust    0.05s  identical
+maxadm     17 0                                  1 lines  C     0.04s  Rust    0.04s  identical
+maxadm     19 0                                  1 lines  C     0.04s  Rust    0.04s  identical
+maxadm     23 0                                  1 lines  C     0.04s  Rust    0.04s  identical
+maxadm     29 0                                  1 lines  C     0.04s  Rust    0.04s  identical
+maxadm     31 0                                  1 lines  C     0.04s  Rust    0.04s  identical
+maxadm     37 0                                  1 lines  C     0.04s  Rust    0.04s  identical
+maxadm     41 0                                  1 lines  C     0.04s  Rust    0.04s  identical
+maxadm     43 0                                  1 lines  C     0.04s  Rust    0.04s  identical
+maxadm     47 0                                  1 lines  C     0.04s  Rust    0.06s  identical
+maxadm     53 0                                  1 lines  C     0.04s  Rust    0.06s  identical
+maxadm     59 0                                  1 lines  C     0.06s  Rust    0.03s  identical
+maxadm     61 0                                  1 lines  C     0.05s  Rust    0.04s  identical
+maxadm     67 0                                  1 lines  C     0.06s  Rust    0.13s  identical
+maxadm     71 0                                  1 lines  C     0.06s  Rust    0.04s  identical
+maxadm     73 0                                  1 lines  C     0.16s  Rust    0.06s  identical
+maxadm     79 0                                  1 lines  C     0.08s  Rust    0.04s  identical
+maxadm     83 0                                  1 lines  C     0.14s  Rust    0.04s  identical
+maxadm     89 0                                  1 lines  C     0.11s  Rust    0.04s  identical
+maxadm     97 0                                  1 lines  C     0.17s  Rust    0.06s  identical
+maxadm     101 0                                 1 lines  C     0.26s  Rust    0.06s  identical
+maxadm     103 0                                 1 lines  C     0.55s  Rust    0.05s  identical
+maxadm     107 0                                 1 lines  C     0.66s  Rust    0.09s  identical
+maxadm     109 0                                 1 lines  C     0.85s  Rust    0.12s  identical
+maxadm     113 0                                 1 lines  C     1.40s  Rust    0.07s  identical
+maxadm     127 0                                 1 lines  C     4.95s  Rust    0.15s  identical
+maxadm     11 1                                  1 lines  C     0.04s  Rust    0.05s  identical
+maxadm     13 1                                  1 lines  C     0.05s  Rust    0.04s  identical
+maxadm     17 1                                  1 lines  C     0.04s  Rust    0.08s  identical
+maxadm     19 1                                  1 lines  C     0.04s  Rust    0.05s  identical
+maxadm     23 1                                  1 lines  C     0.04s  Rust    0.08s  identical
+maxadm     29 1                                  1 lines  C     0.05s  Rust    0.05s  identical
+maxadm     31 1                                  1 lines  C     0.04s  Rust    0.05s  identical
+maxadm     37 1                                  1 lines  C     0.03s  Rust    0.05s  identical
+maxadm     41 1                                  1 lines  C     0.04s  Rust    0.04s  identical
+maxadm     43 1                                  1 lines  C     0.06s  Rust    0.14s  identical
+maxadm     47 1                                  1 lines  C     0.05s  Rust    0.05s  identical
+maxadm     53 1                                  1 lines  C     0.12s  Rust    0.05s  identical
+maxadm     59 1                                  1 lines  C     0.06s  Rust    0.06s  identical
+maxadm     61 1                                  1 lines  C     0.05s  Rust    0.04s  identical
+maxadm     67 1                                  1 lines  C     0.07s  Rust    0.06s  identical
+maxadm     71 1                                  1 lines  C     0.07s  Rust    0.05s  identical
+maxadm     73 1                                  1 lines  C     0.07s  Rust    0.04s  identical
+maxadm     79 1                                  1 lines  C     0.31s  Rust    0.06s  identical
+maxadm     83 1                                  1 lines  C     0.48s  Rust    0.09s  identical
+maxadm     89 1                                  1 lines  C     0.95s  Rust    0.10s  identical
+maxadm     97 1                                  1 lines  C     4.51s  Rust    0.16s  identical
+maxadm     101 1                                 1 lines  C     6.07s  Rust    0.11s  identical
+maxadm     103 1                                 1 lines  C     9.87s  Rust    0.17s  identical
+maxadm     107 1                                 1 lines  C    15.35s  Rust    0.28s  identical
+maxadm     109 1                                 1 lines  C    16.92s  Rust    0.49s  identical
+maxadm     113 1                                 1 lines  C    18.77s  Rust    0.55s  identical
+maxadm     11 0 1                                3 lines  C     0.03s  Rust    0.04s  identical
+maxadm     11 1 1                                3 lines  C     0.04s  Rust    0.05s  identical
+maxadm     13 0 1                                3 lines  C     0.06s  Rust    0.04s  identical
+maxadm     13 1 1                                3 lines  C     0.04s  Rust    0.04s  identical
+maxadm     17 0 1                                4 lines  C     0.04s  Rust    0.04s  identical
+maxadm     17 1 1                                4 lines  C     0.04s  Rust    0.09s  identical
+maxadm     19 0 1                                4 lines  C     0.04s  Rust    0.06s  identical
+maxadm     19 1 1                                4 lines  C     0.05s  Rust    0.06s  identical
+maxadm     23 0 1                                5 lines  C     0.03s  Rust    0.04s  identical
+maxadm     23 1 1                                5 lines  C     0.06s  Rust    0.07s  identical
+maxadm     29 0 1                                6 lines  C     0.07s  Rust    0.05s  identical
+maxadm     29 1 1                                6 lines  C     0.05s  Rust    0.05s  identical
+maxadm     31 0 1                                6 lines  C     0.04s  Rust    0.04s  identical
+maxadm     31 1 1                                6 lines  C     0.04s  Rust    0.03s  identical
+maxadm     61 0 8                                4 lines  C     0.05s  Rust    0.10s  identical
+maxadm     71 0 10                               4 lines  C     0.11s  Rust    0.05s  identical
+maxadm     67 1 9                                4 lines  C     0.30s  Rust    0.12s  identical
+maxadm_big 101                                   1 lines  C     0.98s  Rust    0.12s  identical
+maxadm_big 131                                   1 lines  C    13.44s  Rust    0.16s  identical
+maxadm_big 137                                   1 lines  C    19.31s  Rust    0.57s  identical
+maxadm_big 139                                   1 lines  C    21.18s  Rust    0.33s  identical
+maxadm_big 149                                   1 lines  C    53.51s  Rust    0.96s  identical
+maxadm_big 151                                   1 lines  C    55.00s  Rust    0.83s  identical
+maxadm_big 157                                   1 lines  C    67.85s  Rust    1.05s  identical
+wcover     61 8                                  3 lines  C     0.50s  Rust    0.03s  identical
+wcover     79 8                                  6 lines  C     0.26s  Rust    0.09s  identical
+wcover     89 9                                  7 lines  C     1.09s  Rust    0.25s  identical
+enum_near  61 8                                 15 lines  C     0.26s  Rust    0.05s  identical
+enum_near  67 9                                 15 lines  C     0.18s  Rust    0.04s  identical
+enum_near  71 10                                14 lines  C     0.27s  Rust    0.04s  identical
+zp_check   7 3                                   1 lines  C     0.21s  Rust    0.04s  identical
+zp_check   11 3                                  1 lines  C     0.03s  Rust    0.04s  identical
+zp_check   11 4                                  1 lines  C     0.04s  Rust    0.04s  identical
+zp_check   13 3                                  1 lines  C     0.04s  Rust    0.03s  identical
+zp_check   13 4                                  1 lines  C     0.03s  Rust    0.03s  identical
+zp_check   13 5                                  1 lines  C     0.05s  Rust    0.04s  identical
+zp_check   17 3                                  1 lines  C     0.03s  Rust    0.02s  identical
+zp_check   17 4                                  1 lines  C     0.04s  Rust    0.04s  identical
+zp_check   17 5                                  1 lines  C     0.03s  Rust    0.03s  identical
+zp_check   17 6                                  1 lines  C     0.04s  Rust    0.03s  identical
+zp_check   19 3                                  1 lines  C     0.03s  Rust    0.04s  identical
+zp_check   19 4                                  1 lines  C     0.07s  Rust    0.03s  identical
+zp_check   19 5                                  1 lines  C     0.03s  Rust    0.04s  identical
+zp_check   19 6                                  1 lines  C     0.03s  Rust    0.03s  identical
+zp_check   19 7                                  1 lines  C     0.05s  Rust    0.04s  identical
+zp_check   23 4                                  1 lines  C     0.04s  Rust    0.03s  identical
+zp_check   23 5                                  1 lines  C     0.03s  Rust    0.04s  identical
+zp_check   23 6                                  1 lines  C     0.04s  Rust    0.04s  identical
+zp_check   23 7                                  1 lines  C     0.03s  Rust    0.03s  identical
+zp_check   23 8                                  1 lines  C     0.04s  Rust    0.03s  identical
+zp_check   29 5                                  1 lines  C     0.03s  Rust    0.04s  identical
+zp_check   29 6                                  1 lines  C     0.03s  Rust    0.03s  identical
+zp_check   29 7                                  1 lines  C     0.03s  Rust    0.06s  identical
+zp_check   29 8                                  1 lines  C     0.06s  Rust    0.05s  identical
+zp_check   29 9                                  1 lines  C     0.11s  Rust    0.06s  identical
+zp_check   29 10                                 1 lines  C     0.19s  Rust    0.10s  identical
+zp_check   31 6                                  1 lines  C     0.03s  Rust    0.05s  identical
+zp_check   31 7                                  1 lines  C     0.04s  Rust    0.06s  identical
+zp_check   31 8                                  1 lines  C     0.08s  Rust    0.06s  identical
+zp_check   31 9                                  1 lines  C     0.20s  Rust    0.11s  identical
+zp_check   31 10                                 1 lines  C     0.44s  Rust    0.16s  identical
+zp_check   31 11                                 1 lines  C     0.82s  Rust    0.45s  identical
+zp_check   37 7                                  1 lines  C     0.06s  Rust    0.04s  identical
+zp_check   37 8                                  1 lines  C     0.18s  Rust    0.09s  identical
+zp_check   37 9                                  1 lines  C     0.62s  Rust    0.27s  identical
+zp_check   37 10                                 1 lines  C     2.26s  Rust    0.79s  identical
+zp_check   41 8                                  1 lines  C     0.36s  Rust    0.11s  identical
+zp_check   41 9                                  1 lines  C     1.37s  Rust    0.43s  identical
+zp_check   43 8                                  1 lines  C     0.48s  Rust    0.14s  identical
+zp_check   43 9                                  1 lines  C     2.27s  Rust    0.67s  identical
+ALL IDENTICAL

@@ -1,0 +1,24 @@
+## 2026-12-09 maxadm_big (Rust, 10 threads), MODE 0 = four twists T={+-1,+-2}; primes >= 163; per-run timeout 120s
+p=163 max|A|=27 floor((p+3)/6)=27   wall=1.5299s
+p=167 max|A|=28 floor((p+3)/6)=28   wall=2.2046s
+p=173 max|A|=29 floor((p+3)/6)=29   wall=3.2251s
+p=179 max|A|=30 floor((p+3)/6)=30   wall=5.4193s
+p=181 max|A|=30 floor((p+3)/6)=30   wall=10.421s
+p=191 max|A|=32 floor((p+3)/6)=32   wall=13.379s
+p=193 max|A|=32 floor((p+3)/6)=32   wall=14.894s
+p=197 max|A|=33 floor((p+3)/6)=33   wall=19.404s
+p=199 max|A|=33 floor((p+3)/6)=33   wall=24.007s
+p=211 max|A|=35 floor((p+3)/6)=35   wall=56.992s
+p=223 timeout (120s)
+## 2026-12-09 maxadm_big (Rust, 10 threads), MODE 1 = two twists T={1,2} (maxadm mode 1); primes >= 127; per-run timeout 120s
+p=127 max|A|=21 floor((p+3)/6)=21   mode=1 (T={1,2})  wall=.78608s
+p=131 max|A|=22 floor((p+3)/6)=22   mode=1 (T={1,2})  wall=1.4395s
+p=137 max|A|=23 floor((p+3)/6)=23   mode=1 (T={1,2})  wall=2.3748s
+p=139 max|A|=23 floor((p+3)/6)=23   mode=1 (T={1,2})  wall=3.2017s
+p=149 max|A|=25 floor((p+3)/6)=25   mode=1 (T={1,2})  wall=8.0011s
+p=151 max|A|=25 floor((p+3)/6)=25   mode=1 (T={1,2})  wall=11.575s
+p=157 max|A|=26 floor((p+3)/6)=26   mode=1 (T={1,2})  wall=24.691s
+p=163 max|A|=27 floor((p+3)/6)=27   mode=1 (T={1,2})  wall=38.434s
+p=167 max|A|=28 floor((p+3)/6)=28   mode=1 (T={1,2})  wall=45.212s
+p=173 max|A|=29 floor((p+3)/6)=29   mode=1 (T={1,2})  wall=80.242s
+p=179 timeout (120s)

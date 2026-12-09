@@ -1,0 +1,8 @@
+[package]
+name = "erdos436-search"
+version = "0.1.0"
+edition = "2021"
+description = "Multithreaded Rust ports of the exact searches in scripts/{problem_b,ld_families,admissible_3k4,freiman_circle}"
+
+[dependencies]
+rayon = "1"

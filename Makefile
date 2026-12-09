@@ -1,5 +1,5 @@
 # Erdős #436 — reproduce everything
-.PHONY: all build verify reproduce lean paper clean
+.PHONY: all build verify reproduce lean paper clean rust-search
 
 all: build verify
 
@@ -17,6 +17,10 @@ reproduce: build  ## reproduce classical values with the LLMS-style constraint s
 	./target/release/csp k=3 m=3 P=1000 N=23532 | tail -1
 	./target/release/csp k=5 m=2 P=1000 N=7888  | tail -1
 	./target/release/csp k=4 m=2 P=1000 N=1224  | tail -1
+
+rust-search:      ## Rust ports of the C exact searches (search/) + quick bit-for-bit check vs C
+	cargo build --release -p erdos436-search
+	scripts/rust_port/validate.sh quick
 
 lean:             ## build and check the Lean proofs
 	cd lean && lake exe cache get && lake build
