@@ -18,7 +18,7 @@
 \title[Three consecutive quintic residues]{Three consecutive quintic residues:\\ a lower bound, the pretentious case,\\ and a spectral reduction for Erd\H{o}s Problem 436}
 \author{Eldar Sufiyanov}
 \address{Independent researcher, Maldonado, Uruguay}
-\date{December 2026 (v1.2)}
+\date{December 2026 (v1.3)}
 \subjclass[2020]{11A15, 11N25, 11N60, 37A44, 11Y99}
 \keywords{power residues, consecutive residues, completely multiplicative functions, Furstenberg systems, Erd\H{o}s problems, Lean}
 
@@ -198,7 +198,7 @@ Stationarity holds via $(\theta,\alpha,a,u,U)\mapsto(\theta+\alpha,\alpha,a+1,u,
 The rational spectrum of each ergodic component of this process is all of $\Z[1/3]/\Z$, so it is divisible, as \cite[Cor.~2.3]{FLR} requires of Furstenberg systems. For $k=5$ the same process has $\Pr(X_0=X_1=X_2)=1/180$. Thus a positive answer to the Question must use a property of five colours that fails for six; for this family with $p=3$ and arbitrary balanced colourings of a torus in place of arcs, a negative answer for $k=5$ (with the shift $1/3$ replaced by an arbitrary $d$) is equivalent to finding a balanced $5$-colouring $c$ of a torus $K$ and $d\in K$ such that, for each colour class $E$ and each $\Delta\in\{\pm d,\pm2d\}$, the set of $(x,y,w)\in E^3$ with $x+w-2y=\Delta$ is null.
 
 \begin{remark}
-For a single class $E$ with $d,2d$ excluded, the three sets $E$, $E+d$, $E+2d$ and the sets $E+E$, $2E+d$, $2E+2d$ are pairwise disjoint up to null sets; with Kneser's theorem for compact connected abelian groups \cite{Kne,Mac} this gives $2m(E)+2m(E+K[2])\le1$, where $K[2]$ is the $2$-torsion subgroup. Hence $m(E)\le1/4$, and on $K=\R/\Z$ any solution must satisfy $c(z)=c(z+\tfrac12)$ on a set of measure at least $1/2$. An exact computer search over colourings of $\R/\Z$ by $N$ equal cells shows that an admissible class has at most $\lfloor N/6\rfloor$ cells for $5\le N\le245$ (shift on the grid) and $N\le122$ (any real shift), so no class of a balanced $5$-colouring by cells exists in this range. Details are in the repository (\texttt{docs/problem\_b.md}).
+For a single class $E$ with $d,2d$ excluded, the three sets $E$, $E+d$, $E+2d$ and the sets $E+E$, $2E+d$, $2E+2d$ are pairwise disjoint up to null sets; with Kneser's theorem for compact connected abelian groups \cite{Kne,Mac} this gives $2m(E)+2m(E+K[2])\le1$, where $K[2]$ is the $2$-torsion subgroup. Hence $m(E)\le1/4$. On $K=\R/\Z$, discretising at prime resolution and applying the theorem of Candela, Gonz\'alez-S\'anchez and Grynkiewicz \cite[Thm.~1.4]{CGG} (a $3k-4$ type result in $\Z/p\Z$ with the conclusion that $A$ and $2A$ are controlled by progressions with a common difference), together with the observation that such progression structure is incompatible with admissibility once $6|A|>p+3$, improves this to $m(E)\le0.2386$; and any solution of the five-colour problem must satisfy $c(z)=c(z+\tfrac12)$ on a set of measure at least $0.594$. An exact computer search over colourings of $\R/\Z$ by $N$ equal cells shows that an admissible class has at most $\lfloor N/6\rfloor$ cells for $5\le N\le245$ (shift on the grid) and $N\le122$ (any real shift), so no class of a balanced $5$-colouring by cells exists in this range. Moreover, the $3k-4$ conjecture in $\Z/p\Z$ \cite[Conj.~1.2]{CGG} for $|A|/p\in[0.2,0.239]$ would imply $m(E)<1/5$, so the family of Proposition~\ref{prop:barrier} cannot be a counterexample for five colours on $\R/\Z$. Details are in the repository (\texttt{docs/problem\_b.md}, \texttt{docs/freiman\_circle.md}).
 \end{remark}
 
 \begin{conjecture}\label{conj:sixth}
@@ -247,6 +247,7 @@ Computations, proof drafting, formalisation and two internal referee passes were
 \begin{thebibliography}{99}
 \bibitem{EP436} T.\,F.~Bloom, Erd\H{o}s Problem \#436, \url{https://www.erdosproblems.com/436}.
 \bibitem{BM} R.\,G.~Bierstedt, W.\,H.~Mills, On the bound for a pair of consecutive quartic residues of a prime, \emph{Proc. Amer. Math. Soc.} 14 (1963), 628--632.
+\bibitem{CGG} P.~Candela, D.~Gonz\'alez-S\'anchez, D.\,J.~Grynkiewicz, On sets with small sumset and $m$-sum-free sets in $\Z/p\Z$, \emph{Bull. Soc. Math. France}, to appear; arXiv:1909.07967.
 \bibitem{Del} H.~Delange, Sur les fonctions arithm\'etiques multiplicatives, \emph{Ann. Sci. \'Ecole Norm. Sup.} 78 (1961), 273--304.
 \bibitem{Die} C.~Dietzel, On a theorem of Hildebrand, \emph{Moscow J. Combin. Number Theory} 8 (2019), 189--191.
 \bibitem{FH} N.~Frantzikinakis, B.~Host, Furstenberg systems of bounded multiplicative functions and applications, \emph{Int. Math. Res. Not. IMRN} 2021, no.~8, 6077--6107.

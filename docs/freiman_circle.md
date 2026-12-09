@@ -1,5 +1,13 @@
 # Freiman's 3k−4 theorem on the circle, and what it gives for Problem B
 
+> **Review status (independent referee pass, 2026-12-09): correct with gaps; no error changes a result.** Reduction (Prop 2.5/Cor 2.6, with m(A+A) read as the essential sumset F_A), Lemmas 3.1–3.2 (3.2 needs pointwise admissibility A ⊂ E°), Thm 4.2 (μ* = 0.2385722), Thm 4.4 (conditional) and the CGG Thm 1.4 hypotheses/formula (α(1/5) = 0.189973) are confirmed against arXiv:1909.07967v2. Corrections:
+> - Cor 4.3: proved bounds are β′ ≥ 0.118997 and m(F_A) ≥ 0.437995; write [0.1189, 0.2) and [0.4379, 0.6), not [0.119, …) and (0.438, …).
+> - Mixed sets: only the two-arc model is ruled out, not the general mixed regime β′ ∈ [0.119, 0.2). For shifted Y, K must be shifted too.
+> - CdR Ex. 2.17 does not exist at density 1/5 (needs μ > 1/4); "no counterexample known" is unverified.
+> - ℤ/p numerics: "up to p/3" holds only for p ≤ 31 (p = 37: k ≤ 10; p = 41, 43: k = 8, 9; p = 47, 53 not run).
+> - Bull. SMF volume/pages unverified (arXiv says "to appear in Bull. SMF"); the literature-negative claim was not searched exhaustively.
+
+
 Scope: the reduction in `conjecture_b_prime.md` (Prop. 2.5, Cor. 2.6). It says Problem B on 𝕋 has no solution if no admissible A with m(A) = 1/5 has m(A+A) < 3/5. This note checks that reduction and surveys the continuous and ℤ/p versions of the 3k−4 theorem. It then finishes the argument in two forms: an unconditional one in part of the range, and a conditional one in the whole range.
 
 Labels:
