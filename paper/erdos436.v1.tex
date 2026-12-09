@@ -1,0 +1,209 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,amsmath,mathtools,hyperref,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}\newcommand{\Elog}{\mathbb{E}^{\log}}
+\DeclareMathOperator{\Spec}{Spec}
+
+\title[Three consecutive quintic residues]{Three consecutive quintic residues:\\ a lower bound, the pretentious case,\\ and a spectral reduction for Erd\H{o}s Problem 436}
+\author{[Author names to be confirmed]}
+\date{December 2026. Draft.}
+
+\begin{abstract}
+For an odd integer $k\ge 5$ it is open whether every sufficiently large prime $p\equiv 1 \pmod k$ has three consecutive $k$-th power residues below an absolute constant; this is the case $m=3$ of Erd\H{o}s Problem~436. Equivalently, one asks whether every completely additive $f\colon\N\to\Z/k\Z$ vanishes at three consecutive integers. For $k=5$ we give an explicit labelling whose first such run starts at $2\,743\,420\,220$, so $\Lambda(5,3)\ge 2\,743\,420\,220$, verified by two independent programs. We then prove that every labelling which agrees with a Dirichlet character of order dividing $k$ outside a set of primes $B$ with $\sum_{p\in B}1/p<\infty$ has runs of positive lower density; the case of finite $B$ is formalised in Lean~4. Combining a theorem of Frantzikinakis, Lema\'nczyk and de la Rue with Furstenberg's multiple recurrence theorem, we observe that a counterexample must have non-trivial rational spectrum in every logarithmic Furstenberg system. Finally we record the structure a counterexample would be forced to have, and explain why local information alone cannot exclude it.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a prime $p$ and integers $k,m\ge 2$ let $r(k,m,p)$ be the least $r\ge1$ such that $r,r+1,\dots,r+m-1$ are all $k$-th power residues modulo $p$, and put
+\[
+\Lambda(k,m)=\limsup_{p\to\infty} r(k,m,p).
+\]
+Erd\H{o}s Problem~436 \cite{EP436} asks which $\Lambda(k,m)$ are finite. The known landscape is:
+\begin{itemize}
+\item $\Lambda(k,2)<\infty$ for every $k$ (Hildebrand \cite{Hil86,Hil}; see also \cite{Die}); small values such as $\Lambda(4,2)=1224$, $\Lambda(5,2)=7888$ are classical.
+\item $\Lambda(3,3)=23532$, by a celebrated early computer proof of D.\,H.~Lehmer, E.~Lehmer, Mills and Selfridge \cite{LLMS}.
+\item $\Lambda(k,m)=\infty$ for $m\ge 4$ (Graham \cite{Gra}) and $\Lambda(k,3)=\infty$ for even $k$.
+\end{itemize}
+The first open case is $\Lambda(5,3)$. In his 1966 address \emph{Mechanized mathematics} \cite{Leh66}, D.\,H.~Lehmer described the statement ``there is a constant $C$ such that every prime $p>3331$ has three consecutive quintic residues below $C$'' as a theorem whose machine proof would be costly, noted that $C>76\,613$, and wrote that he would be surprised if $C$ were less than a million.
+
+\subsection*{Results}
+Our first result shows that Lehmer's constant, if it exists, is far larger.
+
+\begin{theorem}\label{thm:lower}
+$\Lambda(5,3)\ge 2\,743\,420\,220$.
+\end{theorem}
+
+Our second result settles the ``pretentious'' case of the equivalent combinatorial problem (Section~\ref{sec:red}).
+
+\begin{theorem}\label{thm:pret}
+Let $k\ge3$ be odd, $Q\ge1$, and $\psi\colon(\Z/Q\Z)^\times\to\Z/k\Z$ a homomorphism. Let $B$ be a set of primes not dividing $Q$ with $\sum_{p\in B}1/p<\infty$, and let $f\colon\N\to\Z/k\Z$ be completely additive with $f(p)=\psi(p \bmod Q)$ for all primes $p\nmid Q$, $p\notin B$. Then the set of $n$ with $f(n)=f(n+1)=f(n+2)=0$ has positive lower density. If $B$ is finite, $n=N^k-1$ works with $N=2Q\prod_{p\in B}p$.
+\end{theorem}
+
+The finite case is formalised in Lean~4 with Mathlib (Section~\ref{sec:lean}). Theorem~\ref{thm:pret} explains why character constructions, which prove $\Lambda(k,4)=\infty$ and $\Lambda(k,3)=\infty$ for even $k$, cannot work for odd $k$.
+
+Our third result is a short observation combining \cite[Thm.~2.4]{FLR} with multiple recurrence.
+
+\begin{theorem}\label{thm:spec}
+Let $k\ge2$ and $g\colon\N\to\mu_k$ completely multiplicative. If some logarithmic Furstenberg system of $g$ has trivial rational spectrum, then $\{n: g(n)=g(n+1)=g(n+2)=1\}$ has positive upper logarithmic density. If in addition $g$ does not pretend to be $1$, the same holds for $\{n:g(n)=\dots=g(n+m-1)=1\}$ for every $m\ge1$.
+\end{theorem}
+
+Thus a counterexample to the finiteness of $\Lambda(5,3)$ would be a non-pretentious $g$ whose Furstenberg systems all contain a ``hidden rotation''. In Section~\ref{sec:structure} we show that the rotation must be $p$-adic, that the deterministic part of such a structure is forced to be a character, and we exhibit a local triple law compatible with all known two- and three-point constraints but with no monochromatic triple, explaining why further progress needs global input. Section~\ref{sec:num} records numerical evidence that delaying runs requires ``synchronising'' the labels of large primes.
+
+\section{Reduction to labellings}\label{sec:red}
+
+Let $p\equiv1\pmod k$ and fix a generator of the character group of order $k$; the $k$-th power character $\chi_p$ induces $f_p(n)\in\Z/k\Z$ with $f_p$ completely additive on integers prime to $p$ and $f_p(n)=0$ exactly when $n$ is a $k$-th power residue.
+
+\begin{lemma}[Mills \cite{Mil}]\label{lem:mills}
+For any finite set of primes $S$ and any $a\colon S\to\Z/k\Z$ there are infinitely many primes $p$ with $f_p(q)=a(q)$ for all $q\in S$.
+\end{lemma}
+(This follows from Kummer theory and the Chebotarev density theorem applied to $\Q(\zeta_k, q^{1/k}: q\in S)$.)
+
+Call a completely additive $f\colon\N\to\Z/k\Z$ a \emph{labelling}, determined by its values on primes. A \emph{run} of $f$ at $r$ means $f(r)=f(r+1)=f(r+2)=0$.
+
+\begin{proposition}\label{prop:equiv}
+(i) If a labelling $f$ has its first run at $r$, then $\Lambda(k,3)\ge r$.
+(ii) $\Lambda(k,3)<\infty$ if and only if every labelling has a run.
+\end{proposition}
+\begin{proof}
+(i) Apply Lemma~\ref{lem:mills} with $S$ the primes up to $r+2$. (ii) If every labelling has a run, a compactness (K\"onig's lemma) argument on the finitely branching tree of labellings of primes $\le X$ gives a uniform bound $R$ such that every labelling has a run below $R$; then every large $p$ has a run below $R$. The converse is (i).
+\end{proof}
+
+\section{The lower bound}\label{sec:lower}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+Let $f$ be the labelling of Table~\ref{tab:cert}: every prime not listed has label $1$. A direct sieve shows that the first run of $f$ starts at $r=2\,743\,420\,220$; by Proposition~\ref{prop:equiv}(i) the theorem follows.
+\end{proof}
+
+\begin{table}[ht]
+\small
+\begin{tabular}{l}
+\toprule
+label $0$: 2, 5, 7, 11, 13, 17, 23, 59, 223, 239, 461, 503, 563, 761, 823, 983, 1193, 1201, 2689, 5987, 8677,\\
+\quad 8693, 10289, 11159, 15647, 43201, 78919, 122887, 589159, 861089, 948533, 1043201, 6763657\\
+label $2$: 3109, 4349, 19889, 21019, 124909, 393739\\
+label $1$: all other primes\\
+\bottomrule
+\end{tabular}
+\caption{A labelling of primes with first run at $2\,743\,420\,220$.}\label{tab:cert}
+\end{table}
+
+\emph{Search.} We first searched exhaustively over labels of primes $\le 23$ with all larger primes labelled $1$; the best labelling (zeros on $\{2,5,7,11,13,17,23\}$) has its first run at $1\,093\,540\,437$. We then applied first-improvement local search, changing the label of one prime factor of a member of the current first run whenever this moves the run further, until no single change helps.
+
+\emph{Verification.} The run position was computed by a multithreaded segmented sieve in Rust and independently by a single-threaded segmented sieve written separately in C (about one minute on a laptop). Both programs and the certificate are available from the authors. The same programs reproduce $\Lambda(3,3)=23532$ and $\Lambda(5,2)=7888$ via the Lehmer--Lehmer--Mills--Selfridge method recast as a constraint search.
+
+\begin{remark}
+The previously best value we found is $37\,329\,226$ in an unrefereed online report. Lehmer's guess $C<10^6$ is therefore false by a factor of more than $2700$.
+\end{remark}
+
+\section{Characters and pretentious labellings}\label{sec:pret}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pret}]
+Since $k$ is odd and $2\psi(-1)=\psi(1)=0$, we have $\psi(-1)=0$.
+
+\emph{Finite $B$.} Let $N=2Q\prod_{p\in B}p$ and $n=N^k-1$. Then $f(N^k)=kf(N)=0$. The integers $N^k\pm1$ are coprime to $N$, so all their prime factors $q$ satisfy $q\nmid Q$, $q\notin B$, hence $f(N^k\pm1)=\psi(\pm1)=0$.
+
+\emph{Summable $B$.} Let $R$ be the product of the primes in $\{2,3\}$ not dividing $Q$ and $C=(QR)^k$. For $t$ with (a) $t\equiv1\pmod Q$, (b) $(t,R)=1$, (c) no $p\in B$ divides $t(Ct-1)(Ct+1)$, the integers $Ct-1,Ct,Ct+1$ form a run: $f(Ct)=kf(QR)+f(t)=\psi(1)=0$ by (a),(c), and $Ct\pm1\equiv\pm1\pmod Q$ have no prime factor in $B$ by (c). For $p\in B$, $p\ge5$, condition (c) excludes at most three residues $0,\pm C^{-1}$ modulo $p$; primes $p\in B\cap\{2,3\}$ divide $R$, hence $C$, and are handled by (b). Choose $y$ with $3\sum_{p\in B,p>y}1/p<1/2$ and impose (c) for $p\le y$ by the Chinese remainder theorem: this leaves a set of residue classes of density $\delta_0>0$ modulo $L=QRP$, $P=\prod_{p\in B,5\le p\le y}p$. Among $t\le X$ in these classes, those violating (c) at some $p>y$ number at most $\sum_{y<p\le CX+1,\,p\in B}3(\delta_0X/p+A)\le \delta_0X/2+3A\,\pi(CX+1)$, where $A$ is the number of classes; since $\pi(x)=o(x)$ this is $\le \delta_0X/2+o(X)$. Hence at least $\delta_0X/2-o(X)$ admissible $t\le X$ exist, giving runs of lower density $\ge\delta_0/(2C)$.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:mills} holds for every odd $k$ \cite{Mil}; see also \cite{Mil65,LL}.
+\end{remark}
+
+\begin{remark}
+If $g=e(f/k)$ and $\chi$ is a Dirichlet character, then $\sum_p(1-\Re g(p)\bar\chi(p))/p<\infty$ forces $\chi^k$ to be principal and is equivalent to $\sum_{g(p)\ne\chi(p)}1/p<\infty$. Theorem~\ref{thm:pret} therefore covers every labelling whose $g$ pretends to be a Dirichlet character in the sense of Granville--Soundararajan \cite{GS}. For trivial $\psi$ ($Q=1$) oddness of $k$ is not needed.
+\end{remark}
+
+\section{Furstenberg systems and rational spectrum}\label{sec:spec}
+
+Let $g\colon\N\to\mu_k$ be completely multiplicative. A \emph{logarithmic Furstenberg system} of $g$ is $(X,\mu,T)$ with $X=\mu_k^{\Z}$, $T$ the shift, and $\mu$ a weak-$*$ limit along some $N_j\to\infty$ of $\Elog_{n\le N_j}\delta_{(g(n+h))_{h\in\Z}}$ \cite{FH,FLR}. Let $F_0(x)=x(0)$. The system is \emph{strongly stationary} if $\int\prod_jT^{n_j}F_j\,d\mu=\int\prod_jT^{rn_j}F_j\,d\mu$ for all $r\in\N$, $n_j\in\Z$, $F_j\in\{F_0,\bar F_0\}$ \cite[Def.~3.10]{FLR}.
+
+\begin{theorem}[{Frantzikinakis--Lema\'nczyk--de la Rue \cite[Thm.~2.4]{FLR}}]\label{thm:FLR}
+A logarithmic Furstenberg system of a multiplicative $f\colon\N\to\mathbb U$ has trivial rational spectrum if and only if it is strongly stationary.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spec}]
+If $g$ pretends to be $1$, i.e.\ $\sum_{g(p)\ne1}1/p<\infty$, Theorem~\ref{thm:pret} with $Q=1$ (valid for all $k$) gives runs of length $3$ of positive lower density. (For $m\ge4$ this case genuinely differs: if $g(2)\ne1$ and $g(p)=1$ for $p\ne2$, among any four consecutive integers one is $\equiv2\pmod4$, so there are no runs of length $4$; such $g$ has $2$-adic rational spectrum.) Otherwise, let $H=\{a\in\Z/k: g^a\text{ pretends to be }1\}$, a subgroup by the pretentious triangle inequality, so $H=d\Z/k$ with $d>1$. Bounded multiplicative functions not pretending to $1$ have logarithmic mean $0$ (Hal\'asz \cite{Hal}; the alternative $g^a\sim n^{it}$, $t\ne0$, is impossible for $\mu_k$-valued $g^a$). With $A=\{x:x(0)=1\}$ and $1_A=k^{-1}\sum_aF_0^a$ on $\mu_k^\Z$,
+\[
+\mu(A)=d^{-1}\,\mathrm{dens}_{\log}\{n:G(n)=1\}\ge d^{-1}\prod_{p:\,G(p)\ne1}(1-1/p)>0,\qquad G=g^d.
+\]
+Expanding $1_A\cdot T^{r}1_A\cdots T^{(m-1)r}1_A$ as a combination of products $\prod_jT^{n_j}F_j$ with repeated $n_j$ allowed, Theorem~\ref{thm:FLR} shows that $c(r)=\mu(A\cap T^{-r}A\cap\dots\cap T^{-(m-1)r}A)$ does not depend on $r\ge1$. By Furstenberg's multiple recurrence theorem \cite{Fur} some $c(r)>0$, so $c(1)>0$. Since all measures live on the compact space $\mu_k^\Z$, the cylinder is clopen and $c(1)$ is the logarithmic density along $N_j$ of $\{n:g(n)=\dots=g(n+m-1)=1\}$.
+\end{proof}
+
+\begin{remark}
+For even $k$ and for $m\ge4$ there are counterexamples; they are character-like and have non-trivial rational spectrum, consistent with Theorem~\ref{thm:spec}. The parity of $k$ enters only through Theorem~\ref{thm:pret}.
+\end{remark}
+
+\section{The structure of a putative counterexample}\label{sec:structure}
+
+Let $g\colon\N\to\mu_5$ be completely multiplicative without runs. By Theorems~\ref{thm:pret} and \ref{thm:spec}, $g$ pretends to no character and every logarithmic Furstenberg system has non-trivial rational spectrum. By \cite[Cor.~2.3]{FLR}, if $1/p$ lies in the spectrum then so does every $q/p^s$; hence the hidden rotation contains a full $p$-adic odometer for some prime $p$. If moreover $g$ is non-pretentious in the strong (uniform in conductor) sense, then:
+\begin{enumerate}
+\item for every $r$ the pair $(g(n),g(n+r))$ is equidistributed on $\mu_5^2$, also within residue classes \cite{Tao};
+\item every correlation $\Elog g^a(n)g^b(n+r)g^c(n+2r)$ with $a+b+c\not\equiv0\pmod5$ vanishes \cite{TT2}; consequently the density of monochromatic triples is the same for each colour;
+\item the density $c(r)$ of monochromatic triples with difference $r$ is a uniform limit of periodic functions \cite{TT1} and, by the prime dilation identity of \cite[Thm.~3.1]{FH}, depends only on $\gcd(r,Q)$ for a suitable modulus $Q$; a counterexample needs $c(r)=0$ for $\gcd(r,Q)=1$ but $c(r)>0$ for some $r$.
+\end{enumerate}
+
+\begin{proposition}[local consistency]
+Let $X$ be uniform on $\Z/5$, $D_1$ uniform and independent of $X$, $D_2=2D_1+1$, and $(Y,Z)=(X+D_1,X+D_1+D_2)$. Then each pair among $X,Y,Z$ is uniform on $(\Z/5)^2$, the law of $(X,Y,Z)$ is invariant under adding a constant, and $X=Y=Z$ never occurs.
+\end{proposition}
+\begin{proof}
+$D_1$, $D_2$ and $D_1+D_2=3D_1+1$ are each uniform and independent of $X$; $D_1=D_2=0$ is impossible.
+\end{proof}
+
+Thus no argument using only two-point information and the vanishing of unbalanced three-point correlations can produce runs. For the Liouville function, Matom\"aki, Radziwi\l\l\ and Tao \cite{MRT} obtain all sign patterns of length $3$ by a forcing argument that uses the known values $\lambda(2)=\lambda(3)=\lambda(5)=-1$ and the two-valuedness of $\lambda$; neither is available here, since the adversary chooses $g(2),g(3),g(5)$ and a non-identity value leaves four alternatives. We also note two heuristic observations at the level of dynamical models. (a) If locally $g(n+h)=c(\theta_n+h\alpha_n)$ for a rotation $\alpha_n$ on a torus (a ``local Bohr set'', the obstruction discussed in \cite[\S1]{TT3}), multiplicativity forces the distribution of $\alpha$ to be invariant under $\alpha\mapsto n\alpha$ for all $n$; its support then contains $0$ by Dirichlet's approximation theorem, and nearly constant rotations produce runs. (b) In a model on $\Z_p\times\mu_5^\Z$ with the dilation axioms, any deterministic $p$-adic component is forced (by density of the primes in $\Z_p^\times$ and automatic continuity of measurable eigenfunctions) to be a character, which has runs by Theorem~\ref{thm:pret}; an obstruction therefore needs noise correlated with the $p$-adic position.
+
+\begin{question}
+Is there a stationary process $(a,X)$ on $\Z_p\times(\Z/5)^\Z$ satisfying stationarity, the dilation axioms for all primes, colour-rotation invariance and pair equidistribution, with no monochromatic triple at consecutive positions? A negative answer would prove $\Lambda(5,3)<\infty$ for strongly non-pretentious labellings with $p$-adic spectrum; a positive answer, in the spirit of Sawin \cite{Saw}, would show that current correlation methods cannot settle the problem.
+\end{question}
+
+\section{Numerical observations}\label{sec:num}
+
+Starting from the labelling with zeros on $\{2,5,7,11,13,17,23\}$, we let the large primes carry labels depending on $p\bmod M$. Over all $520$ such class labellings for $M\in\{3,4,5,8,12\}$, the synchronised choice (one label for all classes) is best, and every non-synchronised choice has its first run below $160\,000$, compared with $1\,093\,540\,437$. Changing the labels of all primes in an interval $[A,B]$ to a second non-zero label moves the first run earlier by a factor that grows with $\sum_{A\le p\le B}1/p$. This suggests that a labelling avoiding runs up to $N$ must give almost all primes up to $N$, weighted by $1/p$, the same label, so that $f(n)$ is essentially $\Omega(n)$ modulo $5$ corrected at small primes; runs are then delayed only by the slow equidistribution of $\Omega(n)$ modulo $5$. We stress that even this class is open: whether $\Omega(n)\equiv\Omega(n+1)\equiv\Omega(n+2)\equiv0\pmod 5$ holds for infinitely many $n$ is, as far as we know, unknown. Tao and Ter\"av\"ainen \cite{TT3} settle all $27$ patterns of $\Omega(n)\bmod 3$, and explain that their sumset method breaks down when the densities of the three prescribed sets sum to less than $1$, which is the case here ($3/5$); the twelve relevant correlations are also excluded by the coprimality conditions in \cite[Cor.~1.13]{TT1} and \cite{KMT}.
+
+\section{Formalisation}\label{sec:lean}
+
+The following are proved in Lean~4 with Mathlib, with no \texttt{sorry} and only the standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}):
+\begin{itemize}
+\item \texttt{run\_of\_character\_labeling}: for odd $k$, $Q\ge2$, and $f$ agreeing with $\psi$ at all primes $p\nmid Q$, $f(Q^k-1)=f(Q^k)=f(Q^k+1)=0$;
+\item \texttt{run\_of\_character\_labeling\_off\_finite}: the finite-$B$ case of Theorem~\ref{thm:pret}.
+\end{itemize}
+
+\section*{Acknowledgements}
+Computations, proof drafting and formalisation were carried out with the assistance of an AI system (Claude, Anthropic); all statements were checked by machine where indicated and by independent review otherwise.
+
+\begin{thebibliography}{99}
+\bibitem{EP436} T.\,F.~Bloom, Erd\H{o}s Problem \#436, \url{https://www.erdosproblems.com/436}.
+\bibitem{Die} C.~Dietzel, On a theorem of Hildebrand, \emph{Moscow J. Combin. Number Theory} 8 (2019), 189--191.
+\bibitem{FH} N.~Frantzikinakis, B.~Host, Furstenberg systems of bounded multiplicative functions and applications, \emph{Int. Math. Res. Not. IMRN} 2021, no.~8, 6077--6107.
+\bibitem{FLR} N.~Frantzikinakis, M.~Lema\'nczyk, T.~de la Rue, Furstenberg systems of pretentious and MRT multiplicative functions, \emph{Ergodic Theory Dynam. Systems} 45 (2025), no.~9, 2765--2844.
+\bibitem{Fur} H.~Furstenberg, Ergodic behavior of diagonal measures and a theorem of Szemer\'edi on arithmetic progressions, \emph{J. Analyse Math.} 31 (1977), 204--256.
+\bibitem{GS} A.~Granville, K.~Soundararajan, Pretentious multiplicative functions and an inequality for the zeta-function, in: \emph{Anatomy of Integers}, CRM Proc. Lecture Notes 46 (2008), 191--197.
+\bibitem{Gra} R.\,L.~Graham, On quadruples of consecutive $k$th power residues, \emph{Proc. Amer. Math. Soc.} 15 (1964), 196--197.
+\bibitem{Hal} G.~Hal\'asz, \"Uber die Mittelwerte multiplikativer zahlentheoretischer Funktionen, \emph{Acta Math. Acad. Sci. Hungar.} 19 (1968), 365--403.
+\bibitem{Hil86} A.~Hildebrand, On consecutive $k$-th power residues, \emph{Monatsh. Math.} 102 (1986), 103--114.
+\bibitem{Hil} A.~Hildebrand, On consecutive $k$th power residues.~II, \emph{Michigan Math. J.} 38 (1991), 241--253.
+\bibitem{KMT} O.~Klurman, A.\,P.~Mangerel, J.~Ter\"av\"ainen, arXiv:2304.05344.
+\bibitem{LL} D.\,H.~Lehmer, E.~Lehmer, On runs of residues, \emph{Proc. Amer. Math. Soc.} 13 (1962), 102--106.
+\bibitem{LLMS} D.\,H.~Lehmer, E.~Lehmer, W.\,H.~Mills, J.\,L.~Selfridge, Machine proof of a theorem on cubic residues, \emph{Math. Comp.} 16 (1962), 407--415.
+\bibitem{Leh66} D.\,H.~Lehmer, Mechanized mathematics, \emph{Bull. Amer. Math. Soc.} 72 (1966), 739--751.
+\bibitem{Mil} W.\,H.~Mills, Characters with preassigned values, \emph{Canad. J. Math.} 15 (1963), 169--171.
+\bibitem{Mil65} W.\,H.~Mills, Bounded consecutive residues and related problems, \emph{Proc. Sympos. Pure Math.} 8 (1965), 170--174.
+\bibitem{MRT} K.~Matom\"aki, M.~Radziwi\l\l, T.~Tao, Sign patterns of the Liouville and M\"obius functions, \emph{Forum Math. Sigma} 4 (2016), e14.
+\bibitem{Saw} W.~Sawin, Dynamical models for Liouville and obstructions to further progress on sign patterns, \emph{J. Number Theory} 213 (2020), 1--15.
+\bibitem{Tao} T.~Tao, The logarithmically averaged Chowla and Elliott conjectures for two-point correlations, \emph{Forum Math. Pi} 4 (2016), e8.
+\bibitem{TT1} T.~Tao, J.~Ter\"av\"ainen, The structure of logarithmically averaged correlations of multiplicative functions, with applications to the Chowla and Elliott conjectures, \emph{Duke Math. J.} 168 (2019), 1977--2027.
+\bibitem{TT2} T.~Tao, J.~Ter\"av\"ainen, Odd order cases of the logarithmically averaged Chowla conjecture, \emph{J. Th\'eor. Nombres Bordeaux} 30 (2018), 997--1015.
+\bibitem{TT3} T.~Tao, J.~Ter\"av\"ainen, Value patterns of multiplicative functions and related sequences, \emph{Forum Math. Sigma} 7 (2019), e33.
+\end{thebibliography}
+\end{document}

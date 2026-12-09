@@ -40,7 +40,10 @@ Expanding 1_A·T1_A·T²1_A = k^{−3}·Σ_{a,b,c} F₀^a·T(F₀^b)·T²(F₀^c
 *Step 4: back to integers.* μ, and all the averaging measures, live on the compact set μ_k^ℤ. There the cylinder A ∩ T^{−1}A ∩ T^{−2}A is clopen, so its indicator is continuous. Equivalently, use the polynomial expansion in F₀. So
 - C(1) = lim_j E^{log}_{n≤N_j} 1[g(n) = g(n+1) = g(n+2) = 1] > 0. ∎
 
-## Generalisation
+## Generalisation (Case 2 only)
+
+Case 1 does not extend to length m ≥ 4: if g(2) ≠ 1 and g(p) = 1 for every other p, then among four consecutive integers one is ≡ 2 mod 4, so there is no run of length 4. Such a g has 2-adic rational spectrum.
+
 
 Steps 2 and 3 work for any length m, using arithmetic progressions of length m in Furstenberg recurrence. So in Case 2 with trivial rational spectrum, g has runs of m consecutive 1s for every m. Consistency remark, not checked in detail: Graham's Λ(k,4) = ∞ counterexamples and the even-k Λ(k,3) = ∞ counterexamples are character-like, so they should have nontrivial rational spectrum. For example, g(p) = χ₃(p) for p ≠ 3 has rational eigenvalues 1/3^s.
 

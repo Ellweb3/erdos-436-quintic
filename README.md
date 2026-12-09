@@ -89,7 +89,7 @@ For μ_k-valued g, "g pretends to be a Dirichlet character χ" means exactly tha
 
 ## 6. Numerical observation: synchronisation delays runs
 
-Large primes were split into classes by p mod M, with one label per class (`scripts/dimsearch.py`, logs in `runs/`). Over all 520 class labelings tried for M ∈ {3,4,5,8,12}:
+Large primes were split into classes by p mod M, with one label per class (`scripts/dimsearch.py`, logs in `runs/`). Over all 770 class labelings tried for M ∈ {3,4,5,8,12}:
 - giving every class the same label always does best (1 093 540 437);
 - every non-synchronised choice has its first run below 160 000.
 
