@@ -1,0 +1,11 @@
+12x12 d=(6,2) |A|=24 dens=0.1667 line v=(3, 1) t=1/6: 200 slices, all 1-D admissible=True, max slice measure=0.1667
+12x12 d=(6,4) |A|=24 dens=0.1667 line v=(3, 2) t=1/6: 200 slices, all 1-D admissible=True, max slice measure=0.1667
+12x12 d=(4,6) |A|=24 dens=0.1667 line v=(2, 3) t=1/6: 200 slices, all 1-D admissible=True, max slice measure=0.1667
+12x12 d=(6,1) |A|=12 dens=0.0833 line v=(6, 1) t=1/12: 200 slices, all 1-D admissible=True, max slice measure=0.1667
+10x10 d=(5,2) |A|=10 dens=0.1000 line v=(5, 2) t=1/10: 200 slices, all 1-D admissible=True, max slice measure=0.1000
+8x12 d=(4,2) |A|=16 dens=0.1667 line v=(3, 1) t=1/6: 200 slices, all 1-D admissible=True, max slice measure=0.1667
+12x12 d=(0,2) |A|=24 dens=0.1667 line v=(0, 1) t=1/6: 200 slices, all 1-D admissible=True, max slice measure=0.1667
+12x12 d=(3,4) |A|=24 dens=0.1667 line v=(3, 4) t=1/12: 200 slices, all 1-D admissible=True, max slice measure=0.1667
+12x18 d=(6,3) |A|=24 dens=0.1111 line v=(3, 1) t=1/6: 200 slices, all 1-D admissible=True, max slice measure=0.1111
+12x18 d=(4,9) |A|=36 dens=0.1667 line v=(2, 3) t=1/6: 200 slices, all 1-D admissible=True, max slice measure=0.1667
+TOTAL slices 2000, non-admissible 0

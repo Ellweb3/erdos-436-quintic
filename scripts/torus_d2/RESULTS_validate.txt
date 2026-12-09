@@ -1,0 +1,8 @@
+5x5: compared 8 shifts (quarter), mismatches 0 []
+6x6: compared 15 shifts (quarter), mismatches 0 []
+4x9: compared 14 shifts (quarter), mismatches 0 []
+6x8: compared 19 shifts (quarter), mismatches 0 []
+8x8: compared 24 shifts (quarter), mismatches 0 []
+6x10: compared 23 shifts (quarter), mismatches 0 []
+9x9: compared 24 shifts (quarter), mismatches 0 []
+7x10: compared 23 shifts (quarter), mismatches 0 []
