@@ -1,0 +1,5 @@
+target/
+lean/.lake/
+__pycache__/
+verify/verify
+.DS_Store
