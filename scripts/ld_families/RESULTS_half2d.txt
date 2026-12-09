@@ -1,0 +1,11 @@
+N1=5 N2=5 cells=25 half-twist alpha=1 at d=(1,2) cells/5=5.00 cells/6=4.17 alpha<cells/5 t=0.0s
+N1=6 N2=6 cells=36 half-twist alpha=6 at d=(0,2) cells/5=7.20 cells/6=6.00 alpha<cells/5 t=0.1s
+N1=8 N2=8 cells=64 half-twist alpha=8 at d=(0,2) cells/5=12.80 cells/6=10.67 alpha<cells/5 t=1.5s
+N1=5 N2=10 cells=50 half-twist alpha=5 at d=(0,2) cells/5=10.00 cells/6=8.33 alpha<cells/5 t=0.4s
+N1=10 N2=10 cells=100 half-twist alpha=10 at d=(0,2) cells/5=20.00 cells/6=16.67 alpha<cells/5 t=7.6s
+N1=6 N2=12 cells=72 half-twist alpha=12 at d=(0,2) cells/5=14.40 cells/6=12.00 alpha<cells/5 t=2.6s
+N1=12 N2=12 cells=144 half-twist alpha=24 at d=(0,2) cells/5=28.80 cells/6=24.00 alpha<cells/5 t=30.8s
+N1=9 N2=9 cells=81 half-twist alpha=9 at d=(0,2) cells/5=16.20 cells/6=13.50 alpha<cells/5 t=3.7s
+N1=11 N2=11 cells=121 half-twist alpha=11 at d=(0,2) cells/5=24.20 cells/6=20.17 alpha<cells/5 t=16.7s
+N1=10 N2=15 cells=150 half-twist alpha=20 at d=(0,4) cells/5=30.00 cells/6=25.00 alpha<cells/5 t=36.7s
+N1=6 N2=18 cells=108 half-twist alpha=18 at d=(0,2) cells/5=21.60 cells/6=18.00 alpha<cells/5 t=12.3s
