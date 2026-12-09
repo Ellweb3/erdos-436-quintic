@@ -84,7 +84,7 @@ For μ_k-valued g, "g pretends to be a Dirichlet character χ" means exactly tha
 
 - **Correlations.** The remaining case needs three-point correlations g^{j₁}(n)g^{j₂}(n+1)g^{j₃}(n+2) with j₁+j₂+j₃ ≡ 0 mod k, where g = e(f/k). Tao's and Tao–Teräväinen's results do not cover these: value-pattern results need total density ≥ 1, and here it is 3/k.
 - **Dynamics.** By Frantzikinakis–Host (arXiv 1804.08556), the Furstenberg systems of g are factors of systems whose ergodic components are nil × Bernoulli. That is structure up to isomorphism, which says nothing about the cylinder [1,1,1].
-- **A conditional statement.** Combining Frantzikinakis–Lemańczyk–de la Rue (arXiv 2304.03121, Thm 2.4: trivial rational spectrum ⇔ strong stationarity) with Furstenberg multiple recurrence suggests the following. If some logarithmic Furstenberg system of g has trivial rational spectrum, then runs of three zeros have positive upper log density. This deduction is ours and has not been checked by experts.
+- **A conditional statement** (`docs/conditional.md`, proof written out and independently reviewed internally; not refereed). Combine Frantzikinakis–Lemańczyk–de la Rue (arXiv 2304.03121, Thm 2.4: trivial rational spectrum ⇔ strong stationarity) with Furstenberg multiple recurrence. If some logarithmic Furstenberg system of g has trivial rational spectrum, then runs of three (indeed of any length) consecutive zeros have positive upper log density. This holds for every k ≥ 2.
 - **Where the gap now sits.** The open case is the "hidden rotation" one: aperiodic g whose Furstenberg systems have rational spectrum. That question is open even for the Liouville function.
 
 ## 6. Numerical observation: synchronisation delays runs

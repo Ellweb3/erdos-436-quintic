@@ -1,6 +1,6 @@
 # The pretentious case: labelings close to a character have runs
 
-Setting: k odd, f : ℕ → Z/k completely additive (f(ab) = f(a) + f(b)), g = e(f/k).
+Setting: k odd (for Q = 1, i.e. ψ trivial, any k ≥ 2 works, since ψ(−1) = 0 is then automatic), f : ℕ → Z/k completely additive (f(ab) = f(a) + f(b)), g = e(f/k).
 
 **Theorem.** Assume:
 - Q ≥ 1 and ψ : (Z/Q)ˣ → Z/k is a homomorphism (ψ trivial when Q = 1);
