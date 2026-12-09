@@ -12,6 +12,7 @@ cc -O3 -DW=10 -o $CB/cells2d $S/problem_b/cells2d.c
 cc -O3 -DW=4 -o $CB/alpha $S/ld_families/alpha.c
 for f in maxadm maxadm_big wcover enum_near; do cc -O3 -o $CB/$f $S/admissible_3k4/$f.c; done
 cc -O3 -o $CB/zp_check $S/freiman_circle/zp_check.c
+cc -O3 -o $CB/enum_max $S/conjecture_b_prime/enum_max.c
 now(){ python3 -c 'import time;print(time.time())'; }
 FAIL=0
 cmp(){ # cmp prog args...
@@ -27,6 +28,7 @@ if [ "$MODE" = quick ]; then
   cmp alpha 1 40 halfall; cmp alpha 6 6 half; cmp alpha 1 30 list 0 3 0 7
   cmp maxadm 31 0 3; cmp maxadm 61 0; cmp maxadm 61 1 8; cmp maxadm_big 101
   cmp wcover 61 8; cmp enum_near 41 5; cmp zp_check 23 5
+  cmp enum_max 12 48; cmp enum_max 12 48 1
 else
   # problem_b/cells.c, cells2d.c
   cmp cells alpha 5 127
@@ -46,6 +48,8 @@ else
   for p in 101 131 137 139 149 151 157; do cmp maxadm_big $p; done
   cmp wcover 61 8; cmp wcover 79 8; cmp wcover 89 9
   cmp enum_near 61 8; cmp enum_near 67 9; cmp enum_near 71 10
+  # conjecture_b_prime/enum_max.c
+  cmp enum_max 12 127; cmp enum_max 12 90 1
   # freiman_circle (the run_zp.py parameter list)
   for pk in $(python3 -c "
 import math

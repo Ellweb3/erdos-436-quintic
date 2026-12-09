@@ -204,3 +204,5 @@ Total compute was under 2 minutes.
 - M. Christ, M. Iliopoulou. [arXiv:1808.08368](https://arxiv.org/abs/1808.08368). Thm 1.7.
 - T. Tao, *An inverse theorem for an inequality of Kneser*. [arXiv:1711.04337](https://arxiv.org/abs/1711.04337).
 - Y. Bilu, *The (α+2β)-inequality on a torus*, J. London Math. Soc. 57 (1998) 513–528. Primary text not retrieved; the statements above are taken from CdR Remarks 2.18 and 4.2.
+
+> **Tools.** The exact searches are now run with the multithreaded Rust ports in `search/` (`make search` → `target/release/<name>`, same arguments and output as the C program of the same name). The C files are kept as reference implementations; `make rust-search` checks the two agree bit-for-bit (`scripts/rust_port/VALIDATION.txt`).

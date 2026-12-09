@@ -169,3 +169,5 @@ This upgrades the "proof sketch only" inequality m(D^kE) + 5β_k − 2β_{k+1} �
 | `RESULTS.txt`, `enum_K0.txt`, `enum_K1.txt` | raw outputs |
 
 Total compute was under 2 minutes.
+
+> **Tools.** The exact searches are now run with the multithreaded Rust ports in `search/` (`make search` → `target/release/<name>`, same arguments and output as the C program of the same name). The C files are kept as reference implementations; `make rust-search` checks the two agree bit-for-bit (`scripts/rust_port/VALIDATION.txt`).

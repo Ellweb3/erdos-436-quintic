@@ -1,10 +1,10 @@
 # Erdős #436 — reproduce everything
-.PHONY: all build verify reproduce lean paper clean rust-search
+.PHONY: all build verify reproduce lean paper clean rust-search search
 
 all: build verify
 
-build:            ## Rust search tools (release)
-	cargo build --release
+build:            ## all Rust tools (release): Λ(5,3) search + exact searches (search/)
+	cargo build --release --workspace
 
 verify/verify: verify/verify.c
 	cc -O3 -o verify/verify verify/verify.c -lm
@@ -18,8 +18,10 @@ reproduce: build  ## reproduce classical values with the LLMS-style constraint s
 	./target/release/csp k=5 m=2 P=1000 N=7888  | tail -1
 	./target/release/csp k=4 m=2 P=1000 N=1224  | tail -1
 
-rust-search:      ## Rust ports of the C exact searches (search/) + quick bit-for-bit check vs C
+search:           ## exact searches of docs/ (Rust, multithreaded): target/release/{cells,cells2d,alpha,maxadm,maxadm_big,wcover,enum_near,enum_max,zp_check}
 	cargo build --release -p erdos436-search
+
+rust-search: search  ## + quick bit-for-bit check against the C reference programs in scripts/
 	scripts/rust_port/validate.sh quick
 
 lean:             ## build and check the Lean proofs

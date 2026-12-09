@@ -182,3 +182,5 @@ For s = 2 the values are 2, 4, 3 for p = 3, 5, 7, the same as for s = 1. So p â‰
 | `sim.py` | Monte Carlo of LD processes, the exact run formula, and TV checks of (D_q), (D_p) |
 
 Total compute was about 20 minutes wall-clock.
+
+> **Tools.** The exact searches are now run with the multithreaded Rust ports in `search/` (`make search` â†’ `target/release/<name>`, same arguments and output as the C program of the same name). The C files are kept as reference implementations; `make rust-search` checks the two agree bit-for-bit (`scripts/rust_port/VALIDATION.txt`).

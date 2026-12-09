@@ -215,3 +215,5 @@ This is the requested reduction of "higher D" to finite groups: (ℤ/N)^D with a
 | `RESULTS.txt` | raw outputs |
 
 Total compute was about 30 minutes wall-clock, mostly the N ≤ 245 and 2-D runs in parallel.
+
+> **Tools.** The exact searches are now run with the multithreaded Rust ports in `search/` (`make search` → `target/release/<name>`, same arguments and output as the C program of the same name). The C files are kept as reference implementations; `make rust-search` checks the two agree bit-for-bit (`scripts/rust_port/VALIDATION.txt`).

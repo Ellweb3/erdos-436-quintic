@@ -162,3 +162,5 @@ So the conjecture "admissible and |A| ≥ c₀p ⇒ W ⊇ q·[−(2k−2), 2k−
 | `RESULTS_*.txt` | raw outputs |
 
 Build with `cc -O2 -o X X.c`.
+
+> **Tools.** The exact searches are now run with the multithreaded Rust ports in `search/` (`make search` → `target/release/<name>`, same arguments and output as the C program of the same name). The C files are kept as reference implementations; `make rust-search` checks the two agree bit-for-bit (`scripts/rust_port/VALIDATION.txt`).

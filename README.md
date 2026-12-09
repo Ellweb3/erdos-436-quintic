@@ -37,6 +37,7 @@ Restated, the question becomes a game.
 ```sh
 make verify      # C verifier: both certificates (~1 min, no dependencies)
 make reproduce   # Rust: reproduces Λ(3,3)=23532, Λ(5,2)=7888, Λ(4,2)=1224
+make rust-search # Rust exact searches of docs/ (search/), checked bit-for-bit against C references
 make lean        # Lean 4 + Mathlib: builds and checks the proofs
 make paper       # LaTeX → PDF (tectonic or latexmk)
 ```
@@ -101,7 +102,9 @@ paper/        preprint (LaTeX)
 verify/       two independent C verifiers + certificates
 src/          Rust tools: csp (LLMS method as constraint search), firsttrip (segmented sieve),
               labsearch (exhaustive small-prime labels), smooth, push
-scripts/      greedy / lookahead record search, class-labelling and interval experiments
+search/       Rust (rayon) exact searches for the notes in docs/: cells, cells2d, alpha, maxadm,
+              maxadm_big, wcover, enum_near, enum_max, zp_check
+scripts/      greedy / lookahead record search, experiments; *.c = C reference versions of search/
 lean/         Lean 4 proofs
 docs/         research notes
 explainer/    interactive explainer and puzzle game (open the .html files in a browser)
