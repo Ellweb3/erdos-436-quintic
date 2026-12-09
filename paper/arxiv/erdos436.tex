@@ -8,6 +8,7 @@
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{question}[theorem]{Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\N}{\mathbb{N}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}
@@ -199,6 +200,11 @@ The rational spectrum of each ergodic component of this process is all of $\Z[1/
 \begin{remark}
 For a single class $E$ with $d,2d$ excluded, the three sets $E$, $E+d$, $E+2d$ and the sets $E+E$, $2E+d$, $2E+2d$ are pairwise disjoint up to null sets; with Kneser's theorem for compact connected abelian groups \cite{Kne,Mac} this gives $2m(E)+2m(E+K[2])\le1$, where $K[2]$ is the $2$-torsion subgroup. Hence $m(E)\le1/4$, and on $K=\R/\Z$ any solution must satisfy $c(z)=c(z+\tfrac12)$ on a set of measure at least $1/2$. An exact computer search over colourings of $\R/\Z$ by $N$ equal cells shows that an admissible class has at most $\lfloor N/6\rfloor$ cells for $5\le N\le245$ (shift on the grid) and $N\le122$ (any real shift), so no class of a balanced $5$-colouring by cells exists in this range. Details are in the repository (\texttt{docs/problem\_b.md}).
 \end{remark}
+
+\begin{conjecture}\label{conj:sixth}
+Let $E\subset\R/\Z$ be measurable and $d\in\R/\Z$ such that for each $\Delta\in\{\pm d,\pm2d\}$ the set of $(x,y,w)\in E^3$ with $x+w-2y=\Delta$ is null. Then $m(E)\le1/6$.
+\end{conjecture}
+The bound is attained by $E=[0,1/6)$, $d=1/3$. Conjecture~\ref{conj:sixth} is equivalent to the statement that the cell search above returns $\lfloor N/6\rfloor$ for every $N$, and any bound $m(E)<1/5$ would already rule out the family of Proposition~\ref{prop:barrier} on $\R/\Z$ as a counterexample for five colours.
 
 \begin{remark}
 Two further model-level facts. (i) If $X$ depends on $a$ only through $a\bmod p^s$, iterating (D$_p$) shows that $X$ is independent of $a$; then (D$_p$) holds unconditionally, (R) makes $\Pr(X_0=X_r=X_{2r})$ independent of $r$, and multiple recurrence gives runs. A counterexample must therefore see the full $p$-adic clock. (ii) Dropping (D$_2$) admits run-free processes: $X_n=\lfloor5\{\theta+n\alpha-\tfrac14[(n+a)\text{ odd}]\}\rfloor$, with $a$ uniform modulo $2$, satisfies stationarity, (D$_q$) for odd $q$, (R) and (U), and has no runs, but its rational spectrum $\{0,\tfrac12\}$ is not divisible.
