@@ -1,5 +1,16 @@
 # Kneser-type inverse statements for runs (k = 5): what holds and what does not
 
+> **Review status (independent referee pass, 2026-12-09).** Read the items below together with these corrections.
+> - **Theorem A** — correct with gaps: FH (12) is a Cesàro average over primes, TT Prop 2.6 a logarithmic one (they agree once the Cesàro limit exists); use modulus W' = lcm(d, W) in the W-trick; measurability of ω ↦ (K_ω, β_ω) must be stated. "TT Thm 2.7 ergodic version" should read Thm 2.4.
+> - **Corollary B** — the inequality is right, but the "in particular" is wrong: no runs gives Σδ ≤ 1 **or** min δ = 0 (e.g. Pol(0, 0.6, 0.6) = 0).
+> - **Corollary C** — correct; recovering paper Thm 3 needs μ(A) > 0 (Halász/Delange). "Strictly weaker" is formal only.
+> - **Corollary D** — correct; bullet 2 must read "v_p(r) > 0 for some p ∈ S, **or** r ≢ 1 mod the S-part of d", and the recurrence step needs μ(A) > 0.
+> - **Example E** — all stated properties are exactly correct, but its rational spectrum {0, 1/2} is **not divisible**, contradicting FLR Cor. 2.2(i)/2.3 for Furstenberg systems of completely multiplicative g. So E is *not* a Furstenberg-system candidate; it only shows that (D₂) cannot be dropped from the Question. The slogan "no Kronecker-data argument can force runs" is **withdrawn**.
+> - **New (referee): finite-clock lemma.** If X depends on the clock a only through a mod p^k (plus independent randomness), iterating (D_p) shows X is independent of a; then colour rotation plus Furstenberg recurrence force runs. Any counterexample must use the full p-adic clock.
+> - **New (referee): §3 open case for 1-D arcs settled.** For D = 1 and the colour-0 set an arc of length 1/5, M2's relation forces G constant on Z_p, giving 3c = 0, a contradiction: no run-free member, for any p. Higher D / general sets remain open.
+> - §0 item 2 is a sketch: relabel HEURISTIC. Scripts live in `scripts/kneser/`, not the scratchpad.
+
+
 Setting: g : ℕ → μ₅ completely multiplicative, f = log_ζ g, colour j at n means f(n) = j.
 (X, μ, T) is a logarithmic Furstenberg system of g along N_j. A_j = {x : x(0) = ζ^j}, A = A_0.
 c_j(r) = μ(A_j ∩ T^{−r}A_j ∩ T^{−2r}A_j) is the density of colour-j 3-APs with step r, and c_0(1) is the run density along N_j.
@@ -208,7 +219,7 @@ Key computations:
 
 ## 5. Numerics
 
-Scripts are in `/private/tmp/claude-501/s/456138655776/scratchpad/kn/`. Pure Python, total time under 15 minutes.
+Scripts are in `scripts/kneser/`. Pure Python, total time under 15 minutes.
 
 **Certificate labelling (paper Table 1), n ≤ 2·10⁶.**
 
