@@ -6,7 +6,7 @@ This repository holds a new lower bound for Λ(5,3), proofs (on paper and in Lea
 
 | | Result | Status |
 |---|---|---|
-| 1 | **Λ(5,3) ≥ 2 743 420 220** | certificate checked by three separate programs (Rust, C, C) |
+| 1 | **Λ(5,3) ≥ 2 770 035 192** | certificate checked by three separate programs (Rust, C, and an independent C sieve) |
 | 2 | Labellings equal to a Dirichlet character have a run, at Q^k − 1 | Lean 4 ✔ |
 | 3 | The same holds for characters with finitely many exceptional primes | Lean 4 ✔ |
 | 4 | The same holds with exceptions on any set where Σ 1/p < ∞ (existence; positive density) | Lean 4 ✔ for existence, paper for positive density |
@@ -42,22 +42,23 @@ Expected output of `make verify`:
 
 ```
 OK: first run of three consecutive zero labels starts at r = 1093540437
-OK: first run of three consecutive zero labels starts at r = 2743420220
+OK: first run of three consecutive zero labels starts at r = 2770035192
 ```
 
 ## The certificate
 
-The certificate is [`verify/labels_record.txt`](verify/labels_record.txt). It lists 39 primes; every prime not listed has label 1.
+The certificate is [`verify/labels_record.txt`](verify/labels_record.txt). It lists 38 primes; every prime not listed has label 1.
 
 ```
-label 0: 2 5 7 11 13 17 23 59 223 239 461 503 563 761 823 983 1193 1201 2689 5987 8677
-         8693 10289 11159 15647 43201 78919 122887 589159 861089 948533 1043201 6763657
-label 2: 3109 4349 19889 21019 124909 393739
+label 0: 2 5 7 11 13 17 23 59 223 239 503 563 761 823 983 1193 1201 2689 8677 8693
+         10289 11159 15647 43201 78919 122887 589159 861089 948533 1043201 6763657
+label 2: 3109 4349 5987 19889 21019 124909 393739
 ```
 
 It was found in two stages:
 1. Exhaustive search over the labels of primes ≤ 23 (`labsearch`). The best labelling puts zeros on {2,5,7,11,13,17,23} and has its first run at 1 093 540 437.
-2. Greedy local search (`scripts/greedy.py`), which relabels prime factors of the current first run.
+2. Greedy local search (`scripts/greedy.py`), which relabels prime factors of the current first run, up to 2 743 420 220.
+3. A depth-2 search (`scripts/lookahead.py`), which changes two labels at once: 461: 0→1 and 5987: 0→2.
 
 The previous best value found online was 37 329 226.
 

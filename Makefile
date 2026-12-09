@@ -11,7 +11,7 @@ verify/verify: verify/verify.c
 
 verify: verify/verify   ## independent C check of both certificates (~1 min)
 	./verify/verify verify/labels_base.txt   1093540437
-	./verify/verify verify/labels_record.txt 2743420220
+	./verify/verify verify/labels_record.txt 2770035192
 
 reproduce: build  ## reproduce classical values with the LLMS-style constraint search
 	./target/release/csp k=3 m=3 P=1000 N=23532 | tail -1

@@ -21,7 +21,7 @@
 \begin{document}
 
 \begin{abstract}
-For an odd integer $k\ge 5$ it is open whether every sufficiently large prime $p\equiv 1 \pmod k$ has three consecutive $k$-th power residues below an absolute constant; this is the case $m=3$ of Erd\H{o}s Problem~436. Equivalently, one asks whether every completely additive $f\colon\N\to\Z/k\Z$ vanishes at three consecutive integers. For $k=5$ we give an explicit labelling whose first such run starts at $2\,743\,420\,220$, so $\Lambda(5,3)\ge 2\,743\,420\,220$, verified by three independently written programs. We then prove that every labelling which agrees with a Dirichlet character of order dividing $k$ outside a set of primes $B$ with $\sum_{p\in B}1/p<\infty$ has runs of positive lower density; the existence of a run in this setting is formalised in Lean~4. Combining a theorem of Frantzikinakis, Lema\'nczyk and de la Rue with Furstenberg's multiple recurrence theorem, we observe that a counterexample must have non-trivial rational spectrum in every logarithmic Furstenberg system. Finally, conditionally on standard non-pretentiousness hypotheses, we describe constraints a counterexample must satisfy, and give a local triple law showing that two-point information together with the vanishing of unbalanced three-point correlations cannot exclude it.
+For an odd integer $k\ge 5$ it is open whether every sufficiently large prime $p\equiv 1 \pmod k$ has three consecutive $k$-th power residues below an absolute constant; this is the case $m=3$ of Erd\H{o}s Problem~436. Equivalently, one asks whether every completely additive $f\colon\N\to\Z/k\Z$ vanishes at three consecutive integers. For $k=5$ we give an explicit labelling whose first such run starts at $2\,770\,035\,192$, so $\Lambda(5,3)\ge 2\,770\,035\,192$, verified by three independently written programs. We then prove that every labelling which agrees with a Dirichlet character of order dividing $k$ outside a set of primes $B$ with $\sum_{p\in B}1/p<\infty$ has runs of positive lower density; the existence of a run in this setting is formalised in Lean~4. Combining a theorem of Frantzikinakis, Lema\'nczyk and de la Rue with Furstenberg's multiple recurrence theorem, we observe that a counterexample must have non-trivial rational spectrum in every logarithmic Furstenberg system. Finally, conditionally on standard non-pretentiousness hypotheses, we describe constraints a counterexample must satisfy, and give a local triple law showing that two-point information together with the vanishing of unbalanced three-point correlations cannot exclude it.
 \end{abstract}
 
 \maketitle
@@ -44,7 +44,7 @@ The first open case is $\Lambda(5,3)$. In his 1966 address \emph{Mechanized math
 Our first result shows that Lehmer's constant, if it exists, is far larger.
 
 \begin{theorem}\label{thm:lower}
-$\Lambda(5,3)\ge 2\,743\,420\,220$.
+$\Lambda(5,3)\ge 2\,770\,035\,192$.
 \end{theorem}
 
 Our second result settles the ``pretentious'' case of the equivalent combinatorial problem (Section~\ref{sec:red}).
@@ -87,23 +87,23 @@ Let $k\ge3$ be odd.
 \section{The lower bound}\label{sec:lower}
 
 \begin{proof}[Proof of Theorem~\ref{thm:lower}]
-Let $f$ be the labelling of all primes given in Table~\ref{tab:cert}: every prime not listed has label $1$. A direct sieve shows that $f$ has no run in $[1,2\,743\,420\,220)$ and a run at $2\,743\,420\,220$; by Proposition~\ref{prop:equiv}(i) the theorem follows.
+Let $f$ be the labelling of all primes given in Table~\ref{tab:cert}: every prime not listed has label $1$. A direct sieve shows that $f$ has no run in $[1,2\,770\,035\,192)$ and a run at $2\,770\,035\,192$; by Proposition~\ref{prop:equiv}(i) the theorem follows.
 \end{proof}
 
 \begin{table}[ht]
 \small
 \begin{tabular}{l}
 \toprule
-label $0$: 2, 5, 7, 11, 13, 17, 23, 59, 223, 239, 461, 503, 563, 761, 823, 983, 1193, 1201, 2689, 5987, 8677,\\
-\quad 8693, 10289, 11159, 15647, 43201, 78919, 122887, 589159, 861089, 948533, 1043201, 6763657\\
-label $2$: 3109, 4349, 19889, 21019, 124909, 393739\\
+label $0$: 2, 5, 7, 11, 13, 17, 23, 59, 223, 239, 503, 563, 761, 823, 983, 1193, 1201, 2689, 8677, 8693,\\
+\quad 10289, 11159, 15647, 43201, 78919, 122887, 589159, 861089, 948533, 1043201, 6763657\\
+label $2$: 3109, 4349, 5987, 19889, 21019, 124909, 393739\\
 label $1$: all other primes\\
 \bottomrule
 \end{tabular}
-\caption{A labelling of all primes with first run at $2\,743\,420\,220$.}\label{tab:cert}
+\caption{A labelling of all primes with first run at $2\,770\,035\,192$.}\label{tab:cert}
 \end{table}
 
-\emph{Search.} We first searched exhaustively over labels of primes $\le 23$ with all larger primes labelled $1$; the best labelling (zeros on $\{2,5,7,11,13,17,23\}$) has its first run at $1\,093\,540\,437$. We then applied first-improvement local search, changing the label of one prime factor of a member of the current first run whenever this moves the run further, until no single change helps; a subsequent search over pairs of changes [result to be inserted].
+\emph{Search.} We first searched exhaustively over labels of primes $\le 23$ with all larger primes labelled $1$; the best labelling (zeros on $\{2,5,7,11,13,17,23\}$) has its first run at $1\,093\,540\,437$. We then applied first-improvement local search, changing the label of one prime factor of a member of the current first run whenever this moves the run further, until no single change helps, which reached $2\,743\,420\,220$. A search over pairs of changes then found the improvement $461\colon 0\to1$, $5987\colon 0\to2$, giving Table~\ref{tab:cert}.
 
 \emph{Verification.} The position of the first run was computed by a multithreaded segmented sieve written in Rust, by a single-threaded segmented sieve written separately in C, and by a third segmented sieve in C written independently during refereeing; the three programs share no code, only the definition of a labelling. Each takes about a minute on a laptop. Certificate, programs and Lean files will be deposited in a public archive with a DOI [to be added].
 
