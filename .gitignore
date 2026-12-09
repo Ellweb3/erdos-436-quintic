@@ -3,3 +3,9 @@ lean/.lake/
 __pycache__/
 verify/verify
 .DS_Store
+paper/*.pdf
+paper/*.aux
+paper/*.log
+paper/*.out
+runs/greedy_state.backup.json
+runs/lookahead.log

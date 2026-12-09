@@ -1,0 +1,19 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  compute:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: make build reproduce
+      - name: Verify base certificate (C, independent of Rust)
+        run: make verify/verify && ./verify/verify verify/labels_base.txt 1093540437
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          use-mathlib-cache: true
