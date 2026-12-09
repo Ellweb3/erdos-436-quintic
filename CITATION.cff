@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this certificate or code, please cite it as below."
+title: "Three consecutive quintic residues: Erdős Problem #436 — certificate, code and Lean proofs"
+authors:
+  - name: "Ell"
+version: 1.0.0
+date-released: 2026-12-09
+license: MIT
+repository-code: "https://github.com/Ellweb3/erdos-436-quintic"
+keywords: [Erdős problems, power residues, multiplicative functions, Lean 4, computational number theory]
+abstract: "Λ(5,3) ≥ 2 770 035 192 with an explicit certificate; pretentious case and spectral reduction; Lean 4 formalisation."
