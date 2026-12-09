@@ -1,5 +1,15 @@
 # Compactness for σ₁: attainment on a limit group, and what (Z) then gives
 
+> **Review status (independent referee, 2026-12-09): ACCEPT WITH RESERVATIONS.** Limit-group machinery re-derived;
+> Lemma 1.1, Cor 1.2, Prop 1.3, Thm 2.1, Lemma 2.2, Thm 2.4 (attainment), Prop 3.1, Cor 3.3(b) CORRECT.
+> Fixes: Lemma 2.3 never uses E_n — state it for any countable Γ₀ ≤ ℤ* and any t* (Thm 3.2 step 4 and Cor 3.3(b)
+> need this general form); Thm 3.2 step 4 justification "(G,2d) is the limit of (E_n,2t_n)" is false as written —
+> use generalised Lemma 2.3 with 2^j t*; "a.e. G[2]-invariant ⇒ S = D⁻¹(A)" needs Haar averaging over the subgroup;
+> m(F_{S′}) = 3/5 needs justification. **Cor 3.3(a) badly quantified:** Γ₀ depends on the maximising sequence and 𝒰;
+> correct form: "under (Z), if σ₁ = 1/5 then every maximising sequence and ultrafilter yield Γ₀ with ∩2^kΓ₀ ≠ 0".
+> Prop 1.3's numerical check is tautological (exact pull-back).
+
+
 Scope: does compactness turn "every admissible E has m(E) < 1/5" (Thm 4.4 of `freiman_circle.md`, under (Z)) into the strict sup σ₁ < 1/5 that `torus_d2.md` Cor. D3 needs for non-torsion twists? This is the fixed-point issue of `covering.md` §5.2.
 
 Labels: **PROVED** (complete proof here, or a refereed lemma of this repo cited by name), **CITED**, **NUMERICAL**, **HEURISTIC**, **FALSE**. This note has **not been refereed**. Scripts are in `scripts/cov_limit/`.

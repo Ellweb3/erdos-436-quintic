@@ -1,5 +1,14 @@
 # (Cov_p) in ℤ/p: attempts at a strict bound σ₁ < 1/5
 
+> **Review status (independent referee, 2026-12-09): ACCEPT WITH RESERVATIONS.** Lemma 1, Lemma 3 CORRECT.
+> Prop 2 CORRECT WITH GAPS — strictness is genuine (gives σ₁ ≤ 1/5 − ε, uniform), but require ε ≤ min(ε₀, 1/30),
+> (NT_ε) for all p ≥ p₀, and (Z) stated up to p/4 (or cite the μ* bound); given (Z), (NT_ε) is equivalent to the target.
+> Slack implication needs Cauchy–Davenport and c₀ < 1/5 stated. "All but s runs …" → "all but at most 2s".
+> **Numerical claim WRONG as stated:** "s ≥ 0.278p for k ≥ 0.15p (p ≤ 101)" fails at p=23, k=4 (s = 0.261p); 0.278 holds
+> for p ≥ 41. "Min M/k 0.89" → 0.8878 (p=53, k=8). Jin 3k−3+εk citation unverified (likely Adv. Math. 216 (2007),
+> AP length ≤ 2k−1+2b); not used in any proof.
+
+
 Scope: prove (Cov_p) of `covering.md` §2, or an explicit unconditional ε with no admissible A ⊂ ℤ/p of size ≥ (1/5 − ε)p. Two twists throughout: A is admissible if no x, y, w ∈ A have x + w − 2y ∈ {δ, 2δ}. After dilating, δ = 1.
 
 Scripts: `scripts/cov_zp/`. This note has **not been refereed**.
