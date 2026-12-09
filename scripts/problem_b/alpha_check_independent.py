@@ -1,6 +1,7 @@
 # Independent check: E subset of Z/N (cells), shift d in Z/N. Forbidden second differences x+w-2y in
 # T = ({d,-d,2d,-2d} + {-1,0,1}) mod N  (cell slack). E admissible iff no x,y,w in E (repetition allowed) hits T.
-# Claim: max |E| = floor(N/6). Admissibility is hereditary, so test all sets of size floor(N/6)+1.
+# Checks the upper bound max |E| <= floor(N/6): admissibility is hereditary, so test all sets of size floor(N/6)+1.
+# (Independent of cells.c's search; shares the +-1 cell-slack criterion.) Verified for 5 <= N <= 40.
 import itertools, sys
 def admissible(E, T, N):
     for y in E:
@@ -17,5 +18,4 @@ for N in range(5, int(sys.argv[1])+1):
             E = (0,)+rest
             if admissible(E, T, N): found=(d,E); break
         if found: break
-    # also confirm floor(N/6) is attained
     print(N, 'max>floor(N/6)?', bool(found), found or '')

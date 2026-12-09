@@ -17,7 +17,7 @@
 \title[Three consecutive quintic residues]{Three consecutive quintic residues:\\ a lower bound, the pretentious case,\\ and a spectral reduction for Erd\H{o}s Problem 436}
 \author{Eldar Sufiyanov}
 \address{Independent researcher, Maldonado, Uruguay}
-\date{December 2026 (v1.1)}
+\date{December 2026 (v1.2)}
 \subjclass[2020]{11A15, 11N25, 11N60, 37A44, 11Y99}
 \keywords{power residues, consecutive residues, completely multiplicative functions, Furstenberg systems, Erd\H{o}s problems, Lean}
 
@@ -194,7 +194,11 @@ X_n=\bigl\lfloor k\{\theta+n\alpha+\tfrac{u}{3}\ell(a+n)\}\bigr\rfloor+U .
 Stationarity holds via $(\theta,\alpha,a,u,U)\mapsto(\theta+\alpha,\alpha,a+1,u,U)$. For $q\ne3$, $a+qh=q(a/q+h)$ gives $X_{qh}=\lfloor k\{\theta+h(q\alpha)+\tfrac{u\ell(q)}{3}\ell(a/q+h)\}\rfloor+U$, and $(a,\theta,\alpha,u,U)\mapsto(a/q,\theta,q\alpha,u\ell(q),U)$ preserves the joint law; (D$_3$) follows in the same way from $\ell(3y)=\ell(y)$, and (R) from $U\mapsto U+1$. Given $(a,u)$, the points $\theta$ and $\theta+r\alpha$ are independent and uniform for $r\ne0$, which gives (U). Finally, among three consecutive integers one checks from the three residues of $a+n$ modulo $3$ that the second difference $\frac u3(\ell(a+n)-2\ell(a+n+1)+\ell(a+n+2))$ is always $\pm\frac13\pmod1$. Three points of $\R/\Z$ in one arc $[j/k,(j+1)/k)$ have second difference in $(-2/k,2/k)$, and $1/3\ge2/k$ for $k\ge6$, so $X_n=X_{n+1}=X_{n+2}$ never occurs.
 \end{proof}
 
-The rational spectrum of each ergodic component of this process is all of $\Z[1/3]/\Z$, so it is divisible, as \cite[Cor.~2.3]{FLR} requires of Furstenberg systems. For $k=5$ the same process has $\Pr(X_0=X_1=X_2)=1/180$. Thus a positive answer to the Question must use a property of five colours that fails for six; for this family with $p=3$ and arbitrary balanced colourings of a torus in place of arcs, a negative answer for $k=5$ is equivalent to finding a balanced $5$-colouring of a torus and a shift $d$ such that $\pm d,\pm2d$ are all excluded second differences.
+The rational spectrum of each ergodic component of this process is all of $\Z[1/3]/\Z$, so it is divisible, as \cite[Cor.~2.3]{FLR} requires of Furstenberg systems. For $k=5$ the same process has $\Pr(X_0=X_1=X_2)=1/180$. Thus a positive answer to the Question must use a property of five colours that fails for six; for this family with $p=3$ and arbitrary balanced colourings of a torus in place of arcs, a negative answer for $k=5$ (with the shift $1/3$ replaced by an arbitrary $d$) is equivalent to finding a balanced $5$-colouring $c$ of a torus $K$ and $d\in K$ such that, for each colour class $E$ and each $\Delta\in\{\pm d,\pm2d\}$, the set of $(x,y,w)\in E^3$ with $x+w-2y=\Delta$ is null.
+
+\begin{remark}
+For a single class $E$ with $d,2d$ excluded, the three sets $E$, $E+d$, $E+2d$ and the sets $E+E$, $2E+d$, $2E+2d$ are pairwise disjoint up to null sets; with Kneser's theorem for compact connected abelian groups \cite{Kne,Mac} this gives $2m(E)+2m(E+K[2])\le1$, where $K[2]$ is the $2$-torsion subgroup. Hence $m(E)\le1/4$, and on $K=\R/\Z$ any solution must satisfy $c(z)=c(z+\tfrac12)$ on a set of measure at least $1/2$. An exact computer search over colourings of $\R/\Z$ by $N$ equal cells shows that an admissible class has at most $\lfloor N/6\rfloor$ cells for $5\le N\le245$ (shift on the grid) and $N\le122$ (any real shift), so no class of a balanced $5$-colouring by cells exists in this range. Details are in the repository (\texttt{docs/problem\_b.md}).
+\end{remark}
 
 \begin{remark}
 Two further model-level facts. (i) If $X$ depends on $a$ only through $a\bmod p^s$, iterating (D$_p$) shows that $X$ is independent of $a$; then (D$_p$) holds unconditionally, (R) makes $\Pr(X_0=X_r=X_{2r})$ independent of $r$, and multiple recurrence gives runs. A counterexample must therefore see the full $p$-adic clock. (ii) Dropping (D$_2$) admits run-free processes: $X_n=\lfloor5\{\theta+n\alpha-\tfrac14[(n+a)\text{ odd}]\}\rfloor$, with $a$ uniform modulo $2$, satisfies stationarity, (D$_q$) for odd $q$, (R) and (U), and has no runs, but its rational spectrum $\{0,\tfrac12\}$ is not divisible.
@@ -247,6 +251,7 @@ Computations, proof drafting, formalisation and two internal referee passes were
 \bibitem{Hal} G.~Hal\'asz, \"Uber die Mittelwerte multiplikativer zahlentheoretischer Funktionen, \emph{Acta Math. Acad. Sci. Hungar.} 19 (1968), 365--403.
 \bibitem{Hil86} A.~Hildebrand, On consecutive $k$-th power residues, \emph{Monatsh. Math.} 102 (1986), 103--114.
 \bibitem{Hil} A.~Hildebrand, On consecutive $k$th power residues.~II, \emph{Michigan Math. J.} 38 (1991), 241--253.
+\bibitem{Kne} M.~Kneser, Summenmengen in lokalkompakten abelschen Gruppen, \emph{Math. Z.} 66 (1956), 88--110.
 \bibitem{KMT} O.~Klurman, A.\,P.~Mangerel, J.~Ter\"av\"ainen, On Elliott's conjecture and applications, arXiv:2304.05344.
 \bibitem{EPAD} Erd\H{o}s problem-a-day, report on Problem 436, \url{https://erdosproblemaday.com/report/436} (accessed December 2026).
 \bibitem{LL} D.\,H.~Lehmer, E.~Lehmer, On runs of residues, \emph{Proc. Amer. Math. Soc.} 13 (1962), 102--106.
@@ -255,6 +260,7 @@ Computations, proof drafting, formalisation and two internal referee passes were
 \bibitem{LLM} D.\,H.~Lehmer, E.~Lehmer, W.\,H.~Mills, Pairs of consecutive power residues, \emph{Canad. J. Math.} 15 (1963), 172--177.
 \bibitem{Mil} W.\,H.~Mills, Characters with preassigned values, \emph{Canad. J. Math.} 15 (1963), 169--171.
 \bibitem{Mil65} W.\,H.~Mills, Bounded consecutive residues and related problems, \emph{Proc. Sympos. Pure Math.} 8 (1965), 170--174.
+\bibitem{Mac} A.\,M.~Macbeath, On measures of sum sets. II. The sum-theorem for the torus, \emph{Proc. Cambridge Philos. Soc.} 49 (1953), 40--43.
 \bibitem{MRT} K.~Matom\"aki, M.~Radziwi\l\l, T.~Tao, Sign patterns of the Liouville and M\"obius functions, \emph{Forum Math. Sigma} 4 (2016), e14.
 \bibitem{Saw} W.~Sawin, Dynamical models for Liouville and obstructions to further progress on sign patterns, \emph{J. Number Theory} 213 (2020), 1--15.
 \bibitem{Tao} T.~Tao, The logarithmically averaged Chowla and Elliott conjectures for two-point correlations, \emph{Forum Math. Pi} 4 (2016), e8.

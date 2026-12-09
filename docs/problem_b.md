@@ -1,5 +1,13 @@
 # Problem B (k = 5): reduction to cells, a Kneser bound, and exact search to N = 245
 
+> **Review status (independent referee pass, 2026-12-09).** Lemma 1, Theorem A with corollaries A1–A4, Theorem B (single-set form σ_D), the 1-D rounding lemma and both C searches are **correct** (re-run independently; all 240 one-dimensional results parsed: α = ⌊N/6⌋ for 5 ≤ N ≤ 245). Corrections:
+> - §5 table: "D = 1 measurable is equivalent to α_1(N) < N/5 for all N" is **wrong**. Theorem B gives only: sup_N α_D(N)/N^D < 1/5 ⇒ Problem B has no solution. The equivalence with cells holds for the single-set supremum σ_D, not for Problem B.
+> - The iterated inequality m(D^kE) + 5β_k − 2β_{k+1} ≤ 1 is only sketched: **HEURISTIC**, not proved; the "counterexample sequence" is conditional on it.
+> - Theorem A, Case 2 ({d, −d, 2d}) adds nothing; drop it.
+> - 2-D results cover only d on the grid (the rounding lemma is 1-D). "Maximisers are always character pull-backs" → "the witnesses found are".
+> - The half-twist run (N ≤ 60) and check_alpha (30–48) lack raw logs in RESULTS.txt.
+
+
 Scope: Problem B of `dp_axiom.md` §7–8, as corrected by the referee (all four twists ±d, ±2d), and Proposition 12 of `paper/erdos436.tex` together with the paragraph after it.
 
 Labels:
