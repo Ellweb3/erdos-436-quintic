@@ -72,6 +72,14 @@ Proof: Q^k ± 1 ≡ ±1 mod Q, and ψ(−1) = 0 because k is odd. Also f(Q^k) = 
 
 So periodic (Dirichlet-character) constructions can prove Λ(k,4) = ∞ and Λ(k,3) = ∞ for even k, but never Λ(k,3) = ∞ for odd k. A counterexample, if one exists, must be aperiodic.
 
+### 4b. The pretentious case
+
+`lean/Erdos436/Pretentious.lean` proves `run_of_character_labeling_off_finite` (no `sorry`, standard axioms). Suppose f agrees with ψ at all primes outside a **finite** exceptional set B and the primes dividing Q, where the labels on B are arbitrary. Then f has three consecutive zeros, at n = N^k − 1 with N = 2·Q·∏_{p∈B} p.
+
+`docs/pretentious.md` gives a paper proof of the infinite version, which is not formalized. If Σ_{p∈B} 1/p < ∞, then runs have positive lower density. The proof sieves the triples (6Q)^k·t − 1, (6Q)^k·t, (6Q)^k·t + 1, and it was checked numerically on random labelings.
+
+For μ_k-valued g, "g pretends to be a Dirichlet character χ" means exactly that Σ_{g(p)≠χ(p)} 1/p < ∞. So this settles every labeling that pretends to be a character. Twists n^{it} are not treated.
+
 ## 5. Where the difficulty is
 
 - **Correlations.** The remaining case needs three-point correlations g^{j₁}(n)g^{j₂}(n+1)g^{j₃}(n+2) with j₁+j₂+j₃ ≡ 0 mod k, where g = e(f/k). Tao's and Tao–Teräväinen's results do not cover these: value-pattern results need total density ≥ 1, and here it is 3/k.
@@ -92,7 +100,8 @@ Heuristically, a labeling avoiding runs for long must be "one-dimensional": almo
 ```
 src/            Rust search tools
 verify/         independent C verifier + certificate labelings
-lean/           Lean 4 proof of the character lemma
+lean/           Lean 4 proofs: character lemma, finite-exception pretentious case
+docs/           paper proof of the pretentious case (Σ 1/p < ∞)
 scripts/        greedy improvement and class-labeling search
 runs/           logs of the record search and the class-labeling experiment
 ```
