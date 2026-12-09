@@ -2,7 +2,9 @@ cff-version: 1.2.0
 message: "If you use this certificate or code, please cite it as below."
 title: "Three consecutive quintic residues: Erdős Problem #436 — certificate, code and Lean proofs"
 authors:
-  - name: "Ell"
+  - family-names: "Sufiyanov"
+    given-names: "Eldar"
+    affiliation: "Independent researcher, Maldonado, Uruguay"
 version: 1.0.0
 date-released: 2026-12-09
 license: MIT
