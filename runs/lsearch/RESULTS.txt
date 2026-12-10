@@ -1,0 +1,34 @@
+Erdős #436, k=5, m=3: Rust local search (src/bin/lsearch.rs), 2026-12-09/10
+==========================================================================
+
+NEW LOWER BOUND:  Λ(5,3) ≥ 3 669 607 237   (previous published certificate: 2 770 035 192)
+
+Certificate: verify/labels_record.txt (239 primes listed: 90 with label 0, 124 with 2, 18 with 3, 7 with 4;
+every other prime has label 1). Old certificate kept as verify/labels_record_2770035192.txt.
+
+Verification of the new certificate (all three agree, first run at r = 3669607237):
+  ./verify/verify verify/labels_record.txt 3669607237                    -> OK (verify.c, single thread)
+  verify/verify_independent 1 3669607239 verify/labels_record.txt         -> run at 3669607237
+  lsearch (Rust, full table rebuild from the label file)                  -> first = 3669607237
+verify_independent.c was extended (optional labels-file argument, 64-bit residues, sieving primes up to
+sqrt(HI+3)); with no third argument it still uses its hard-coded table: ./verify_independent 1 2770035194 -> run at 2770035192.
+
+Evaluator validation: lsearch on the old certificate reports 2770035192 (same as firsttrip); applying the
+lookahead.py moves 346601:0,691:0,7669:0,42331:0 incrementally gives 2831989841, equal to firsttrip on
+runs/greedy_state.json of the previous run (that state, 2 831 989 841, had never been promoted to a certificate).
+
+Search history (runs/lsearch/*.log; 7 threads, nice 10; N = colour-table size):
+  lsearch_trial_beam.log   beam search, 2 831 989 841 -> 3 233 427 181 (17 accepted move sets, ~7 min)
+  lsearch_beam.log         beam to depth 5, width 4096: stuck at 3 233 427 181 (~10 min)
+  lsearch_walk1.log        min-conflicts walk: 3 233 427 181 -> 3 669 607 237 (24 new bests in 5 min), then stuck
+  lsearch_walk2.log        walk, cap 25: no progress (20 min)
+  lsearch_repair*.log      depth-first repair to depth 14, branch 8: no repair of 3669607237 (20 min)
+  lsearch_walk3..5.log     tie-break to large primes / greedy (all conflicts) variants: no progress
+  lsearch_seeds.log        4 more seeds (2 from 3.23e9, both stuck at 3 401 078 849; 1 from 3.67e9, none)
+Total search wall time ≈ 4.5 h.
+
+Why it plateaus at 3 669 607 237: the three numbers are smooth,
+  3669607237 = 19^2·31·193·1699, 3669607238 = 2·11·37^4·89, 3669607239 = 3·71·131·347·379,
+so the run can only be broken by relabelling a prime ≤ 1699. Every such relabelling creates runs below it
+(cheapest: 379→0 Δ=+2, 347→0 +3, 1699→0 +6, others +10 … +7e6, see `lsearch mode=diag`), and the created runs
+sit at small multiples (e.g. near 357775 = 5^2·11·1301), whose prime factors are all small too, so repairs cascade.

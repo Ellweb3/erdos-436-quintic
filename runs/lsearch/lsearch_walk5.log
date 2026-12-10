@@ -1,0 +1,20 @@
+[      0s] start: labels=runs/lsearch_start.json (71 entries) N=8000000000 threads=7
+[     57s] table built: 344 runs <= N, first = Some(3233427181)
+[     57s] walk: start first run 3233427181, qmin=30 noise=0.05 tenure=30 restart=300 cap=8 maxconf=40
+[     69s] step 25: conflicts 7 (move 823:0->1, d=0), best 3233427181, bests 0
+[     88s] step 50: conflicts 8 (move 139:1->0, d=2), best 3233427181, bests 0
+[    104s] step 75: conflicts 6 (move 8363:1->0, d=-1), best 3233427181, bests 0
+[    120s] step 100: conflicts 3 (move 2543:0->1, d=-1), best 3233427181, bests 0
+[    133s] step 125: conflicts 6 (move 1789:1->0, d=1), best 3233427181, bests 0
+[    153s] step 150: conflicts 9 (move 1151:1->0, d=3), best 3233427181, bests 0
+[    169s] step 175: conflicts 4 (move 151531:1->3, d=-1), best 3233427181, bests 0
+[    185s] step 200: conflicts 5 (move 23417:1->2, d=-1), best 3233427181, bests 0
+[    202s] step 225: conflicts 5 (move 19447:2->1, d=-1), best 3233427181, bests 0
+[    218s] step 250: conflicts 6 (move 1979:1->0, d=1), best 3233427181, bests 0
+[    238s] step 275: conflicts 7 (move 9139721:1->4, d=-1), best 3233427181, bests 0
+[    257s] step 300: conflicts 6 (move 82729:1->2, d=-1), best 3233427181, bests 0
+[    277s] restart at step 301: undid 300 moves, back to 3233427181
+[    287s] step 325: conflicts 6 (move 3259:1->0, d=1), best 3233427181, bests 0
+[    305s] step 350: conflicts 4 (move 5483:2->1, d=0), best 3233427181, bests 0
+[    323s] step 375: conflicts 6 (move 19249:1->2, d=-1), best 3233427181, bests 0
+[    344s] step 400: conflicts 8 (move 499:0->1, d=-1), best 3233427181, bests 0

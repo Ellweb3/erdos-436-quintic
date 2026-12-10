@@ -1,0 +1,49 @@
+[      0s] start: labels=runs/lsearch_start.json (71 entries) N=8000000000 threads=7
+[     61s] table built: 344 runs <= N, first = Some(3233427181)
+[     61s] walk: start first run 3233427181, qmin=30 noise=0.05 tenure=10 restart=500 cap=8 maxconf=40
+[     68s] step 25: conflicts 13 (move 97847:1->3, d=-1), best 3233427181, bests 0
+[     73s] NEW BEST 3265154388 (step 49, 49 moves since previous best)
+[     74s] step 50: conflicts 0 (move 10077637:1->4, d=-1), best 3265154388, bests 1
+[     74s] NEW BEST 3277048806 (step 50, 1 moves since previous best)
+[     74s] NEW BEST 3363142787 (step 51, 1 moves since previous best)
+[     74s] NEW BEST 3374264653 (step 52, 1 moves since previous best)
+[     74s] NEW BEST 3396879126 (step 53, 1 moves since previous best)
+[     75s] NEW BEST 3398064937 (step 54, 1 moves since previous best)
+[     75s] NEW BEST 3401078849 (step 55, 1 moves since previous best)
+[     80s] step 75: conflicts 10 (move 223:1->0, d=5), best 3401078849, bests 7
+[     86s] step 100: conflicts 4 (move 28513:1->2, d=-1), best 3401078849, bests 7
+[     93s] step 125: conflicts 2 (move 5455133:1->3, d=-1), best 3401078849, bests 7
+[    101s] step 150: conflicts 6 (move 647:1->0, d=2), best 3401078849, bests 7
+[    107s] step 175: conflicts 5 (move 647:0->1, d=-1), best 3401078849, bests 7
+[    114s] step 200: conflicts 6 (move 277:0->1, d=1), best 3401078849, bests 7
+[    120s] step 225: conflicts 5 (move 151:0->1, d=-1), best 3401078849, bests 7
+[    127s] step 250: conflicts 4 (move 487:0->1, d=-1), best 3401078849, bests 7
+[    130s] NEW BEST 3405715281 (step 265, 210 moves since previous best)
+[    130s] NEW BEST 3407263214 (step 266, 1 moves since previous best)
+[    132s] step 275: conflicts 4 (move 461:0->1, d=1), best 3407263214, bests 9
+[    139s] step 300: conflicts 6 (move 277:0->1, d=1), best 3407263214, bests 9
+[    147s] step 325: conflicts 8 (move 4831:1->2, d=1), best 3407263214, bests 9
+[    154s] step 350: conflicts 15 (move 157:1->0, d=6), best 3407263214, bests 9
+[    161s] step 375: conflicts 5 (move 5483:1->2, d=1), best 3407263214, bests 9
+[    168s] step 400: conflicts 15 (move 67:1->0, d=7), best 3407263214, bests 9
+[    175s] step 425: conflicts 15 (move 1709:1->0, d=0), best 3407263214, bests 9
+[    182s] step 450: conflicts 3 (move 94849:1->3, d=-1), best 3407263214, bests 9
+[    190s] step 475: conflicts 8 (move 151:1->0, d=3), best 3407263214, bests 9
+[    197s] step 500: conflicts 7 (move 6991:1->2, d=1), best 3407263214, bests 9
+[    202s] step 525: conflicts 2 (move 559781:1->4, d=-1), best 3407263214, bests 9
+[    209s] step 550: conflicts 8 (move 619:0->1, d=1), best 3407263214, bests 9
+[    215s] step 575: conflicts 9 (move 10343:1->2, d=-1), best 3407263214, bests 9
+[    222s] step 600: conflicts 14 (move 2543:1->0, d=2), best 3407263214, bests 9
+[    229s] step 625: conflicts 6 (move 2121337:1->4, d=-1), best 3407263214, bests 9
+[    237s] step 650: conflicts 2 (move 2543:1->0, d=0), best 3407263214, bests 9
+[    245s] step 675: conflicts 3 (move 389:1->0, d=0), best 3407263214, bests 9
+[    253s] step 700: conflicts 4 (move 3739:0->2, d=0), best 3407263214, bests 9
+[    258s] step 725: conflicts 10 (move 11867:1->2, d=0), best 3407263214, bests 9
+[    265s] step 750: conflicts 11 (move 2309:0->1, d=-3), best 3407263214, bests 9
+[    333s] restart at step 767: undid 500 moves, back to 3407263214
+[    335s] step 775: conflicts 4 (move 27883:0->2, d=-1), best 3407263214, bests 9
+[    342s] step 800: conflicts 18 (move 4549:1->2, d=0), best 3407263214, bests 9
+[    349s] step 825: conflicts 7 (move 73:0->1, d=-1), best 3407263214, bests 9
+[    355s] step 850: conflicts 3 (move 647:0->1, d=-2), best 3407263214, bests 9
+[    361s] step 875: conflicts 7 (move 809:0->1, d=-2), best 3407263214, bests 9
+[    367s] step 900: conflicts 7 (move 1151:1->0, d=0), best 3407263214, bests 9

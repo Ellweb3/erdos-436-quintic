@@ -1,0 +1,5 @@
+[      0s] start: labels=runs/lsearch_walk1_best.json (239 entries) N=8000000000 threads=7
+[     89s] table built: 344 runs <= N, first = Some(3669607237)
+[     89s] repair: start first run 3669607237, qmin=30 dmax=12 branch=3 walltime=1500
+[    125s] stuck at 3669607237: no repair within depth 12 (82 nodes, 37s)
+[    125s] repair end: best 3669607237; best state in runs/lsearch_state.json

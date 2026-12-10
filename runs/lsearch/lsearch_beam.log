@@ -1,0 +1,12 @@
+[      0s] start: labels=runs/lsearch_start.json (71 entries) N=16000000000 threads=7
+[    203s] table built: 1393 runs <= N, first = Some(3233427181)
+[    207s] stuck at 3233427181 with depth=3 beam=64 trunc=true (evals=4404)
+[    213s] stuck at 3233427181 with depth=3 beam=256 trunc=true (evals=10909)
+[    220s] stuck at 3233427181 with depth=3 beam=1024 trunc=true (evals=26758)
+[    227s] stuck at 3233427181 with depth=3 beam=4096 trunc=true (evals=30662)
+[    239s] stuck at 3233427181 with depth=4 beam=64 trunc=true (evals=7428)
+[    276s] stuck at 3233427181 with depth=4 beam=256 trunc=true (evals=22153)
+[    358s] stuck at 3233427181 with depth=4 beam=1024 trunc=true (evals=67614)
+[    448s] stuck at 3233427181 with depth=4 beam=4096 trunc=true (evals=169689)
+[    466s] stuck at 3233427181 with depth=5 beam=64 trunc=true (evals=10780)
+[    525s] stuck at 3233427181 with depth=5 beam=256 trunc=true (evals=34892)

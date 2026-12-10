@@ -1,0 +1,59 @@
+[      0s] start: labels=runs/greedy_state.json (122 entries) N=8000000000 threads=7
+[     60s] table built: 331 runs <= N, first = Some(2831989841)
+[     67s] stuck at 2831989841 with depth=3 beam=64 (evals=4505)
+[     75s] stuck at 2831989841 with depth=3 beam=128 (evals=7078)
+[     86s] stuck at 2831989841 with depth=3 beam=256 (evals=11609)
+[     97s] stuck at 2831989841 with depth=3 beam=512 (evals=19104)
+[    108s] stuck at 2831989841 with depth=3 beam=1024 (evals=29514)
+[    119s] stuck at 2831989841 with depth=3 beam=2048 (evals=35058)
+[    130s] stuck at 2831989841 with depth=3 beam=4096 (evals=35058)
+[    148s] accept #1 depth 4 [977:1->0 5087:1->0 14503:1->2 16217:1->0]: 2831989841 -> 2849171542 (+17181701) evals=7589 runs<=N=336
+[    148s] accept #2 depth 1 [7669:0->2]: 2849171542 -> 2853655998 (+4484456) evals=48 runs<=N=338
+[    151s] stuck at 2853655998 with depth=3 beam=64 (evals=4162)
+[    156s] stuck at 2853655998 with depth=3 beam=128 (evals=6749)
+[    162s] stuck at 2853655998 with depth=3 beam=256 (evals=10975)
+[    170s] stuck at 2853655998 with depth=3 beam=512 (evals=18178)
+[    177s] stuck at 2853655998 with depth=3 beam=1024 (evals=27496)
+[    185s] stuck at 2853655998 with depth=3 beam=2048 (evals=31147)
+[    192s] stuck at 2853655998 with depth=3 beam=4096 (evals=31147)
+[    199s] accept #3 depth 4 [1193:0->1 1637:1->0 275599:1->0 684007:1->0]: 2853655998 -> 2872999461 (+19343463) evals=7062 runs<=N=335
+[    203s] accept #4 depth 3 [251:1->0 34157:1->0 2360443:1->0]: 2872999461 -> 2882844557 (+9845096) evals=4343 runs<=N=322
+[    204s] accept #5 depth 2 [619:1->0 2879857:1->0]: 2882844557 -> 2894337395 (+11492838) evals=1581 runs<=N=324
+[    204s] accept #6 depth 1 [9491:1->2]: 2894337395 -> 2942723627 (+48386232) evals=52 runs<=N=324
+[    207s] accept #7 depth 3 [2029:1->0 22751:1->0 63773:1->0]: 2942723627 -> 3021034238 (+78310611) evals=4376 runs<=N=324
+[    207s] accept #8 depth 1 [37296719:1->0]: 3021034238 -> 3026418741 (+5384503) evals=44 runs<=N=323
+[    207s] accept #9 depth 1 [3615793:1->0]: 3026418741 -> 3053453310 (+27034569) evals=52 runs<=N=322
+[    207s] accept #10 depth 1 [3643:1->0]: 3053453310 -> 3078667286 (+25213976) evals=48 runs<=N=321
+[    210s] stuck at 3078667286 with depth=3 beam=64 (evals=4506)
+[    214s] stuck at 3078667286 with depth=3 beam=128 (evals=7021)
+[    219s] stuck at 3078667286 with depth=3 beam=256 (evals=11488)
+[    224s] stuck at 3078667286 with depth=3 beam=512 (evals=18774)
+[    229s] stuck at 3078667286 with depth=3 beam=1024 (evals=29064)
+[    234s] stuck at 3078667286 with depth=3 beam=2048 (evals=34463)
+[    239s] stuck at 3078667286 with depth=3 beam=4096 (evals=34463)
+[    247s] accept #11 depth 4 [2647:1->0 2879:1->2 5857:1->0 383533:1->0]: 3078667286 -> 3106148043 (+27480757) evals=7466 runs<=N=337
+[    247s] accept #12 depth 2 [9491:2->1 43201:0->2]: 3106148043 -> 3135285701 (+29137658) evals=1533 runs<=N=335
+[    247s] accept #13 depth 1 [4003:1->0]: 3135285701 -> 3137339392 (+2053691) evals=60 runs<=N=334
+[    247s] accept #14 depth 1 [27883:1->0]: 3137339392 -> 3156599599 (+19260207) evals=48 runs<=N=333
+[    248s] accept #15 depth 2 [5779:1->0 36529:1->2]: 3156599599 -> 3180153328 (+23553729) evals=1333 runs<=N=332
+[    248s] accept #16 depth 1 [34157:0->2]: 3180153328 -> 3187733967 (+7580639) evals=52 runs<=N=331
+[    251s] stuck at 3187733967 with depth=3 beam=64 (evals=4197)
+[    256s] stuck at 3187733967 with depth=3 beam=128 (evals=6532)
+[    260s] stuck at 3187733967 with depth=3 beam=256 (evals=10692)
+[    266s] stuck at 3187733967 with depth=3 beam=512 (evals=17288)
+[    271s] stuck at 3187733967 with depth=3 beam=1024 (evals=26097)
+[    278s] stuck at 3187733967 with depth=3 beam=2048 (evals=28751)
+[    287s] stuck at 3187733967 with depth=3 beam=4096 (evals=28751)
+[    311s] accept #17 depth 4 [937:1->0 3613:1->0 5623:1->2 41077:1->0]: 3187733967 -> 3233427181 (+45693214) evals=7269 runs<=N=344
+[    315s] stuck at 3233427181 with depth=3 beam=64 (evals=4404)
+[    319s] stuck at 3233427181 with depth=3 beam=128 (evals=6776)
+[    323s] stuck at 3233427181 with depth=3 beam=256 (evals=10909)
+[    327s] stuck at 3233427181 with depth=3 beam=512 (evals=17607)
+[    331s] stuck at 3233427181 with depth=3 beam=1024 (evals=26758)
+[    334s] stuck at 3233427181 with depth=3 beam=2048 (evals=30662)
+[    338s] stuck at 3233427181 with depth=3 beam=4096 (evals=30662)
+[    344s] stuck at 3233427181 with depth=4 beam=64 (evals=7428)
+[    354s] stuck at 3233427181 with depth=4 beam=128 (evals=12688)
+[    372s] stuck at 3233427181 with depth=4 beam=256 (evals=22153)
+[    402s] stuck at 3233427181 with depth=4 beam=512 (evals=39012)
+[    402s] end: start 2831989841 -> 3233427181; accepted 17; state in /private/tmp/claude-501/s/456138655776/scratchpad/trial.json
