@@ -1,8 +1,16 @@
 # Beyond LD families: a Kronecker formula for runs, multiplicative Bohr models, and fibre-varying colourings
 
-> **Review status: not yet refereed.** Written 2026-12-09. Every statement below is labelled. Nothing here
-> has been checked by an independent pass; in particular the proofs of Theorem K (§3) and Theorem M (§4)
-> should be re-derived before anything is moved into the paper.
+> **Review status (independent referee, 2026-12-09): ACCEPT WITH RESERVATIONS.** Lemma U (§2), Theorem K
+> (§3), Corollaries K1–K3, Theorem M (§4), Corollaries 4.2–4.3, Theorem M* (§5), Propositions 5.1–5.4
+> (LD*(3,1) ⇔ B₂ on 𝕋^D × ℤ/3, Kneser 1/4), Proposition 6.1 (s_q=1), Theorem 6.2: **CORRECT**
+> (proofs re-derived; normalisation check and SAT logs verified; mod-3 arithmetic re-checked).
+> **Corrections applied below:**
+> (i) §3.1 Markov formula had a spurious factor 1/5; correct formula (1/5 + (4/5)(−1/4)^m)² and value
+> 1/16 at m=2 substituted. Qualitative conclusion (D_2 violation, limit 1/25) was already correct.
+> (ii) §5.5 "max min(|A|,|B|) = ⌊N/5⌋ for P₂" overclaimed: data show 2 at N=15 (not 3) and 4 at N=25
+> (not 5). Corrected to state the sup ratio 1/5 and note the values match ⌊N/5⌋ when 10 | N.
+> Proposition 5.2 (explicit P₂ colourings) independently verified.
+> **Not checked:** §6 Theorems K and M "extend" to Q_P (sketch only); §6.4 skew products remark.
 
 Scope: the Model Question `q:model` of `paper/erdos436.tex` asks about **all** stationary processes (a, X) on
 ℤ_p × (ℤ/5)^ℤ with the axioms (S) stationarity with Haar clock, (D_q) for every prime q ≠ p, (D_p) conditionally
@@ -122,9 +130,9 @@ The formula holds verbatim if (Z, β, f) is computed in any ergodic extension of
 
 **3.1 Why (D) is essential (PROVED, example).** The Kronecker factor is characteristic for averages over the step, not
 for a fixed step. The stationary Markov chain on ℤ/5 that moves to a uniformly chosen *different* colour has no
-runs: P(X_0=X_m=X_{2m}) = (1/5)(1/5 + (4/5)(−1/4)^m)², which is 0 at m = 1 and tends to 1/25 (the value its trivial
+runs: P(X_0=X_m=X_{2m}) = (1/5 + (4/5)(−1/4)^m)², which is 0 at m = 1 and tends to 1/25 (the value its trivial
 Kronecker factor predicts for averages over m). It violates (D_2): (1.1) would force P(X_0=X_2=X_4) = P(run) = 0, but the
-value is (1/5)(1/4)² = 1/80. Theorem K uses (D) exactly once, in step 1, to replace the fixed step 1 by all steps m_t at once.
+value is (1/4)² = 1/16. Theorem K uses (D) exactly once, in step 1, to replace the fixed step 1 by all steps m_t at once.
 
 **3.2 Consequences (PROVED).**
 - **K1 (equivalence).** Given (S) and (D): run-free ⇔ for κ-a.e. μ and every j, f_j(z) f_j(z+t) f_j(z+2t) = 0 for a.e.
@@ -284,7 +292,7 @@ Sanity: LD*(3,1) with **6** colours is SAT at N = 12, 30 (e.g. the LD(3,1) arcs)
 
 Single colour (`pairp2`, branch and bound, witnesses verified): for LD*(3,1), max min(|A|, |B|) = ⌊N/6⌋ for every 6 ≤ N ≤ 94
 (the same value as α₂(N) for B₂ in `ld_families.md` §4.1; the optimum is the LD(3,1) arc pair A = [0, N/6), B = A + N/3); for
-P₂ it is ⌊N/5⌋ (10 ≤ N ≤ 34, `RESULTS_p2_maxmin.txt`). So the e-patterns cut the single-colour optimum from 1/5 to 1/6 in every case computed.
+P₂ the sup ratio is 1/5, attained at N divisible by 10 (maxmin = ⌊N/5⌋ when 10 | N; smaller otherwise, e.g. 2 at N = 15; 10 ≤ N ≤ 34, `RESULTS_p2_maxmin.txt`). So the e-patterns cut the single-colour optimum from 1/5 to 1/6 in every case computed.
 
 **HEURISTIC.** LD*(3,1) appears exactly as constrained as LD(3,1): its single-colour optimum is attained by translates. A
 "Conjecture B for pairs" (mean fibre density ≤ 1/6 under the six patterns) would exclude it; it is not implied by any
