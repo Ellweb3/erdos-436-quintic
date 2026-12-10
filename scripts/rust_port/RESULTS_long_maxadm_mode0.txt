@@ -1,0 +1,13 @@
+# maxadm_big mode 0 (T={+-1,+-2}), from p=223, Wed Dec  9 18:44:47 -03 2026
+p=223 max|A|=37 floor((p+3)/6)=37 
+p=227 max|A|=38 floor((p+3)/6)=38 
+p=229 max|A|=38 floor((p+3)/6)=38 
+p=233 max|A|=39 floor((p+3)/6)=39 
+p=239 max|A|=40 floor((p+3)/6)=40 
+p=241 max|A|=40 floor((p+3)/6)=40 
+p=251 max|A|=42 floor((p+3)/6)=42 
+p=257 max|A|=43 floor((p+3)/6)=43 
+p=263 max|A|=44 floor((p+3)/6)=44 
+p=269 max|A|=45 floor((p+3)/6)=45 
+p=271 max|A|=45 floor((p+3)/6)=45 
+# maxadm_big mode 0 (T={+-1,+-2}), from p=277, ADM_PAR_DEPTH=4, Thu Dec 10 00:35:40 -03 2026

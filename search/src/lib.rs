@@ -99,6 +99,13 @@ pub fn secs(t0: std::time::Instant) -> f64 {
 // Z/p admissible sets: no x,y,w in A (repetition allowed) with x + w - 2y in T.
 // ---------------------------------------------------------------------------------------------
 
+/// Number of top levels of the Adm search that are explored in parallel (env ADM_PAR_DEPTH,
+/// default 2). Deeper splitting fixes load imbalance on large p; results do not depend on it.
+fn par_depth() -> usize {
+    static D: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
+    *D.get_or_init(|| std::env::var("ADM_PAR_DEPTH").ok().and_then(|v| v.parse().ok()).unwrap_or(2))
+}
+
 pub struct Adm {
     pub p: usize,
     h: i64,
@@ -234,7 +241,7 @@ impl Adm {
                 k + rem >= kmin
             }
         };
-        if k <= 2 {
+        if k <= par_depth() {
             let mut cands = Vec::new();
             for z in last + 1..self.p {
                 if c.get(z) {
