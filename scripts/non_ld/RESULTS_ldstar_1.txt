@@ -1,0 +1,42 @@
+## P2 (asymmetric pair, patterns 112,212) -- k=5
+p=3 s=1 m=1 grid=10x1 k=5 |W|=2 patterns=2 -> SAT  (3861 clauses, 0.0s)
+  c_1: 0234102341
+  c_2: 4400331122
+  recheck: violations=0 balanced=True
+p=3 s=1 m=1 grid=20x1 k=5 |W|=2 patterns=2 -> SAT  (15001 clauses, 0.0s)
+  c_1: 00224433110022443311
+  c_2: 33330000444411112222
+  recheck: violations=0 balanced=True
+p=3 s=1 m=1 grid=30x1 k=5 |W|=2 patterns=2 -> SAT  (33421 clauses, 0.0s)
+  c_1: 000444111333222000444111333222
+  c_2: 111222222444444333333000000111
+  recheck: violations=0 balanced=True
+p=3 s=1 m=1 grid=40x1 k=5 |W|=2 patterns=2 -> SAT  (59121 clauses, 0.0s)
+  c_1: 0333344442222111100003333444422221111000
+  c_2: 2222200000000444444441111111133333333222
+  recheck: violations=0 balanced=True
+## LD*(3,1): all six non-constant patterns -- k=5 (sanity: k=6 SAT)
+p=3 s=1 m=1 grid=30x1 k=6 |W|=2 patterns=6 -> SAT  (104161 clauses, 0.0s)
+  c_1: 000001111122222333334444455555
+  c_2: 222223333344444555550000011111
+  recheck: violations=0 balanced=True
+p=3 s=1 m=1 grid=10x1 k=5 |W|=2 patterns=6 -> UNSAT  (9861 clauses, 0.0s)
+p=3 s=1 m=1 grid=15x1 k=5 |W|=2 patterns=6 -> UNSAT  (22021 clauses, 0.0s)
+p=3 s=1 m=1 grid=20x1 k=5 |W|=2 patterns=6 -> UNSAT  (39001 clauses, 0.0s)
+p=3 s=1 m=1 grid=25x1 k=5 |W|=2 patterns=6 -> UNSAT  (60801 clauses, 0.0s)
+p=3 s=1 m=1 grid=30x1 k=5 |W|=2 patterns=6 -> UNSAT  (87421 clauses, 0.0s)
+p=3 s=1 m=1 grid=35x1 k=5 |W|=2 patterns=6 -> UNSAT  (118861 clauses, 0.1s)
+p=3 s=1 m=1 grid=40x1 k=5 |W|=2 patterns=6 -> UNSAT  (155121 clauses, 0.1s)
+p=3 s=1 m=1 grid=45x1 k=5 |W|=2 patterns=6 -> UNSAT  (196201 clauses, 0.8s)
+p=3 s=1 m=1 grid=50x1 k=5 |W|=2 patterns=6 -> UNSAT  (242101 clauses, 1.2s)
+p=3 s=1 m=1 grid=55x1 k=5 |W|=2 patterns=6 -> UNSAT  (292821 clauses, 2.2s)
+p=3 s=1 m=1 grid=60x1 k=5 |W|=2 patterns=6 -> UNSAT  (348361 clauses, 3.3s)
+p=3 s=1 m=1 grid=70x1 k=5 |W|=2 patterns=6 -> UNSAT  (473901 clauses, 6.3s)
+p=3 s=1 m=1 grid=80x1 k=5 |W|=2 patterns=6 -> UNSAT  (618721 clauses, 52.8s)
+## LD*(3,1) on 2-D grids
+p=3 s=1 m=1 grid=5x10 k=5 |W|=2 patterns=6 -> UNSAT  (692101 clauses, 0.3s)
+p=3 s=1 m=1 grid=10x10 k=5 |W|=2 patterns=6 -> UNSAT  (2766201 clauses, 9.8s)
+p=3 s=1 m=1 grid=6x10 k=5 |W|=2 patterns=6 -> UNSAT  (996361 clauses, 0.8s)
+p=3 s=1 m=1 grid=10x15 k=5 |W|=2 patterns=6 -> UNSAT  (6222301 clauses, 136.0s)
+p=3 s=1 m=1 grid=12x10 k=5 |W|=2 patterns=6 -> UNSAT  (3982801 clauses, 23.1s)
+## 10x20: stopped by the 900 s time limit (no result)
