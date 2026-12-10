@@ -11,3 +11,4 @@ p=263 max|A|=44 floor((p+3)/6)=44
 p=269 max|A|=45 floor((p+3)/6)=45 
 p=271 max|A|=45 floor((p+3)/6)=45 
 # maxadm_big mode 0 (T={+-1,+-2}), from p=277, ADM_PAR_DEPTH=4, Thu Dec 10 00:35:40 -03 2026
+p=277 max|A|=46 floor((p+3)/6)=46 
