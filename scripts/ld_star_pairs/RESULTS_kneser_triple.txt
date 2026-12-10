@@ -1,0 +1,6 @@
+N=20 Prop5.4-system single maxmin=4 ratio=0.2000
+N=20 K=5 Prop5.4-system SAT
+N=30 Prop5.4-system single maxmin=6 ratio=0.2000
+N=30 K=5 Prop5.4-system SAT
+N=40 Prop5.4-system single maxmin=10 ratio=0.2500
+N=40 K=5 Prop5.4-system SAT

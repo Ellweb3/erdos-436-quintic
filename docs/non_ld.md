@@ -298,6 +298,17 @@ P₂ the sup ratio is 1/5, attained at N divisible by 10 (maxmin = ⌊N/5⌋ whe
 "Conjecture B for pairs" (mean fibre density ≤ 1/6 under the six patterns) would exclude it; it is not implied by any
 result in this repository.
 
+### 5.6 Follow-up (2026-12-10)
+
+Three refereed notes on one LD*(3,1) colour pair; summary and labels in `ld_star_pairs/README.md`. Main results:
+- **Effective bound below 1/4 (PROVED, via Grynkiewicz arXiv:2402.15028 Thm 3.3 + a pair finishing lemma in ℤ/p):** every
+  pattern-free pair has min(α, β) ≤ 0.24449; each LD*(3,1) colour has o_A + o_B ≥ 0.2237 (Prop. 5.4 gave 1/5).
+- **Half-period cores (PROVED):** o_A ≥ 1/10 and o_B ≥ 1/10 separately for each colour, and q₁ + q₂ > 1 strictly.
+- **Transfer (PROVED):** A ∩ (B − t) is a Problem B set at {±t, ±2t}.
+- **Barrier (PROVED):** one pair contains Problem B ((E, E+d) admissible iff E is Problem B at ±d, ±2d), so a bound < 1/5 for
+  a single pair would prove σ₁ < 1/5. Excluding LD*(3,1) needs the 5-colour partition; it remains open.
+- **NUMERICAL:** any three of the four pattern classes already force 1/6 and 5-colour UNSAT; any two do not.
+
 ## 6. Several primes, multi-place labellings, other structures
 
 **Proposition 6.1 (hidden q-adic LD clock violates (D_q); PROVED for s_q = 1).** Let X_n = c(θ + nα + C(u′ℓ_q(b+n))) with b Haar on

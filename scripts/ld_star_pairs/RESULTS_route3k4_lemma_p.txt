@@ -1,0 +1,7 @@
+p=11 H=2: pairs in range=0, max |A|+|B|=0, bound (p+3)/3=4.67, violations=0
+p=13 H=2: pairs in range=0, max |A|+|B|=0, bound (p+3)/3=5.33, violations=0
+p=17 H=2: pairs in range=8, max |A|+|B|=6, bound (p+3)/3=6.67, violations=0
+p=19 H=2: pairs in range=14, max |A|+|B|=7, bound (p+3)/3=7.33, violations=0
+p=23 H=2: pairs in range=32, max |A|+|B|=8, bound (p+3)/3=8.67, violations=0
+p=29 H=2: pairs in range=78, max |A|+|B|=10, bound (p+3)/3=10.67, violations=0
+p=31 H=2: pairs in range=108, max |A|+|B|=11, bound (p+3)/3=11.33, violations=0
