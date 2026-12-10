@@ -18,14 +18,14 @@
 \title[Three consecutive quintic residues]{Three consecutive quintic residues:\\ a lower bound, the pretentious case,\\ and a spectral reduction for Erd\H{o}s Problem 436}
 \author{Eldar Sufiyanov}
 \address{Independent researcher, Maldonado, Uruguay}
-\date{December 2026 (v1.5)}
+\date{December 2026 (v1.6)}
 \subjclass[2020]{11A15, 11N25, 11N60, 37A44, 11Y99}
 \keywords{power residues, consecutive residues, completely multiplicative functions, Furstenberg systems, Erd\H{o}s problems, Lean}
 
 \begin{document}
 
 \begin{abstract}
-For an odd integer $k\ge 5$ it is open whether every sufficiently large prime $p\equiv 1 \pmod k$ has three consecutive $k$-th power residues below an absolute constant; this is the case $m=3$ of Erd\H{o}s Problem~436. Equivalently, one asks whether every completely additive $f\colon\N\to\Z/k\Z$ vanishes at three consecutive integers. For $k=5$ we give an explicit labelling whose first such run starts at $2\,770\,035\,192$, so $\Lambda(5,3)\ge 2\,770\,035\,192$, verified by three separately written programs. We then prove that every labelling which agrees with a Dirichlet character of order dividing $k$ outside a set of primes $B$ with $\sum_{p\in B}1/p<\infty$ has runs of positive lower density; the existence of a run in this setting is formalised in Lean~4. Combining a theorem of Frantzikinakis, Lema\'nczyk and de la Rue with Furstenberg's multiple recurrence theorem, we observe that a counterexample must have non-trivial rational spectrum in every logarithmic Furstenberg system. Finally, conditionally on standard non-pretentiousness hypotheses, we describe constraints a counterexample must satisfy, and give a local triple law showing that, at a single difference, two-point information together with the vanishing of unbalanced three-point correlations cannot exclude it. We formulate the remaining problem as a question about stationary processes with a $p$-adic clock and prime-by-prime dilation symmetries, and show that its analogue for $k\ge6$ colours has a negative answer.
+For an odd integer $k\ge 5$ it is open whether every sufficiently large prime $p\equiv 1 \pmod k$ has three consecutive $k$-th power residues below an absolute constant; this is the case $m=3$ of Erd\H{o}s Problem~436. Equivalently, one asks whether every completely additive $f\colon\N\to\Z/k\Z$ vanishes at three consecutive integers. For $k=5$ we give an explicit labelling whose first such run starts at $3\,669\,607\,237$, so $\Lambda(5,3)\ge 3\,669\,607\,237$, verified by three separately written programs. We then prove that every labelling which agrees with a Dirichlet character of order dividing $k$ outside a set of primes $B$ with $\sum_{p\in B}1/p<\infty$ has runs of positive lower density; the existence of a run in this setting is formalised in Lean~4. Combining a theorem of Frantzikinakis, Lema\'nczyk and de la Rue with Furstenberg's multiple recurrence theorem, we observe that a counterexample must have non-trivial rational spectrum in every logarithmic Furstenberg system. Finally, conditionally on standard non-pretentiousness hypotheses, we describe constraints a counterexample must satisfy, and give a local triple law showing that, at a single difference, two-point information together with the vanishing of unbalanced three-point correlations cannot exclude it. We formulate the remaining problem as a question about stationary processes with a $p$-adic clock and prime-by-prime dilation symmetries, and show that its analogue for $k\ge6$ colours has a negative answer.
 \end{abstract}
 
 \maketitle
@@ -48,7 +48,7 @@ The first open case is $\Lambda(5,3)$. In his 1966 address \emph{Mechanized math
 Our first result shows that Lehmer's constant, if it exists, is far larger.
 
 \begin{theorem}\label{thm:lower}
-$\Lambda(5,3)\ge 2\,770\,035\,192$.
+$\Lambda(5,3)\ge 3\,669\,607\,237$.
 \end{theorem}
 
 Our second result settles the ``pretentious'' case of the equivalent combinatorial problem (Section~\ref{sec:red}).
@@ -91,30 +91,33 @@ Let $k\ge3$ be odd.
 \section{The lower bound}\label{sec:lower}
 
 \begin{proof}[Proof of Theorem~\ref{thm:lower}]
-Let $f$ be the labelling of all primes given in Table~\ref{tab:cert}: every prime not listed has label $1$. A direct sieve shows that $f$ has no run in $[1,2\,770\,035\,192)$ and a run at $2\,770\,035\,192$; by Proposition~\ref{prop:equiv}(i) the theorem follows.
+Let $f$ be the labelling of all primes given in Table~\ref{tab:cert}: every prime not listed has label $1$. A direct sieve shows that $f$ has no run in $[1,3\,669\,607\,237)$ and a run at $3\,669\,607\,237$; by Proposition~\ref{prop:equiv}(i) the theorem follows.
 \end{proof}
 
 \begin{table}[ht]
-\small
-\begin{tabular}{l}
-\toprule
-label $0$: 2, 5, 7, 11, 13, 17, 23, 59, 223, 239, 503, 563, 761, 823, 983, 1193, 1201, 2689, 8677, 8693,\\
-\quad 10289, 11159, 15647, 43201, 78919, 122887, 589159, 861089, 948533, 1043201, 6763657\\
-label $2$: 3109, 4349, 5987, 19889, 21019, 124909, 393739\\
-label $1$: all other primes\\
-\bottomrule
-\end{tabular}
-\caption{A labelling of all primes with first run at $2\,770\,035\,192$.}\label{tab:cert}
+\footnotesize
+\begin{minipage}{\textwidth}\raggedright
+label $0$ (90 primes): 2, 5, 7, 11, 13, 17, 23, 59, 73, 101, 149, 233, 313, 431, 683, 691, 761, 827, 907, 937, 977, 1301, 1789, 2671, 2689, 2801, 3163, 3461, 3613, 4091, 5701, 5779, 8363, 8537, 8999, 10331, 11719, 15031, 15647, 22751, 28513, 29129, 30241, 30319, 31991, 34057, 34217, 36131, 41077, 42331, 42403, 52027, 63773, 72019, 76507, 78919, 88771, 89329, 100747, 187883, 284623, 305663, 346601, 382847, 531799, 534283, 589159, 590141, 684007, 861089, 948533, 964207, 974189, 1016641, 1043201, 1100093, 1545871, 1669049, 1994191, 1995787, 2029199, 2120227, 2360443, 2879857, 3615793, 4173943, 5302807, 6763657, 33286427, 37296719.
+
+label $2$ (124 primes): 3221, 3449, 3677, 4349, 4817, 4871, 4903, 4969, 5281, 5623, 5857, 5897, 6599, 6977, 7069, 7481, 8053, 8081, 8221, 8243, 8677, 9857, 10739, 11213, 13007, 13033, 13331, 13721, 14107, 14251, 14327, 14503, 14639, 14771, 15787, 16097, 16217, 16699, 18047, 18397, 18461, 19081, 19403, 19447, 19889, 20117, 20327, 21017, 21019, 22109, 22721, 24121, 24697, 24859, 25169, 25639, 25679, 26489, 27883, 28753, 29153, 31567, 32191, 32561, 33287, 34157, 34673, 35099, 36529, 38273, 38959, 41953, 43201, 44587, 44687, 49757, 52579, 68597, 71329, 71411, 81817, 88873, 89009, 90001, 90947, 93283, 98429, 112589, 116107, 119633, 122477, 122887, 124909, 132971, 139361, 143527, 146801, 161149, 180437, 237581, 275599, 284701, 296753, 393739, 410687, 484061, 568907, 627733, 711041, 751759, 765727, 861703, 1160297, 1736347, 1838773, 2072579, 2452903, 4648519, 4760927, 7241281, 9428603, 10347437, 32941201, 35927167.
+
+label $3$ (18 primes): 29209, 48073, 263567, 271517, 279593, 383533, 405949, 852253, 1302673, 1574197, 1867717, 1884529, 8600239, 11728859, 20899909, 32817271, 39082913, 39578953.
+
+label $4$ (7 primes): 281857, 306389, 433079, 1474321, 2558489, 6871933, 12876977.
+
+label $1$: all other primes.
+\end{minipage}
+\caption{A labelling of all primes with first run at $3\,669\,607\,237$ ($239$ primes listed; file \texttt{verify/labels\_record.txt}).}\label{tab:cert}
 \end{table}
 
-\emph{Search.} We first searched exhaustively over labels of primes $\le 23$ with all larger primes labelled $1$; the best labelling (zeros on $\{2,5,7,11,13,17,23\}$) has its first run at $1\,093\,540\,437$. We then applied first-improvement local search, changing the label of one prime factor of a member of the current first run whenever this moves the run further, until no single change helps, which reached $2\,743\,420\,220$. A search over pairs of changes then found the improvement $461\colon 0\to1$, $5987\colon 0\to2$, giving Table~\ref{tab:cert}.
+\emph{Search.} We first searched exhaustively over labels of primes $\le 23$ with all larger primes labelled $1$; the best labelling (zeros on $\{2,5,7,11,13,17,23\}$) has its first run at $1\,093\,540\,437$. We then applied first-improvement local search, changing the label of one prime factor of a member of the current first run whenever this moves the run further, until no single change helps, which reached $2\,743\,420\,220$. A search over pairs of changes then found the improvement $461\colon 0\to1$, $5987\colon 0\to2$, giving $2\,770\,035\,192$ (the record of v1.5 of this paper), and further single and pair moves gave $2\,831\,989\,841$. Finally an in-process local search with incremental evaluation (a table of all labels up to $8\cdot10^9$; relabelling a prime $q$ only changes multiples of $q$, so a move is evaluated without re-sieving), first a beam search and then a min-conflicts walk over the labels of prime factors of the current first run and of the runs a move creates, reached Table~\ref{tab:cert}. The search stops there because the three members of the first run, $19^2\cdot31\cdot193\cdot1699$, $2\cdot11\cdot37^4\cdot89$ and $3\cdot71\cdot131\cdot347\cdot379$, have only small prime factors, and every relabelling of these creates earlier runs.
 
-\emph{Verification.} The position of the first run was computed by a multithreaded segmented sieve written in Rust, by a single-threaded segmented sieve written separately in C, and by a third segmented sieve in C written separately by an AI review agent (\texttt{verify/verify\_independent.c}); the three programs share no code, only the definition of a labelling. Each takes about a minute on a laptop. Certificate, programs and Lean files are archived at \href{https://doi.org/10.5281/zenodo.25016750}{doi:10.5281/zenodo.25016750} and \url{https://github.com/Ellweb3/erdos-436-quintic}.
+\emph{Verification.} The position of the first run was computed by a multithreaded segmented sieve written in Rust, by a single-threaded segmented sieve written separately in C, and by a third segmented sieve in C written separately by an AI review agent (\texttt{verify/verify\_independent.c}); the three programs share no code, only the definition of a labelling. Each takes a few minutes on a laptop. Certificate, programs and Lean files are archived at \href{https://doi.org/10.5281/zenodo.25016750}{doi:10.5281/zenodo.25016750} and \url{https://github.com/Ellweb3/erdos-436-quintic}.
 
 \emph{Constraint search.} As a check of our implementation, we reimplemented the method of \cite{LLMS} as a constraint search: one fixes the primes up to $P$, considers all windows of three consecutive $P$-smooth integers up to $N$, and asks whether some labelling of the primes $\le P$ avoids all-zero windows. If none does, $\Lambda\le N$. This reproduces $\Lambda(3,3)=23532$ and the values $\Lambda(4,2)=1224$, $\Lambda(5,2)=7888$. For $(k,m)=(5,3)$ the search remains satisfiable for $P\le 3000$, $N\le 10^7$, as it must by Theorem~\ref{thm:lower}. (Mills' solvability also covers $k=2,4$ \cite{Mil}, which is needed for $\Lambda(4,2)$.)
 
 \begin{remark}
-The previously best value we found is $37\,329\,226$, in an unrefereed online report \cite{EPAD}. Lehmer's guess $C<10^6$ \cite{Leh66} is false by a factor of more than $2700$.
+The previously best value we found is $37\,329\,226$, in an unrefereed online report \cite{EPAD}. Lehmer's guess $C<10^6$ \cite{Leh66} is false by a factor of more than $3600$.
 \end{remark}
 
 \section{Characters and pretentious labellings}\label{sec:pret}
@@ -215,6 +218,8 @@ For the families of the same shape on all tori one needs the strict bound $\sigm
 \begin{remark}
 Two further model-level facts. (i) If $X$ depends on $a$ only through $a\bmod p^s$, iterating (D$_p$) shows that $X$ is independent of $a$; then (D$_p$) holds unconditionally, (R) makes $\Pr(X_0=X_r=X_{2r})$ independent of $r$, and multiple recurrence gives runs. A counterexample must therefore see the full $p$-adic clock. (ii) Dropping (D$_2$) admits run-free processes: $X_n=\lfloor5\{\theta+n\alpha-\tfrac14[(n+a)\text{ odd}]\}\rfloor$, with $a$ uniform modulo $2$, satisfies stationarity, (D$_q$) for odd $q$, (R) and (U), and has no runs, but its rational spectrum $\{0,\tfrac12\}$ is not divisible.
 \end{remark}
+
+Beyond these families, two facts hold for the Question in general (\texttt{docs/non\_ld.md}, refereed internally). First, runs are a Kronecker-factor phenomenon: under stationarity and the dilation axioms, $\Pr(X_0=X_1=X_2)$ is determined by the Kronecker factors of the ergodic components and the conditional expectations $f_j=\E(1[X_0=j]\mid\text{Kronecker factor})$. Indeed (D$_q$) and (D$_p$) give $\Pr(X_0=X_1=X_2)$ as an average over steps $m$ in a $p$-adic progression of three-point correlations at step $m$, and for such averages the Kronecker factor is characteristic by Furstenberg's theorem. Hence weakly mixing components, nilsystem factors and relatively weakly mixing extensions cannot prevent runs, and if every component is relatively weakly mixing over the clock then $\Pr(X_0=X_1=X_2)=1/25$. The dilation axioms are essential here: the stationary Markov chain that moves to a uniformly chosen different colour has no runs. Second, the reduction to the two twists $d,2d$ extends from the families above to all models $X_n=c(\theta+n\alpha+F(\tau_{a+n}\omega))+U$ in which $\tau$ is a measure-preserving action of the multiplicative monoid $\Z_p\setminus\{0\}$ on an auxiliary probability space (unit parts of infinite depth, valuation-dependent twists, and mixtures of these), with $d(\omega)=F(\tau_2\omega)-F(\omega)$; so for odd $p$ the bound $0.2386$ and the conditional exclusions hold for all of them. It does not extend to models in which the colouring itself depends on the clock, $X_n=c_{\tau_{a+n}\omega}(\theta+n\alpha)$: there the two twist patterns alone can be satisfied by five colours, and only Kneser's bound $1/4$ is available, although exact searches in small cases found no run-free balanced colouring. Whether every process satisfying the axioms has a Kronecker factor of one of these forms is open.
 
 \section{Numerical observations}\label{sec:num}
 

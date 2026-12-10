@@ -8,13 +8,14 @@ This repository holds a new lower bound for Λ(5,3), proofs (on paper and in Lea
 
 | | Result | Status |
 |---|---|---|
-| 1 | **Λ(5,3) ≥ 2 770 035 192** | certificate checked by three separate programs (Rust, C, and an independent C sieve) |
+| 1 | **Λ(5,3) ≥ 3 669 607 237** | certificate checked by three separate programs (Rust, C, and an independent C sieve) |
 | 2 | Labellings equal to a Dirichlet character have a run, at Q^k − 1 | Lean 4 ✔ |
 | 3 | The same holds for characters with finitely many exceptional primes | Lean 4 ✔ |
 | 4 | The same holds with exceptions on any set where Σ 1/p < ∞ (existence; positive density) | Lean 4 ✔ for existence, paper for positive density |
 | 5 | A Furstenberg system with trivial rational spectrum gives runs of positive density | paper, refereed internally |
 | 6 | Constraints a counterexample must satisfy, with a local law that has no runs | conditional / heuristic, labelled as such |
 | 7 | Barrier: for k ≥ 6 colours a process satisfying all the model axioms has no runs (`docs/dp_axiom.md`) | paper, Prop. 12, refereed internally |
+| 8 | Under the model axioms, runs are decided by the Kronecker factor; a large class of models beyond LD families reduces to the two-twist problem B₂ (`docs/non_ld.md`) | paper, §6, refereed internally |
 | — | Is Λ(5,3) finite? | **open**, even for Ω(n) mod 5 |
 
 ## The problem in one paragraph
@@ -47,22 +48,18 @@ Expected output of `make verify`:
 ```
 OK: first run of three consecutive zero labels starts at r = 1093540437
 OK: first run of three consecutive zero labels starts at r = 2770035192
+OK: first run of three consecutive zero labels starts at r = 3669607237
 ```
 
 ## The certificate
 
-The certificate is [`verify/labels_record.txt`](verify/labels_record.txt). It lists 38 primes; every prime not listed has label 1.
+The certificate is [`verify/labels_record.txt`](verify/labels_record.txt). It lists 239 primes (90 with label 0, 124 with label 2, 18 with label 3, 7 with label 4); every prime not listed has label 1. The previous record certificate (first run at 2 770 035 192, 38 primes) is kept as [`verify/labels_record_2770035192.txt`](verify/labels_record_2770035192.txt).
 
-```
-label 0: 2 5 7 11 13 17 23 59 223 239 503 563 761 823 983 1193 1201 2689 8677 8693
-         10289 11159 15647 43201 78919 122887 589159 861089 948533 1043201 6763657
-label 2: 3109 4349 5987 19889 21019 124909 393739
-```
-
-It was found in three stages:
+It was found in four stages:
 1. Exhaustive search over the labels of primes ≤ 23 (`labsearch`). The best labelling puts zeros on {2,5,7,11,13,17,23} and has its first run at 1 093 540 437.
 2. Greedy local search (`scripts/greedy.py`), which relabels prime factors of the current first run, up to 2 743 420 220.
-3. A depth-2 search (`scripts/lookahead.py`), which changes two labels at once: 461: 0→1 and 5987: 0→2.
+3. A depth-2 search (`scripts/lookahead.py`), which changes two labels at once: 2 770 035 192, then 2 831 989 841.
+4. An in-process Rust local search (`src/bin/lsearch.rs`): a table of all labels up to 8·10⁹ with incremental evaluation (relabelling q only touches multiples of q), beam search and then a min-conflicts walk, up to 3 669 607 237. It stops there because all three members of the first run have only small prime factors.
 
 The previous best value found online was 37 329 226.
 
