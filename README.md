@@ -4,6 +4,8 @@
 
 > Is there a constant C such that every large prime p has three consecutive 5th-power residues below C?
 
+> **Update (v1.7, 17 December 2026).** Yes: **Yair Lavi proved Λ(5,3) < ∞** ([preprint, doi:10.5281/zenodo.25309371](https://doi.org/10.5281/zenodo.25309371)), building on the pretentious case below, the Tao–Teräväinen structure theorem and a research note in C. Davis's collection. His proof gives no explicit constant, so **3 669 607 237 ≤ Λ(5,3) < ∞** and the value is open; Λ(k,3) for odd k ≥ 7 is also open. We read the paper in full (AI-assisted, three independent passes) and found no errors: [`docs/lavi_review.md`](docs/lavi_review.md). The rest of this README is as of v1.6.
+
 This repository holds a new lower bound for Λ(5,3), proofs (on paper and in Lean 4) that every labelling which pretends to be a character has the required runs, and a reduction showing where the problem is still open. The preprint is in [`paper/`](paper/erdos436.tex).
 
 | | Result | Status |
@@ -16,7 +18,7 @@ This repository holds a new lower bound for Λ(5,3), proofs (on paper and in Lea
 | 6 | Constraints a counterexample must satisfy, with a local law that has no runs | conditional / heuristic, labelled as such |
 | 7 | Barrier: for k ≥ 6 colours a process satisfying all the model axioms has no runs (`docs/dp_axiom.md`) | paper, Prop. 12, refereed internally |
 | 8 | Under the model axioms, runs are decided by the Kronecker factor; a large class of models beyond LD families reduces to the two-twist problem B₂ (`docs/non_ld.md`) | paper, §6, refereed internally |
-| — | Is Λ(5,3) finite? | **open**, even for Ω(n) mod 5 |
+| — | Is Λ(5,3) finite? | **yes**, proved by Y. Lavi (Dec 2026), not here; value open |
 
 ## The problem in one paragraph
 

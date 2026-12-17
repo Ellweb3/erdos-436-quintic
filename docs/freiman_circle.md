@@ -1,5 +1,7 @@
 # Freiman's 3k−4 theorem on the circle, and what it gives for Problem B
 
+> **v1.7 note (2026-12-17).** Λ(5,3) < ∞ was proved by Y. Lavi ([doi:10.5281/zenodo.25309371](https://doi.org/10.5281/zenodo.25309371)) by a route that does not go through this note: his Prop. 2.2 handles four *untwisted* sets on a connected group, where Tao's inverse theorem is needed only at exact Kneser equality. The questions here (Problem B, Conjecture B′, σ₁ < 1/5) remain open in their own right but are no longer needed for Λ(5,3). See `docs/lavi_review.md`.
+
 > **Review status (independent referee pass, 2026-12-09): correct with gaps; no error changes a result.** Reduction (Prop 2.5/Cor 2.6, with m(A+A) read as the essential sumset F_A), Lemmas 3.1–3.2 (3.2 needs pointwise admissibility A ⊂ E°), Thm 4.2 (μ* = 0.2385722), Thm 4.4 (conditional) and the CGG Thm 1.4 hypotheses/formula (α(1/5) = 0.189973) are confirmed against arXiv:1909.07967v2. Corrections:
 > - Cor 4.3: proved bounds are β′ ≥ 0.118997 and m(F_A) ≥ 0.437995; write [0.1189, 0.2) and [0.4379, 0.6), not [0.119, …) and (0.438, …).
 > - Mixed sets: only the two-arc model is ruled out, not the general mixed regime β′ ∈ [0.119, 0.2). For shifted Y, K must be shifted too.

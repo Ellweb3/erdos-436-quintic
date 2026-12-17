@@ -1,5 +1,7 @@
 # Problem B (k = 5): reduction to cells, a Kneser bound, and exact search to N = 245
 
+> **v1.7 note (2026-12-17).** Λ(5,3) < ∞ was proved by Y. Lavi ([doi:10.5281/zenodo.25309371](https://doi.org/10.5281/zenodo.25309371)) by a route that does not go through this note: his Prop. 2.2 handles four *untwisted* sets on a connected group, where Tao's inverse theorem is needed only at exact Kneser equality. The questions here (Problem B, Conjecture B′, σ₁ < 1/5) remain open in their own right but are no longer needed for Λ(5,3). See `docs/lavi_review.md`.
+
 > **Review status (independent referee pass, 2026-12-09).** Lemma 1, Theorem A with corollaries A1–A4, Theorem B (single-set form σ_D), the 1-D rounding lemma and both C searches are **correct** (re-run independently; all 240 one-dimensional results parsed: α = ⌊N/6⌋ for 5 ≤ N ≤ 245). Corrections:
 > - §5 table: "D = 1 measurable is equivalent to α_1(N) < N/5 for all N" is **wrong**. Theorem B gives only: sup_N α_D(N)/N^D < 1/5 ⇒ Problem B has no solution. The equivalence with cells holds for the single-set supremum σ_D, not for Problem B.
 > - The iterated inequality m(D^kE) + 5β_k − 2β_{k+1} ≤ 1 is only sketched: **HEURISTIC**, not proved; the "counterexample sequence" is conditional on it.

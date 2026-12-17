@@ -1,5 +1,7 @@
 # Conjecture B′: four attacks, what they prove, and where each one stops
 
+> **v1.7 note (2026-12-17).** Λ(5,3) < ∞ was proved by Y. Lavi ([doi:10.5281/zenodo.25309371](https://doi.org/10.5281/zenodo.25309371)) by a route that does not go through this note: his Prop. 2.2 handles four *untwisted* sets on a connected group, where Tao's inverse theorem is needed only at exact Kneser equality. The questions here (Problem B, Conjecture B′, σ₁ < 1/5) remain open in their own right but are no longer needed for Λ(5,3). See `docs/lavi_review.md`.
+
 Scope: Conjecture B′ of `problem_b.md` §5. Let E ⊂ 𝕋 = ℝ/ℤ be measurable, d ∈ 𝕋, and S := {±d, ±2d} ⊂ B_E, so that (up to null sets) there are no x, y, w ∈ E with x + w − 2y ∈ S ("E is admissible at d"). The conjecture is m(E) ≤ 1/6. Before this note the best proved bound was 1/4 (Theorem A).
 
 Labels: **PROVED** means a complete proof is given here (cited theorems are named). **NUMERICAL** means exact computer search (scripts in `scripts/conjecture_b_prime/`, raw output in its `RESULTS.txt`). **HEURISTIC** and **FALSE** are as stated. This note has not been refereed.

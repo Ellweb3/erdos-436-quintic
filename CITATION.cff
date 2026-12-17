@@ -5,8 +5,8 @@ authors:
   - family-names: "Sufiyanov"
     given-names: "Eldar"
     affiliation: "Independent researcher, Maldonado, Uruguay"
-version: 1.6.0
-date-released: 2026-12-10
+version: 1.7.0
+date-released: 2026-12-17
 license: MIT
 doi: "10.5281/zenodo.25016750"
 repository-code: "https://github.com/Ellweb3/erdos-436-quintic"
