@@ -18,20 +18,21 @@ No errors or gaps found.
 
 Our notes (`problem_b.md`, `conjecture_b_prime.md`, `freiman_circle.md`) study **one** set E with twisted progressions x + w − 2y ∈ {±d, ±2d}. There, inequality methods stop at 1/4, and density 1/5 needs a continuous 3k−4 inverse theorem at doubling about 3.
 
-Lavi averages over the twists ±δ, ±2δ (§7, adapting the "two averages near zero" of C. Davis's note `dec-anchor.md`). This produces **four** sets A, B, C, D ⊆ S in a connected compact abelian group, each of measure ≥ 1/5, with **untwisted** conditions [A,S,B] = [S,A,C] = [S,B,D] = 0. The cross condition [S,A,C] = 0 gives |A_M| ≤ 1 − |S⊕C|, which leaves the slack 3/5 < m + 1/5. Tao's inverse theorem is then used only at **exact** Kneser equality, where its non-effective δ(ε) does not matter. At the boundary |S| = 2/5 the configuration is forced to be S = A ⊔ B, C = B, D = A. Exact equality gives arcs, and a rectangle at an arc endpoint gives [A,S,B] > 0.
+Lavi averages over the twists ±δ, ±2δ (§7, adapting the "two averages near zero" of the note in C. Davis's collection that Lavi cites as [16]: `research/erdos-436-power-residue-triples/dec-anchor.md` in 1337isnot1337/solved-conjectures at revision ddfb2194). This produces **four** sets A, B, C, D ⊆ S in a connected compact abelian group, each of measure ≥ 1/5, with **untwisted** conditions [A,S,B] = [S,A,C] = [S,B,D] = 0. The cross condition [S,A,C] = 0 gives |A_M| ≤ 1 − |S⊕C|, which leaves the slack 3/5 < m + 1/5. Tao's inverse theorem is then used only at **exact** Kneser equality, where its non-effective δ(ε) does not matter. At the boundary |S| = 2/5 the configuration is forced to be S = A ⊔ B, C = B, D = A. Exact equality gives arcs, and a rectangle at an arc endpoint gives [A,S,B] > 0.
 
 None of our explicit families satisfies the hypotheses of Prop. 2.2: they all need a twist d ≠ 0, and every colour class has measure ≤ 0.2386. The coset colouring of ℤ/5 does satisfy them, but ℤ/5 is not connected. A cell model on 𝕋 (N = 5, 10, 15) found no solution, which is consistent with Prop. 2.2.
 
 Consequences for this repository:
 - Conjecture B′ and σ₁ < 1/5 are not needed for Λ(5,3). They remain open as questions in their own right.
 - Ω(n) ≡ Ω(n+1) ≡ Ω(n+2) ≡ 0 (mod 5) holds with positive lower density: apply Lavi's Thm 1.1 to g = e(Ω/5).
-- For k ≥ 7 the argument stops at Prop. 2.2. The arc example of his §8 at measure 1/6 matches our Prop. 12 barrier, so Λ(k,3) for odd k ≥ 7 is open.
+- For k ≥ 7 the argument stops at Prop. 2.2. His §8 shows arcs of measure 1/k (k ≥ 6) that satisfy the three constraints (at k = 6 they touch at an endpoint), so 1/5 cannot be lowered to 1/6. This parallels our Prop. 12 barrier, and Λ(k,3) for odd k ≥ 7 is open.
 - The proof gives no explicit B₀, so 3 669 607 237 ≤ Λ(5,3) < ∞.
 
 ## Minor remarks (sent to the author on 17 December 2026)
 
-1. Theorem C: items (ii) and (iii) are in the opposite order to Tao–Teräväinen's Theorem 1.2.
+Remark 1 as sent ("items (ii) and (iii) of Theorem C are in the opposite order to Tao–Teräväinen's Theorem 1.2") was **our error** and is withdrawn: Theorem C is stated without labels and in the same order as [10, Thm 1.2]. Found by a separate verification pass the same day.
+
 2. Lemma 7.1 is the compactness of Hilbert–Schmidt operators; it is worth saying so.
 3. Lemma 2.3: when L is null, the P_L identities hold only a.e., so fixed Borel representatives should be named. The case τ ≥ 1 ("a sum at least one is impossible") is compressed.
-4. Lemma 2.6(b): the inclusion J ⊆ I, which follows from B ⊆ S, is used but not stated.
+4. Proof of Lemma 2.6, case |S⊕B| = 3/5 (sent as "Lemma 2.6(b)"): the inclusion J ⊆ I, which follows from B ⊆ S, is used but not stated.
 5. §4.1: the events {Z ∈ rℤ̂} are clopen; this is used for convergence in (4.6).
